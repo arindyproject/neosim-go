@@ -63,6 +63,9 @@ import (
 	_ "neosim_go/internal/modules/kepegawaian/pegawai"
 	_ "neosim_go/internal/modules/kepegawaian/pendidikan"
 
+	// Menu
+	_ "neosim_go/internal/modules/menu/menu"
+
 	// Artikel
 	_ "neosim_go/internal/modules/artikel/artikel"
 	_ "neosim_go/internal/modules/artikel/kategori"

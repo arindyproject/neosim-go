@@ -28,6 +28,9 @@ import (
 	masterKepegawaianPegawai "neosim_go/internal/modules/kepegawaian/pegawai/tests/seeders"
 	masterKepegawaianPendidikan "neosim_go/internal/modules/kepegawaian/pendidikan/tests/seeders"
 
+	// Menu---------------------------------------------------------------
+	masterMenu "neosim_go/internal/modules/menu/menu/tests/seeders"
+
 	// Artikel---------------------------------------------------------------
 	masterArtikel "neosim_go/internal/modules/artikel/artikel/tests/seeders"
 	masterArtikelKategori "neosim_go/internal/modules/artikel/kategori/tests/seeders"
@@ -135,6 +138,10 @@ func main() {
 	runSeeder("Pegawai - status", masterKepegawaianPegawai.NewStatusSeeder(db), *fresh)
 	runSeeder("Pegawai", masterKepegawaianPegawai.NewKepegawaianPegawaiSeeder(db), *fresh)
 	// Kepegawaian==============================================================
+
+	// Menu=====================================================================
+	runSeeder("Menu", masterMenu.NewMenuSeeder(db), *fresh)
+	// Menu=====================================================================
 
 	// Artikel------------------------------------------------------------------
 	runSeeder("Artikel", masterArtikel.NewArtikelSeeder(db), *fresh)

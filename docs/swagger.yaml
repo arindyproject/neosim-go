@@ -727,6 +727,36 @@ definitions:
     required:
     - name
     type: object
+  dto.CreateMenuRequest:
+    properties:
+      icon:
+        maxLength: 255
+        type: string
+      is_active:
+        description: pointer agar default true bisa dibedakan
+        type: boolean
+      link:
+        maxLength: 255
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+      order:
+        type: integer
+      parent_id:
+        type: integer
+      permissions:
+        items:
+          type: string
+        type: array
+      roles:
+        items:
+          type: string
+        type: array
+    required:
+    - name
+    type: object
   dto.CreateNegaraRequest:
     properties:
       code:
@@ -1895,6 +1925,75 @@ definitions:
       updated_by:
         type: integer
     type: object
+  dto.MenuResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      icon:
+        type: string
+      id:
+        type: integer
+      is_active:
+        type: boolean
+      link:
+        type: string
+      name:
+        type: string
+      order:
+        type: integer
+      parent_id:
+        type: integer
+      permissions:
+        items:
+          type: string
+        type: array
+      roles:
+        items:
+          type: string
+        type: array
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
+  dto.MenuSelectResponse:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  dto.MenuTreeResponse:
+    properties:
+      children:
+        items:
+          $ref: '#/definitions/dto.MenuTreeResponse'
+        type: array
+      icon:
+        type: string
+      id:
+        type: integer
+      is_active:
+        type: boolean
+      link:
+        type: string
+      name:
+        type: string
+      order:
+        type: integer
+      parent_id:
+        type: integer
+      permissions:
+        items:
+          type: string
+        type: array
+      roles:
+        items:
+          type: string
+        type: array
+    type: object
   dto.NegaraResponse:
     properties:
       code:
@@ -2928,6 +3027,33 @@ definitions:
         maxLength: 255
         minLength: 1
         type: string
+    type: object
+  dto.UpdateMenuRequest:
+    properties:
+      icon:
+        maxLength: 255
+        type: string
+      is_active:
+        type: boolean
+      link:
+        maxLength: 255
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+      order:
+        type: integer
+      parent_id:
+        type: integer
+      permissions:
+        items:
+          type: string
+        type: array
+      roles:
+        items:
+          type: string
+        type: array
     type: object
   dto.UpdateNegaraRequest:
     properties:
@@ -11387,6 +11513,243 @@ paths:
       summary: Get list of Suku for select
       tags:
       - master/suku
+  /menu:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of Menu
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.MenuResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of Menu
+      tags:
+      - menu/menu
+    post:
+      consumes:
+      - application/json
+      description: Create New Menu
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateMenuRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.MenuResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create Menu
+      tags:
+      - menu/menu
+  /menu/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Menu by :id
+      parameters:
+      - description: Menu ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete Menu
+      tags:
+      - menu/menu
+    get:
+      consumes:
+      - application/json
+      description: Get Menu by :id
+      parameters:
+      - description: Menu ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.MenuResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get Menu
+      tags:
+      - menu/menu
+    put:
+      consumes:
+      - application/json
+      description: Update Menu by :id
+      parameters:
+      - description: Menu ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateMenuRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.MenuResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update Menu
+      tags:
+      - menu/menu
+  /menu/select:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of Menu
+      parameters:
+      - description: Search by name
+        in: query
+        name: search
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.MenuSelectResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of Menu
+      tags:
+      - menu/menu
+  /menu/tree:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of Menu
+      parameters:
+      - description: Filter nama
+        in: query
+        name: name
+        type: string
+      - description: Filter status aktif
+        in: query
+        name: is_active
+        type: boolean
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.MenuTreeResponse'
+                  type: array
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: List menu dalam bentuk tree
+      tags:
+      - menu/menu
   /rbac/permissions:
     get:
       consumes:

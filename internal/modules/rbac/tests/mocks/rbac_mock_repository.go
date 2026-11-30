@@ -175,3 +175,19 @@ func (m *MockRBACRepository) HasPermission(ctx context.Context, userID int64, pe
 	args := m.Called(userID, permission)
 	return args.Bool(0), args.Error(1)
 }
+
+func (m *MockRBACRepository) GetRolesByNames(ctx context.Context, names []string) ([]models.Role, error) {
+	args := m.Called(names)
+	if args.Get(0) == nil {
+		return nil, args.Error(1)
+	}
+	return args.Get(0).([]models.Role), args.Error(1)
+}
+
+func (m *MockRBACRepository) GetPermissionsByNames(ctx context.Context, names []string) ([]models.Permission, error) {
+	args := m.Called(names)
+	if args.Get(0) == nil {
+		return nil, args.Error(1)
+	}
+	return args.Get(0).([]models.Permission), args.Error(1)
+}

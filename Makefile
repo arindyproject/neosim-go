@@ -257,6 +257,10 @@ test-kepegawaian-jabatan:
 	@go test -json ./internal/modules/kepegawaian/jabatan/tests | gotestfmt
 
 
+#---------------------------------------------------------------------------------
+test-menu: 
+	@go test -json ./internal/modules/menu/menu/tests | gotestfmt
+
 
 #---------------------------------------------------------------------------------
 test-artikel-artikel: ## Run tests for master module

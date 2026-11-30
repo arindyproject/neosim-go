@@ -397,3 +397,28 @@ func (r *rbacRepository) HasPermission(ctx context.Context, userID int64, permis
 	}
 	return false, nil
 }
+
+// GetRolesByNames mengambil role yang namanya ada di list (hanya yang belum dihapus).
+// Return hanya role yang ditemukan — nama yang tidak ada tidak akan muncul.
+func (r *rbacRepository) GetRolesByNames(ctx context.Context, names []string) ([]models.Role, error) {
+	if len(names) == 0 {
+		return nil, nil
+	}
+	var roles []models.Role
+	err := r.db.WithContext(ctx).
+		Where("name IN ? AND deleted_at IS NULL", names).
+		Find(&roles).Error
+	return roles, err
+}
+
+// GetPermissionsByNames mengambil permission yang namanya ada di list (hanya yang belum dihapus).
+func (r *rbacRepository) GetPermissionsByNames(ctx context.Context, names []string) ([]models.Permission, error) {
+	if len(names) == 0 {
+		return nil, nil
+	}
+	var perms []models.Permission
+	err := r.db.WithContext(ctx).
+		Where("name IN ? AND deleted_at IS NULL", names).
+		Find(&perms).Error
+	return perms, err
+}

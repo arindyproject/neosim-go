@@ -49,6 +49,10 @@ type RBACRepository interface {
 	// Check
 	GetUserAllPermissions(ctx context.Context, userID int64) ([]string, error) // gabungan dari role + direct
 	HasPermission(ctx context.Context, userID int64, permission string) (bool, error)
+
+	// Batch lookup untuk validasi
+	GetRolesByNames(ctx context.Context, names []string) ([]models.Role, error)
+	GetPermissionsByNames(ctx context.Context, names []string) ([]models.Permission, error)
 }
 
 // ─── Service ───────────────────────────────────────────────────────────────────
