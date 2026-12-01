@@ -12,10 +12,11 @@ import (
 	"time"
 
 	"neosim_go/config"
+	authModels "neosim_go/internal/modules/auth/models"
+	menuDto "neosim_go/internal/modules/menu/menu/dto"
+	rbacDto "neosim_go/internal/modules/rbac/dto"
 	"neosim_go/internal/modules/users/dto"
 	"neosim_go/internal/modules/users/models"
-
-	authModels "neosim_go/internal/modules/auth/models"
 
 	appErrors "neosim_go/internal/shared/errors"
 
@@ -125,6 +126,18 @@ func (s *service) GetUserByID(ctx context.Context, id int64, actor he.AuthContex
 			histories = h
 		}
 	}
+	menus := []*menuDto.MenuTreeSimpelResponse{}
+	canReadUserFull, _ := s.canReadUserFull(ctx, actor, user.ID)
+
+	if canReadUserFull {
+		// 4. ✅ Menu tree untuk user yang di-fetch
+		menus, err = s.BuildMenuTreeForUser(ctx, user, roles, permissions)
+		if err != nil {
+			// Menu gagal di-fetch bukan alasan menggagalkan seluruh request
+			// — log kalau perlu, set ke empty
+			menus = []*menuDto.MenuTreeSimpelResponse{}
+		}
+	}
 
 	return dto.ToUserResponse(dto.UserResponseParams{
 		User:        user,
@@ -132,6 +145,7 @@ func (s *service) GetUserByID(ctx context.Context, id int64, actor he.AuthContex
 		Permissions: permissions,
 		Histories:   histories,
 		Creator:     creator,
+		Menus:       menus, // ← TAMBAHAN
 	}, can), nil
 } // GetUserByID -----------------------------------------------------------------
 
@@ -163,12 +177,26 @@ func (s *service) GetUserByUsername(ctx context.Context, username string, actor 
 		}
 	}
 
+	menus := []*menuDto.MenuTreeSimpelResponse{}
+	canReadUserFull, _ := s.canReadUserFull(ctx, actor, user.ID)
+
+	if canReadUserFull {
+		// 4. ✅ Menu tree untuk user yang di-fetch
+		menus, err = s.BuildMenuTreeForUser(ctx, user, roles, permissions)
+		if err != nil {
+			// Menu gagal di-fetch bukan alasan menggagalkan seluruh request
+			// — log kalau perlu, set ke empty
+			menus = []*menuDto.MenuTreeSimpelResponse{}
+		}
+	}
+
 	return dto.ToUserResponse(dto.UserResponseParams{
 		User:        user,
 		Roles:       roles,
 		Permissions: permissions,
 		Histories:   histories,
 		Creator:     creator,
+		Menus:       menus,
 	}, can), nil
 } // GetUserByUsername -----------------------------------------------------------
 
@@ -188,12 +216,26 @@ func (s *service) GetUserByEmail(ctx context.Context, email string, actor he.Aut
 	creator := s.buildCreator(ctx, user.CreatedBy)
 	histories, _ := s.authRepo.GetUserLoginHistories(ctx, user.ID, 10)
 
+	menus := []*menuDto.MenuTreeSimpelResponse{}
+	canReadUserFull, _ := s.canReadUserFull(ctx, actor, user.ID)
+
+	if canReadUserFull {
+		// 4. ✅ Menu tree untuk user yang di-fetch
+		menus, err = s.BuildMenuTreeForUser(ctx, user, roles, permissions)
+		if err != nil {
+			// Menu gagal di-fetch bukan alasan menggagalkan seluruh request
+			// — log kalau perlu, set ke empty
+			menus = []*menuDto.MenuTreeSimpelResponse{}
+		}
+	}
+
 	return dto.ToUserResponse(dto.UserResponseParams{
 		User:        user,
 		Roles:       roles,
 		Permissions: permissions,
 		Histories:   histories,
 		Creator:     creator,
+		Menus:       menus,
 	}, can), nil
 } // GetUserByEmail --------------------------------------------------------------
 
@@ -848,6 +890,42 @@ func (s *service) SetSuperadminStatus(ctx context.Context, id int64, isSuperadmi
 		Creator:     creator,
 	}, true), nil
 } // SetSuperadminStatus ---------------------------------------------------------
+
+// ─── GetMyMenuTree ─────────────────────────────────────────────────────────────
+// BuildMenuTreeForUser membangun menu tree untuk user tertentu (bukan actor).
+// - Jika user adalah superadmin → bypass filter, tampilkan semua menu
+// - Selain itu → filter berdasarkan roles & permissions yang dimiliki user tersebut
+func (s *service) BuildMenuTreeForUser(
+	ctx context.Context,
+	user *models.User,
+	roles []rbacDto.RoleSimpleResponse,
+	permissions []rbacDto.PermissionResponse,
+) ([]*menuDto.MenuTreeSimpelResponse, error) {
+	// 1. Ambil semua menu (flat)
+	items, err := s.menuRepo.ListMenuAll(ctx, nil)
+	if err != nil {
+		return nil, err
+	}
+
+	// 2. Superadmin → bypass
+	if user.IsSuperadmin {
+		return menuDto.ToMenuTreeSimpelResponse(items), nil
+	}
+
+	// 3. Kumpulkan nama role & permission user
+	roleNames := make([]string, 0, len(roles))
+	for _, r := range roles {
+		roleNames = append(roleNames, r.Name)
+	}
+	permNames := make([]string, 0, len(permissions))
+	for _, p := range permissions {
+		permNames = append(permNames, p.Name)
+	}
+
+	// 4. Filter & build tree
+	filtered := menuDto.FilterMenuTreeByRBAC(items, roleNames, permNames)
+	return menuDto.ToMenuTreeSimpelResponse(filtered), nil
+}
 
 // ─── Private Helpers ───────────────────────────────────────────────────────────
 func (s *service) UpdateLastLogin(ctx context.Context, id int64) error {

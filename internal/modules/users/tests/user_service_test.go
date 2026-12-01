@@ -59,7 +59,7 @@ func (s *UserServiceTestSuite) SetupTest() {
 	s.rbacRepo = new(rbacMocks.MockRBACRepository)
 	s.authRepo = new(mocks.MockAuthRepository)
 	s.imgStorage = new(mocks.MockImageStorage)
-	s.service = services.NewUserService(s.repo, s.rbacRepo, s.authRepo, s.imgStorage)
+	s.service = services.NewUserService(s.repo, s.rbacRepo, s.authRepo, s.imgStorage, nil) // ← TAMBAHAN: menuRepo diisi nil untuk testing
 	s.superActor = he.AuthContext{UserID: 1, IsSuperadmin: true}
 	s.regularActor = he.AuthContext{UserID: 2, IsSuperadmin: false}
 }

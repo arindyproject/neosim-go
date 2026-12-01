@@ -1994,6 +1994,21 @@ definitions:
           type: string
         type: array
     type: object
+  dto.MenuTreeSimpelResponse:
+    properties:
+      children:
+        items:
+          $ref: '#/definitions/dto.MenuTreeSimpelResponse'
+        type: array
+      icon:
+        type: string
+      link:
+        type: string
+      name:
+        type: string
+      order:
+        type: integer
+    type: object
   dto.NegaraResponse:
     properties:
       code:
@@ -3265,6 +3280,11 @@ definitions:
         type: boolean
       last_login_at:
         type: string
+      menus:
+        description: ← TAMBAHAN
+        items:
+          $ref: '#/definitions/dto.MenuTreeSimpelResponse'
+        type: array
       name:
         type: string
       password_changed_at:

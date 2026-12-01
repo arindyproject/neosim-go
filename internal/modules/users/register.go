@@ -7,6 +7,8 @@ import (
 	"neosim_go/internal/apps"
 	authContracts "neosim_go/internal/modules/auth/contracts"
 	authRepositories "neosim_go/internal/modules/auth/repositories"
+	menuContracts "neosim_go/internal/modules/menu/menu/contracts"
+	menuRepositories "neosim_go/internal/modules/menu/menu/repositories"
 	rbacContracts "neosim_go/internal/modules/rbac/contracts"
 	rbacRepositories "neosim_go/internal/modules/rbac/repositories"
 	"neosim_go/internal/modules/users/migrations"
@@ -23,6 +25,7 @@ type registryModule struct {
 	cfg            *config.Config
 	rbacRepo       rbacContracts.RBACRepository
 	authRepo       authContracts.AuthRepository
+	menuRepo       menuContracts.MenuRepository
 	storageService storage.ImageStorage
 }
 
@@ -36,6 +39,7 @@ func (r *registryModule) SetDB(db *gorm.DB) {
 	r.db = db
 	r.rbacRepo = rbacRepositories.NewRBACRepository(db)
 	r.authRepo = authRepositories.NewAuthRepository(db)
+	r.menuRepo = menuRepositories.NewMenuRepository(db)
 }
 
 func (r *registryModule) SetConfig(cfg *config.Config) {
@@ -65,7 +69,7 @@ func (r *registryModule) InitRoutes(e *echo.Echo) {
 		r.cfg.JWTRefreshTokenExpDays,
 	)
 	// ← hapus r.authRepo, NewModule hanya butuh 3 argumen
-	NewModule(r.db, jwtManager, r.rbacRepo, r.authRepo, r.storageService).InitRoutes(e)
+	NewModule(r.db, jwtManager, r.rbacRepo, r.authRepo, r.menuRepo, r.storageService).InitRoutes(e)
 }
 
 // ─── Migration ─────────────────────────────────────────────────────────────────

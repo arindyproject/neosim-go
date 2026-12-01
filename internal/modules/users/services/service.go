@@ -6,6 +6,8 @@ import (
 	rbacContracts "neosim_go/internal/modules/rbac/contracts"
 	rbacDto "neosim_go/internal/modules/rbac/dto"
 	userContracts "neosim_go/internal/modules/users/contracts"
+
+	menuContracts "neosim_go/internal/modules/menu/menu/contracts"
 	"neosim_go/internal/modules/users/models"
 
 	"neosim_go/internal/shared/storage"
@@ -18,6 +20,7 @@ type service struct {
 	rbacRepo       rbacContracts.RBACRepository
 	authRepo       authContracts.AuthRepository
 	storageService storage.ImageStorage
+	menuRepo       menuContracts.MenuRepository // ← TAMBAHAN
 }
 
 func NewUserService(
@@ -25,12 +28,14 @@ func NewUserService(
 	rbacRepo rbacContracts.RBACRepository,
 	authRepo authContracts.AuthRepository,
 	storageService storage.ImageStorage,
+	menuRepo menuContracts.MenuRepository, // ← TAMBAHAN
 ) userContracts.Service {
 	return &service{
 		repo:           repo,
 		rbacRepo:       rbacRepo,
 		authRepo:       authRepo,
 		storageService: storageService,
+		menuRepo:       menuRepo,
 	}
 }
 

@@ -4,6 +4,7 @@ import (
 	"time"
 
 	authModels "neosim_go/internal/modules/auth/models"
+	menuDto "neosim_go/internal/modules/menu/menu/dto"
 	rbacDto "neosim_go/internal/modules/rbac/dto"
 	"neosim_go/internal/modules/users/models"
 	"neosim_go/internal/shared/types"
@@ -15,25 +16,26 @@ import (
 // - roles      : tanpa permissions di dalamnya (flat)
 // - permissions: semua permission dari role + direct, ditampilkan sebagai object lengkap
 type UserResponse struct {
-	ID                int64                        `json:"id"`
-	Photo             *string                      `json:"photo"`
-	PhotoThumbnail    *string                      `json:"photo_thumbnail"`
-	Username          string                       `json:"username"`
-	Email             string                       `json:"email"`
-	Name              string                       `json:"name"`
-	IsSuperadmin      bool                         `json:"is_superadmin"`
-	IsActive          bool                         `json:"is_active"`
-	IsStaff           bool                         `json:"is_staff"`
-	IsVerified        bool                         `json:"is_verified"`
-	PasswordChangedAt *time.Time                   `json:"password_changed_at"`
-	LastLoginAt       *time.Time                   `json:"last_login_at"`
-	Settings          []models.UserSetting         `json:"settings"`
-	Roles             []rbacDto.RoleSimpleResponse `json:"roles"`       // ← tanpa permissions
-	Permissions       []rbacDto.PermissionResponse `json:"permissions"` // ← object lengkap, deduplicated
-	Histories         []authModels.LoginHistory    `json:"histories"`
-	Creator           *models.UserCreator          `json:"creator"`
-	CreatedAt         types.CustomTime             `json:"created_at"`
-	UpdatedAt         types.CustomTime             `json:"updated_at"`
+	ID                int64                             `json:"id"`
+	Photo             *string                           `json:"photo"`
+	PhotoThumbnail    *string                           `json:"photo_thumbnail"`
+	Username          string                            `json:"username"`
+	Email             string                            `json:"email"`
+	Name              string                            `json:"name"`
+	IsSuperadmin      bool                              `json:"is_superadmin"`
+	IsActive          bool                              `json:"is_active"`
+	IsStaff           bool                              `json:"is_staff"`
+	IsVerified        bool                              `json:"is_verified"`
+	PasswordChangedAt *time.Time                        `json:"password_changed_at"`
+	LastLoginAt       *time.Time                        `json:"last_login_at"`
+	Settings          []models.UserSetting              `json:"settings"`
+	Menus             []*menuDto.MenuTreeSimpelResponse `json:"menus"`       // ← TAMBAHAN
+	Roles             []rbacDto.RoleSimpleResponse      `json:"roles"`       // ← tanpa permissions
+	Permissions       []rbacDto.PermissionResponse      `json:"permissions"` // ← object lengkap, deduplicated
+	Histories         []authModels.LoginHistory         `json:"histories"`
+	Creator           *models.UserCreator               `json:"creator"`
+	CreatedAt         types.CustomTime                  `json:"created_at"`
+	UpdatedAt         types.CustomTime                  `json:"updated_at"`
 }
 
 // ─── User Simple Response (list) ──────────────────────────────────────────────
@@ -63,6 +65,7 @@ type UserResponseParams struct {
 	Permissions []rbacDto.PermissionResponse // ← object lengkap
 	Histories   []authModels.LoginHistory
 	Creator     *models.UserCreator
+	Menus       []*menuDto.MenuTreeSimpelResponse // ← TAMBAHAN
 }
 
 type UserSimpleResponseParams struct {
@@ -85,6 +88,11 @@ func ToUserResponse(p UserResponseParams, is_allow bool) *UserResponse {
 	histories := p.Histories
 	if histories == nil {
 		histories = []authModels.LoginHistory{}
+	}
+
+	menus := p.Menus
+	if menus == nil {
+		menus = []*menuDto.MenuTreeSimpelResponse{}
 	}
 
 	result := make([]authModels.LoginHistory, 0, len(histories))
@@ -110,6 +118,7 @@ func ToUserResponse(p UserResponseParams, is_allow bool) *UserResponse {
 			IsActive:       p.User.IsActive,
 			IsStaff:        p.User.IsStaff,
 			IsVerified:     p.User.IsVerified,
+			Menus:          menus, // ← TAMBAHAN (tetap tampilkan menu, kalau mau sembunyikan tinggal hapus)
 			Roles:          roles,
 			CreatedAt:      types.CustomTime(p.User.CreatedAt),
 			UpdatedAt:      types.CustomTime(p.User.UpdatedAt),
@@ -144,6 +153,7 @@ func ToUserResponse(p UserResponseParams, is_allow bool) *UserResponse {
 		PasswordChangedAt: p.User.PasswordChangedAt,
 		LastLoginAt:       p.User.LastLoginAt,
 		Settings:          settings,
+		Menus:             menus, // ← TAMBAHAN
 		Roles:             roles,
 		Permissions:       permissions,
 		Histories:         histories,

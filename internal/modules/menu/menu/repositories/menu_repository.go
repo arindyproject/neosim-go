@@ -109,6 +109,31 @@ func (r *repository) ListMenu(ctx context.Context, page, pageSize int, filter *d
 	return items, total, nil
 }
 
+// ── ListAll (untuk tree) ──────────────────────────────────────────────────────
+func (r *repository) ListMenuAll(ctx context.Context, filter *dto.FilterMenuRequest) ([]models.Menu, error) {
+	var items []models.Menu
+
+	query := r.db.WithContext(ctx).Model(&models.Menu{}).Where("deleted_at IS NULL")
+
+	if filter != nil {
+		if filter.Name != "" {
+			query = query.Where("name ILIKE ?", "%"+filter.Name+"%")
+		}
+		if filter.IsActive != nil {
+			query = query.Where("is_active = ?", *filter.IsActive)
+		}
+		// ParentID sengaja diabaikan untuk tree (butuh semua node)
+	}
+
+	if err := query.
+		Order("parent_id NULLS FIRST, \"order\" ASC, name ASC").
+		Find(&items).Error; err != nil {
+		return nil, err
+	}
+
+	return items, nil
+}
+
 // ── Update ────────────────────────────────────────────────────────────────────
 func (r *repository) UpdateMenu(ctx context.Context, m *models.Menu) error {
 	return r.db.WithContext(ctx).Save(m).Error

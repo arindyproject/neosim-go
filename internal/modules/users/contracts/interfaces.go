@@ -3,6 +3,8 @@ package contracts
 import (
 	"context"
 	"io"
+	menuDto "neosim_go/internal/modules/menu/menu/dto"
+	rbacDto "neosim_go/internal/modules/rbac/dto"
 	"neosim_go/internal/modules/users/dto"
 	"neosim_go/internal/modules/users/models"
 	he "neosim_go/internal/shared/httputil"
@@ -60,4 +62,11 @@ type Service interface {
 	SetVerifiedStatus(ctx context.Context, id int64, isVerified bool, actor he.AuthContext) (*dto.UserResponse, error)
 	SetSuperadminStatus(ctx context.Context, id int64, isSuperadmin bool, actor he.AuthContext) (*dto.UserResponse, error)
 	SetStaffStatus(ctx context.Context, id int64, isStaff bool, actor he.AuthContext) (*dto.UserResponse, error)
+
+	BuildMenuTreeForUser(
+		ctx context.Context,
+		user *models.User,
+		roles []rbacDto.RoleSimpleResponse,
+		permissions []rbacDto.PermissionResponse,
+	) ([]*menuDto.MenuTreeSimpelResponse, error)
 }

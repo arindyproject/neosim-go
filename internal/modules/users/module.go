@@ -2,6 +2,7 @@ package users
 
 import (
 	authContracts "neosim_go/internal/modules/auth/contracts"
+	menuContracts "neosim_go/internal/modules/menu/menu/contracts"
 	rbacContracts "neosim_go/internal/modules/rbac/contracts"
 	"neosim_go/internal/modules/users/contracts"
 	"neosim_go/internal/modules/users/handlers"
@@ -21,6 +22,7 @@ type Module struct {
 	service        contracts.Service
 	repo           contracts.Repository
 	rbacRepo       rbacContracts.RBACRepository
+	menuRepo       menuContracts.MenuRepository // ← TAMBAHAN
 	storageService storage.ImageStorage
 	jwtManager     *utils.JWTManager
 }
@@ -32,6 +34,7 @@ func NewModule(
 	jwtManager *utils.JWTManager,
 	rbacRepo rbacContracts.RBACRepository,
 	authRepo authContracts.AuthRepository,
+	menuRepo menuContracts.MenuRepository, // ← TAMBAHAN
 	storageService storage.ImageStorage,
 ) *Module {
 	repo := repositories.NewRepository(db)
@@ -41,7 +44,9 @@ func NewModule(
 		repo,
 		rbacRepo,
 		authRepo,
-		storageService)
+		storageService,
+		menuRepo, // ← TAMBAHAN
+	)
 	handler := handlers.NewHandler(svc)
 
 	return &Module{
@@ -50,6 +55,7 @@ func NewModule(
 		service:        svc,
 		repo:           repo,
 		rbacRepo:       rbacRepo,
+		menuRepo:       menuRepo, // ← TAMBAHAN
 		jwtManager:     jwtManager,
 		storageService: storageService,
 	}

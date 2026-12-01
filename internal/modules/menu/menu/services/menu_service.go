@@ -210,7 +210,7 @@ func (s *service) UpdateMenu(ctx context.Context, id int64, req *dto.UpdateMenuR
 		return nil, appErrors.Wrap(http.StatusNotFound, "Menu tidak ditemukan", nil)
 	}
 
-	// Validasi parent_id: tidak boleh dirinya sendiri & harus ada
+	// ── Validasi parent_id ────────────────────────────────
 	if req.ParentID != nil {
 		if *req.ParentID == id {
 			return nil, appErrors.Wrap(http.StatusBadRequest,
@@ -226,6 +226,19 @@ func (s *service) UpdateMenu(ctx context.Context, id int64, req *dto.UpdateMenuR
 		m.ParentID = req.ParentID
 	}
 
+	// ── Validasi RBAC (sama seperti di Create) ────────────
+	if req.Roles != nil {
+		if err := s.validateRoles(ctx, *req.Roles); err != nil {
+			return nil, err
+		}
+	}
+	if req.Permissions != nil {
+		if err := s.validatePermissions(ctx, *req.Permissions); err != nil {
+			return nil, err
+		}
+	}
+
+	// ── Assign field (partial update) ─────────────────────
 	if req.Name != nil {
 		m.Name = *req.Name
 	}

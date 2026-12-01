@@ -15,6 +15,7 @@ type MenuRepository interface {
 	GetMenuByID(ctx context.Context, id int64) (*models.Menu, error)
 	ListSelectMenu(ctx context.Context, search string) ([]models.Menu, error)
 	ListMenu(ctx context.Context, page, pageSize int, filter *dto.FilterMenuRequest) ([]models.Menu, int64, error)
+	ListMenuAll(ctx context.Context, filter *dto.FilterMenuRequest) ([]models.Menu, error)
 	UpdateMenu(ctx context.Context, m *models.Menu) error
 	DeleteMenu(ctx context.Context, id int64, deletedBy int64) error
 	HasChildren(ctx context.Context, id int64) (bool, error)

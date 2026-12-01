@@ -60,6 +60,14 @@ func (m *MenuRepositoryMock) ListSelectMenu(ctx context.Context, search string) 
 	return args.Get(0).([]models.Menu), args.Error(1)
 }
 
+func (m *MenuRepositoryMock) ListMenuAll(ctx context.Context, filter *dto.FilterMenuRequest) ([]models.Menu, error) {
+	args := m.Called(filter)
+	if args.Get(0) == nil {
+		return nil, args.Error(1)
+	}
+	return args.Get(0).([]models.Menu), args.Error(1)
+}
+
 // ── HasChildren ───────────────────────────────────────────────────────────────
 // ✅ INI YANG DIPERBAIKI: parameter pertama adalah context.Context, bukan string.
 func (_m *MenuRepositoryMock) HasChildren(ctx context.Context, id int64) (bool, error) {

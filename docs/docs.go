@@ -18324,6 +18324,29 @@ const docTemplate = `{
                 }
             }
         },
+        "dto.MenuTreeSimpelResponse": {
+            "type": "object",
+            "properties": {
+                "children": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.MenuTreeSimpelResponse"
+                    }
+                },
+                "icon": {
+                    "type": "string"
+                },
+                "link": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "order": {
+                    "type": "integer"
+                }
+            }
+        },
         "dto.NegaraResponse": {
             "type": "object",
             "properties": {
@@ -20155,6 +20178,13 @@ const docTemplate = `{
                 },
                 "last_login_at": {
                     "type": "string"
+                },
+                "menus": {
+                    "description": "← TAMBAHAN",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.MenuTreeSimpelResponse"
+                    }
                 },
                 "name": {
                     "type": "string"
