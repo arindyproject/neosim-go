@@ -14,6 +14,8 @@ import (
 	"neosim_go/internal/modules/auth/contracts"
 	"neosim_go/internal/modules/auth/dto"
 	"neosim_go/internal/modules/auth/models"
+	menuContracts "neosim_go/internal/modules/menu/menu/contracts"
+	menuDto "neosim_go/internal/modules/menu/menu/dto"
 	rbacContracts "neosim_go/internal/modules/rbac/contracts"
 	rbacDto "neosim_go/internal/modules/rbac/dto"
 	userContracts "neosim_go/internal/modules/users/contracts"
@@ -49,6 +51,7 @@ type authService struct {
 	repo     contracts.AuthRepository
 	userRepo userContracts.Repository
 	rbacRepo rbacContracts.RBACRepository // ← Tambahkan ini
+	menuRepo menuContracts.MenuRepository // ← Tambahkan ini
 	redis    *redis.Client
 	cfg      AuthServiceConfig
 }
@@ -57,6 +60,7 @@ func NewAuthService(
 	repo contracts.AuthRepository,
 	userRepo userContracts.Repository,
 	rbacRepo rbacContracts.RBACRepository, // ← Tambahkan ini
+	menuRepo menuContracts.MenuRepository,
 	redisClient *redis.Client,
 	cfg AuthServiceConfig,
 ) contracts.AuthService {
@@ -64,6 +68,7 @@ func NewAuthService(
 		repo:     repo,
 		userRepo: userRepo,
 		rbacRepo: rbacRepo, // ← Set di sini
+		menuRepo: menuRepo, // ← Set di sini
 		redis:    redisClient,
 		cfg:      cfg,
 	}
@@ -674,6 +679,12 @@ func (s *authService) buildUserResponse(ctx context.Context, user *userModels.Us
 		permList = append(permList, p)
 	}
 
+	// 4. menu tree
+	menuTree, err := s.BuildMenuTreeForUser(ctx, user, roleSimple, permList)
+	if err != nil {
+		menuTree = []*menuDto.MenuTreeSimpelResponse{}
+	}
+
 	return &userDto.UserResponse{
 		ID:             user.ID,
 		Photo:          user.Photo,
@@ -685,6 +696,7 @@ func (s *authService) buildUserResponse(ctx context.Context, user *userModels.Us
 		IsStaff:        user.IsStaff,
 		IsActive:       user.IsActive,
 		IsVerified:     user.IsVerified,
+		Menus:          menuTree,
 		Roles:          roleSimple,
 		Permissions:    permList,
 		Settings:       settings,
@@ -694,6 +706,46 @@ func (s *authService) buildUserResponse(ctx context.Context, user *userModels.Us
 		CreatedAt:      types.CustomTime(user.CreatedAt),
 		UpdatedAt:      types.CustomTime(user.UpdatedAt),
 	}
+}
+
+// ─── GetMyMenuTree ─────────────────────────────────────────────────────────────
+// BuildMenuTreeForUser membangun menu tree untuk user tertentu (bukan actor).
+// - Jika user adalah superadmin → bypass filter, tampilkan semua menu
+// - Selain itu → filter berdasarkan roles & permissions yang dimiliki user tersebut
+func (s *authService) BuildMenuTreeForUser(
+	ctx context.Context,
+	user *userModels.User,
+	roles []rbacDto.RoleSimpleResponse,
+	permissions []rbacDto.PermissionResponse,
+) ([]*menuDto.MenuTreeSimpelResponse, error) {
+	if s.menuRepo == nil {
+		return nil, errors.New("auth: menuRepo belum dikonfigurasi")
+	}
+
+	// 1. Ambil semua menu (flat)
+	items, err := s.menuRepo.ListMenuAll(ctx, nil)
+	if err != nil {
+		return nil, err
+	}
+
+	// 2. Superadmin → bypass
+	if user.IsSuperadmin {
+		return menuDto.ToMenuTreeSimpelResponse(items), nil
+	}
+
+	// 3. Kumpulkan nama role & permission user
+	roleNames := make([]string, 0, len(roles))
+	for _, r := range roles {
+		roleNames = append(roleNames, r.Name)
+	}
+	permNames := make([]string, 0, len(permissions))
+	for _, p := range permissions {
+		permNames = append(permNames, p.Name)
+	}
+
+	// 4. Filter & build tree
+	filtered := menuDto.FilterMenuTreeByRBAC(items, roleNames, permNames)
+	return menuDto.ToMenuTreeSimpelResponse(filtered), nil
 }
 
 // ─── Auth Error ────────────────────────────────────────────────────────────────

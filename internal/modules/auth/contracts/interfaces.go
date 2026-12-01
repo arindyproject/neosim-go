@@ -5,7 +5,10 @@ import (
 	"neosim_go/internal/modules/auth/dto"
 	"neosim_go/internal/modules/auth/models"
 
+	menuDto "neosim_go/internal/modules/menu/menu/dto"
+	rbacDto "neosim_go/internal/modules/rbac/dto"
 	userDto "neosim_go/internal/modules/users/dto"
+	userModels "neosim_go/internal/modules/users/models"
 )
 
 // ─── Repository ────────────────────────────────────────────────────────────────
@@ -47,4 +50,11 @@ type AuthService interface {
 
 	// Me — profil user yang sedang login (roles, permissions, settings, histories)
 	Me(ctx context.Context, userID int64) (*userDto.UserResponse, error)
+
+	BuildMenuTreeForUser(
+		ctx context.Context,
+		user *userModels.User,
+		roles []rbacDto.RoleSimpleResponse,
+		permissions []rbacDto.PermissionResponse,
+	) ([]*menuDto.MenuTreeSimpelResponse, error)
 }

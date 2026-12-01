@@ -5,6 +5,7 @@ import (
 	"neosim_go/internal/modules/auth/handlers"
 	"neosim_go/internal/modules/auth/repositories"
 	"neosim_go/internal/modules/auth/services"
+	menuContracts "neosim_go/internal/modules/menu/menu/contracts"
 	rbacContracts "neosim_go/internal/modules/rbac/contracts" // ← Tambahkan import RBAC contract
 	userContracts "neosim_go/internal/modules/users/contracts"
 	userRepositories "neosim_go/internal/modules/users/repositories"
@@ -21,11 +22,19 @@ type Module struct {
 	redis      *redis.Client
 	handler    *handlers.AuthHandler
 	jwtManager *utils.JWTManager
+	menuRepo   menuContracts.MenuRepository
 }
 
 // NewModule membuat instance module dan wire semua layer
-// Tambahkan rbacRepo rbacContracts.RBACRepository pada parameter fungsi
-func NewModule(db *gorm.DB, redisClient *redis.Client, rbacRepo rbacContracts.RBACRepository, cfg *config.Config) *Module {
+// Tambahkan rbacRepo rbacContracts.RBACRepository dan menuRepo menuContracts.MenuRepository pada parameter fungsi
+func NewModule(
+	db *gorm.DB,
+	redisClient *redis.Client,
+	rbacRepo rbacContracts.RBACRepository,
+	menuRepo menuContracts.MenuRepository,
+	cfg *config.Config,
+) *Module {
+
 	authRepo := repositories.NewAuthRepository(db)
 
 	var userRepo userContracts.Repository = userRepositories.NewRepository(db)
@@ -74,8 +83,8 @@ func NewModule(db *gorm.DB, redisClient *redis.Client, rbacRepo rbacContracts.RB
 		cfg.JWTRefreshTokenExpDays,
 	)
 
-	// SOLUSI: Masukkan rbacRepo ke dalam parameter NewAuthService sesuai urutan di servicenya
-	svc := services.NewAuthService(authRepo, userRepo, rbacRepo, redisClient, svcCfg)
+	// SOLUSI: Masukkan rbacRepo dan menuRepo ke dalam parameter NewAuthService sesuai urutan di servicenya
+	svc := services.NewAuthService(authRepo, userRepo, rbacRepo, menuRepo, redisClient, svcCfg)
 	handler := handlers.NewAuthHandler(svc)
 
 	return &Module{
