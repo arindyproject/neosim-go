@@ -501,96 +501,17 @@ func (s *authService) updateLastLogin(ctx context.Context, user *userModels.User
 	s.userRepo.Update(ctx, user)
 }
 
-// buildTokenResponse membangun response token dari user model
+// ─── buildTokenResponse ───────────────────────────────────────────────────────
+// buildTokenResponse membangun response token dari user model.
+// Seluruh data user diambil dari buildUserResponse agar konsisten dengan Me().
 func (s *authService) buildTokenResponse(ctx context.Context, accessToken, refreshToken string, user *userModels.User) *dto.TokenResponse {
-	settings, _ := user.GetSettings()
-	histories, _ := s.repo.GetUserLoginHistories(ctx, user.ID, 10)
-
-	// 1. Ambil roles dari DB — tanpa preload permissions agar ringan
-	roles, err := s.rbacRepo.GetUserRoles(ctx, user.ID)
-	var roleSimple []rbacDto.RoleSimpleResponse
-	if err == nil {
-		roleSimple = rbacDto.ToRoleSimpleListResponse(roles)
-	} else {
-		roleSimple = []rbacDto.RoleSimpleResponse{}
-	}
-
-	// 2. Ambil semua permissions (dari role + direct) sebagai object lengkap
-	// Gunakan map untuk deduplication berdasarkan permission ID
-	permMap := make(map[int64]rbacDto.PermissionResponse)
-
-	// 2a. Permissions dari role
-	for _, role := range roles {
-		for _, p := range role.Permissions {
-			if _, exists := permMap[p.ID]; !exists {
-				permMap[p.ID] = *rbacDto.ToPermissionResponse(&p)
-			}
-		}
-	}
-
-	// 2b. Direct permissions yang di-grant — override/tambah ke map
-	directPerms, err := s.rbacRepo.GetUserDirectPermissions(ctx, user.ID)
-	if err == nil {
-		for _, up := range directPerms {
-			if !up.IsGranted {
-				// Direct deny — hapus dari map jika ada
-				delete(permMap, up.PermissionID)
-				continue
-			}
-			// Direct grant — tambah jika belum ada
-			if _, exists := permMap[up.PermissionID]; !exists {
-				perm, err := s.rbacRepo.GetPermissionByID(ctx, up.PermissionID)
-				if err == nil && perm != nil {
-					permMap[perm.ID] = *rbacDto.ToPermissionResponse(perm)
-				}
-			}
-		}
-	}
-
-	// 2. Ambil data creator jika CreatedBy tidak nil
-	var creatorDTO *userModels.UserCreator
-	if user.CreatedBy != nil {
-		creatorUser, err := s.userRepo.GetByID(ctx, *user.CreatedBy)
-		if err == nil && creatorUser != nil {
-			creatorDTO = &userModels.UserCreator{
-				ID:       creatorUser.ID,
-				Username: creatorUser.Username,
-				Name:     creatorUser.Name,
-			}
-		}
-	}
-
-	// 3. Convert map ke slice
-	permList := make([]rbacDto.PermissionResponse, 0, len(permMap))
-	for _, p := range permMap {
-		permList = append(permList, p)
-	}
-
+	userResp := s.buildUserResponse(ctx, user)
 	return &dto.TokenResponse{
 		AccessToken:  accessToken,
 		RefreshToken: refreshToken,
 		TokenType:    "Bearer",
 		ExpiresIn:    s.cfg.JWTManager.AccessExpSeconds(),
-		User: userDto.UserResponse{
-			ID:             user.ID,
-			Photo:          user.Photo,
-			PhotoThumbnail: user.PhotoThumbnail,
-			Username:       user.Username,
-			Email:          user.Email,
-			Name:           user.Name,
-			IsSuperadmin:   user.IsSuperadmin,
-			IsStaff:        user.IsStaff,
-			IsActive:       user.IsActive,
-			IsVerified:     user.IsVerified,
-			Roles:          roleSimple, // ← Inject Roles ke DTO Response
-			Permissions:    permList,   // ← Inject Permissions ke DTO Response
-			Settings:       settings,
-			Histories:      histories,
-			LastLoginAt:    user.LastLoginAt,
-			Creator:        creatorDTO,
-			CreatedAt:      types.CustomTime(user.CreatedAt),
-			UpdatedAt:      types.CustomTime(user.UpdatedAt),
-		},
+		User:         *userResp,
 	}
 }
 
@@ -613,58 +534,19 @@ func (s *authService) Me(ctx context.Context, userID int64) (*userDto.UserRespon
 	return s.buildUserResponse(ctx, user), nil
 }
 
-// buildUserResponse membangun UserResponse lengkap (roles, permissions, settings, histories).
+// buildUserResponse membangun UserResponse lengkap (roles, permissions, settings, histories, menu tree).
 // Dipakai oleh Login, RefreshToken, dan Me agar bentuk datanya selalu konsisten.
 func (s *authService) buildUserResponse(ctx context.Context, user *userModels.User) *userDto.UserResponse {
 	settings, _ := user.GetSettings()
 	histories, _ := s.repo.GetUserLoginHistories(ctx, user.ID, 10)
 
-	// 1. Ambil roles dari DB — tanpa preload permissions agar ringan
-	roles, err := s.rbacRepo.GetUserRoles(ctx, user.ID)
-	var roleSimple []rbacDto.RoleSimpleResponse
-	if err == nil {
-		roleSimple = rbacDto.ToRoleSimpleListResponse(roles)
-	} else {
-		roleSimple = []rbacDto.RoleSimpleResponse{}
-	}
+	// roles & permissions efektif user (dari role + direct grant/deny)
+	roleSimple, permList := s.buildUserRolesAndPermissions(ctx, user.ID)
 
-	// 2. Ambil semua permissions (dari role + direct) sebagai object lengkap
-	// Gunakan map untuk deduplication berdasarkan permission ID
-	permMap := make(map[int64]rbacDto.PermissionResponse)
-
-	// 2a. Permissions dari role
-	for _, role := range roles {
-		for _, p := range role.Permissions {
-			if _, exists := permMap[p.ID]; !exists {
-				permMap[p.ID] = *rbacDto.ToPermissionResponse(&p)
-			}
-		}
-	}
-
-	// 2b. Direct permissions yang di-grant — override/tambah ke map
-	directPerms, err := s.rbacRepo.GetUserDirectPermissions(ctx, user.ID)
-	if err == nil {
-		for _, up := range directPerms {
-			if !up.IsGranted {
-				// Direct deny — hapus dari map jika ada
-				delete(permMap, up.PermissionID)
-				continue
-			}
-			// Direct grant — tambah jika belum ada
-			if _, exists := permMap[up.PermissionID]; !exists {
-				perm, err := s.rbacRepo.GetPermissionByID(ctx, up.PermissionID)
-				if err == nil && perm != nil {
-					permMap[perm.ID] = *rbacDto.ToPermissionResponse(perm)
-				}
-			}
-		}
-	}
-
-	// 2. Ambil data creator jika CreatedBy tidak nil
+	// data creator jika CreatedBy tidak nil
 	var creatorDTO *userModels.UserCreator
 	if user.CreatedBy != nil {
-		creatorUser, err := s.userRepo.GetByID(ctx, *user.CreatedBy)
-		if err == nil && creatorUser != nil {
+		if creatorUser, err := s.userRepo.GetByID(ctx, *user.CreatedBy); err == nil && creatorUser != nil {
 			creatorDTO = &userModels.UserCreator{
 				ID:       creatorUser.ID,
 				Username: creatorUser.Username,
@@ -673,13 +555,7 @@ func (s *authService) buildUserResponse(ctx context.Context, user *userModels.Us
 		}
 	}
 
-	// 3. Convert map ke slice
-	permList := make([]rbacDto.PermissionResponse, 0, len(permMap))
-	for _, p := range permMap {
-		permList = append(permList, p)
-	}
-
-	// 4. menu tree
+	// menu tree sesuai role & permission user
 	menuTree, err := s.BuildMenuTreeForUser(ctx, user, roleSimple, permList)
 	if err != nil {
 		menuTree = []*menuDto.MenuTreeSimpelResponse{}
@@ -706,6 +582,50 @@ func (s *authService) buildUserResponse(ctx context.Context, user *userModels.Us
 		CreatedAt:      types.CustomTime(user.CreatedAt),
 		UpdatedAt:      types.CustomTime(user.UpdatedAt),
 	}
+}
+
+// buildUserRolesAndPermissions mengambil roles user dan permissions efektif
+// (permissions dari role + direct grant/deny) yang sudah ter-deduplikasi.
+func (s *authService) buildUserRolesAndPermissions(ctx context.Context, userID int64) ([]rbacDto.RoleSimpleResponse, []rbacDto.PermissionResponse) {
+	// 1. Ambil roles dari DB — tanpa preload permissions agar ringan
+	roles, err := s.rbacRepo.GetUserRoles(ctx, userID)
+	var roleSimple []rbacDto.RoleSimpleResponse
+	if err == nil {
+		roleSimple = rbacDto.ToRoleSimpleListResponse(roles)
+	} else {
+		roleSimple = []rbacDto.RoleSimpleResponse{}
+	}
+
+	// 2. Permissions dari role — dedup berdasarkan permission ID
+	permMap := make(map[int64]rbacDto.PermissionResponse)
+	for _, role := range roles {
+		for _, p := range role.Permissions {
+			if _, exists := permMap[p.ID]; !exists {
+				permMap[p.ID] = *rbacDto.ToPermissionResponse(&p)
+			}
+		}
+	}
+
+	// 3. Direct permissions — deny menghapus, grant menambah
+	if directPerms, err := s.rbacRepo.GetUserDirectPermissions(ctx, userID); err == nil {
+		for _, up := range directPerms {
+			if !up.IsGranted {
+				delete(permMap, up.PermissionID)
+				continue
+			}
+			if _, exists := permMap[up.PermissionID]; !exists {
+				if perm, err := s.rbacRepo.GetPermissionByID(ctx, up.PermissionID); err == nil && perm != nil {
+					permMap[perm.ID] = *rbacDto.ToPermissionResponse(perm)
+				}
+			}
+		}
+	}
+
+	permList := make([]rbacDto.PermissionResponse, 0, len(permMap))
+	for _, p := range permMap {
+		permList = append(permList, p)
+	}
+	return roleSimple, permList
 }
 
 // ─── GetMyMenuTree ─────────────────────────────────────────────────────────────

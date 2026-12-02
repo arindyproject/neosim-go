@@ -240,8 +240,7 @@ func FilterMenuTreeByRBAC(
 	userPermissions []string,
 ) []models.Menu {
 	if len(userRoles) == 0 && len(userPermissions) == 0 {
-		// User tanpa role & permission → hanya menu publik
-		return filterPublicOnly(items)
+		return []models.Menu{}
 	}
 
 	roleSet := make(map[string]struct{}, len(userRoles))
@@ -253,41 +252,13 @@ func FilterMenuTreeByRBAC(
 		permSet[p] = struct{}{}
 	}
 
-	// 1. Tentukan node mana yang "directly allowed"
-	allowed := make(map[int64]bool, len(items))
+	out := make([]models.Menu, 0, len(items))
 	for _, m := range items {
-		allowed[m.ID] = isMenuAllowed(m, roleSet, permSet)
-	}
-
-	// 2. Untuk setiap node yang allowed, tandai semua ancestor-nya sebagai "keep"
-	//    supaya parent tidak hilang.
-	idToMenu := make(map[int64]models.Menu, len(items))
-	for _, m := range items {
-		idToMenu[m.ID] = m
-	}
-	keep := make(map[int64]bool, len(items))
-	var markAncestors func(id int64)
-	markAncestors = func(id int64) {
-		if keep[id] {
-			return
+		// Menu tanpa role & permission (publik) → skip
+		if len(m.Roles) == 0 && len(m.Permissions) == 0 {
+			continue
 		}
-		keep[id] = true
-		m, ok := idToMenu[id]
-		if !ok || m.ParentID == nil {
-			return
-		}
-		markAncestors(*m.ParentID)
-	}
-	for id, ok := range allowed {
-		if ok {
-			markAncestors(id)
-		}
-	}
-
-	// 3. Bangun hasil: node yang keep DAN (allowed ATAU punya descendant allowed)
-	out := make([]models.Menu, 0, len(keep))
-	for _, m := range items {
-		if keep[m.ID] {
+		if isMenuAllowed(m, roleSet, permSet) {
 			out = append(out, m)
 		}
 	}
