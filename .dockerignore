@@ -1,8 +1,0 @@
-.git
-*.md
-Dockerfile
-docker-compose.yml
-.dockerignore
-tmp/
-uploads/
-config/.env*
