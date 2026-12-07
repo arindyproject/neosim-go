@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Neosim API Docs - RapiDoc</title>
+    <script type="module" src="https://unpkg.com/rapidoc/dist/rapidoc-min.js"></script>
+</head>
+
+<body style="margin:0;">
+    <rapi-doc id="thedoc" spec-url="/swagger/doc.json" theme="dark" render-style="read" show-header="false"
+        on-nav-tag-click="expand-collapse"></rapi-doc>
+
+    <script>
+        const rapidocEl = document.getElementById('thedoc');
+        rapidocEl.addEventListener('spec-loaded', (e) => {
+            if (e.detail && Array.isArray(e.detail.tags)) {
+                e.detail.tags.forEach((tag) => {
+                    tag.expanded = false;
+                });
+                rapidocEl.requestUpdate();
+            }
+        });
+    </script>
+</body>
+
+</html>

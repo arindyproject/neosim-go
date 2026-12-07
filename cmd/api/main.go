@@ -124,6 +124,12 @@ func main() {
 				"displayRequestDuration": "true",
 			}),
 		)))
+
+		// Sajikan file HTML terpisah dari folder docs/rapidoc.html
+		e.GET("/docs", func(c *echo.Context) error {
+			http.ServeFile(c.Response(), c.Request(), "docs/rapidoc.html")
+			return nil
+		})
 	}
 
 	// Debug: uncomment untuk cek routes terdaftar
