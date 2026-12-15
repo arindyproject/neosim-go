@@ -2,17 +2,17 @@ package seeders
 
 import (
 	"log"
+	"sort"
 
 	"neosim_go/internal/modules/rbac/models"
-	"neosim_go/internal/modules/rbac/tests/factories"
-
 	userModels "neosim_go/internal/modules/users/models"
 
 	"gorm.io/gorm"
 )
 
 type RBACSeeder struct {
-	db *gorm.DB
+	db   *gorm.DB
+	data *SeedData
 }
 
 func NewRBACSeeder(db *gorm.DB) *RBACSeeder {
@@ -23,6 +23,12 @@ func NewRBACSeeder(db *gorm.DB) *RBACSeeder {
 
 func (s *RBACSeeder) Run() error {
 	log.Println("🌱 Seeding RBAC...")
+
+	data, err := LoadSeedData()
+	if err != nil {
+		return err
+	}
+	s.data = data
 
 	perms, err := s.seedPermissions()
 	if err != nil {
@@ -38,11 +44,7 @@ func (s *RBACSeeder) Run() error {
 		return err
 	}
 
-	if err := s.assignRolesToUsers(roles); err != nil {
-		return err
-	}
-
-	if err := s.assignPermissionsToUsers(perms); err != nil {
+	if err := s.assignToUsers(perms, roles); err != nil {
 		return err
 	}
 
@@ -53,67 +55,44 @@ func (s *RBACSeeder) Run() error {
 func (s *RBACSeeder) Fresh() error {
 	log.Println("🗑️  Reset data RBAC...")
 
-	if err := s.db.Exec("DELETE FROM role_permissions").Error; err != nil {
-		return err
+	tables := []string{
+		"user_permissions",
+		"user_roles",
+		"role_permissions",
+		"roles",
+		"permissions",
 	}
-	if err := s.db.Exec("DELETE FROM roles").Error; err != nil {
-		return err
-	}
-	if err := s.db.Exec("DELETE FROM permissions").Error; err != nil {
-		return err
+	for _, t := range tables {
+		if err := s.db.Exec("DELETE FROM " + t).Error; err != nil {
+			return err
+		}
 	}
 
-	// reset sequence (optional, PostgreSQL)
-	s.db.Exec("ALTER SEQUENCE role_permissions_role_id_seq RESTART WITH 1")
-	s.db.Exec("ALTER SEQUENCE roles_id_seq RESTART WITH 1")
-	s.db.Exec("ALTER SEQUENCE permissions_id_seq RESTART WITH 1")
+	for _, seq := range []string{
+		"user_permissions_id_seq",
+		"user_roles_id_seq",
+		"role_permissions_id_seq",
+		"roles_id_seq",
+		"permissions_id_seq",
+	} {
+		s.db.Exec("ALTER SEQUENCE " + seq + " RESTART WITH 1")
+	}
 
 	log.Println("✅ Data RBAC direset.")
 	return s.Run()
 }
 
-// ─── PERMISSIONS ───────────────────────────────────────────────────────────────
+// ─── PERMISSIONS (dari JSON) ───────────────────────────────────────────────────
 
 func (s *RBACSeeder) seedPermissions() (map[string]*models.Permission, error) {
-	log.Println("   🔑 Seeding permissions...")
+	log.Printf("   🔑 Seeding %d permissions dari JSON...", len(s.data.Permissions))
 
-	list := []*models.Permission{
-		//users
-		factories.MakeUserReadPermission("users"),
-		factories.MakeUserWritePermission("users"),
-		factories.MakeUserUpdatePermission("users"),
-		factories.MakeUserDeletePermission("users"),
-		factories.MakeUserAllPermission("users"),
-		//roles
-		factories.MakeUserReadPermission("roles"),
-		factories.MakeUserWritePermission("roles"),
-		factories.MakeUserUpdatePermission("roles"),
-		factories.MakeUserDeletePermission("roles"),
-		factories.MakeUserAllPermission("roles"),
-		//permissions
-		factories.MakeUserReadPermission("permissions"),
-		factories.MakeUserWritePermission("permissions"),
-		factories.MakeUserUpdatePermission("permissions"),
-		factories.MakeUserDeletePermission("permissions"),
-		factories.MakeUserAllPermission("permissions"),
-		//any
-		factories.MakeUserReadPermission("any"),
-		factories.MakeUserWritePermission("any"),
-		factories.MakeUserUpdatePermission("any"),
-		factories.MakeUserDeletePermission("any"),
-		factories.MakeUserAllPermission("any"),
-		//master
-		factories.MakeUserWritePermission("master"),
-		factories.MakeUserUpdatePermission("master"),
-		factories.MakeUserDeletePermission("master"),
-		factories.MakeUserAllPermission("master"),
-	}
+	result := make(map[string]*models.Permission, len(s.data.Permissions))
 
-	result := make(map[string]*models.Permission)
+	for _, seed := range s.data.Permissions {
+		perm := seed.BuildPermission()
 
-	for _, perm := range list {
 		var existing models.Permission
-
 		err := s.db.Where("name = ?", perm.Name).First(&existing).Error
 		if err == nil {
 			log.Printf("   ⏭️  Permission '%s' sudah ada", perm.Name)
@@ -124,7 +103,6 @@ func (s *RBACSeeder) seedPermissions() (map[string]*models.Permission, error) {
 		if err := s.db.Create(perm).Error; err != nil {
 			return nil, err
 		}
-
 		log.Printf("   ✅ Permission '%s' dibuat", perm.Name)
 		result[perm.Name] = perm
 	}
@@ -132,23 +110,17 @@ func (s *RBACSeeder) seedPermissions() (map[string]*models.Permission, error) {
 	return result, nil
 }
 
-// ─── ROLES ─────────────────────────────────────────────────────────────────────
+// ─── ROLES (dari JSON) ─────────────────────────────────────────────────────────
 
 func (s *RBACSeeder) seedRoles() (map[string]*models.Role, error) {
-	log.Println("   👥 Seeding roles...")
+	log.Printf("   👥 Seeding %d roles dari JSON...", len(s.data.Roles))
 
-	list := []*models.Role{
-		factories.MakeSuperuserRole(),
-		factories.MakeAdminRole(),
-		factories.MakeUserRole(),
-		factories.MakeGuestRole(),
-	}
+	result := make(map[string]*models.Role, len(s.data.Roles))
 
-	result := make(map[string]*models.Role)
+	for _, seed := range s.data.Roles {
+		role := seed.BuildRole()
 
-	for _, role := range list {
 		var existing models.Role
-
 		err := s.db.Where("name = ?", role.Name).First(&existing).Error
 		if err == nil {
 			log.Printf("   ⏭️  Role '%s' sudah ada", role.Name)
@@ -159,7 +131,6 @@ func (s *RBACSeeder) seedRoles() (map[string]*models.Role, error) {
 		if err := s.db.Create(role).Error; err != nil {
 			return nil, err
 		}
-
 		log.Printf("   ✅ Role '%s' dibuat", role.Name)
 		result[role.Name] = role
 	}
@@ -167,54 +138,44 @@ func (s *RBACSeeder) seedRoles() (map[string]*models.Role, error) {
 	return result, nil
 }
 
-// ─── ASSIGNMENT (CORE RBAC) ────────────────────────────────────────────────────
+// ─── ASSIGN permission → role (dari JSON) ──────────────────────────────────────
 
 func (s *RBACSeeder) assignPermissionsToRoles(
 	perms map[string]*models.Permission,
 	roles map[string]*models.Role,
 ) error {
-
 	log.Println("   🔗 Assign permissions ke roles...")
 
-	assign := map[string][]string{
-		"superuser": {
-			"users:manage",
-		},
-		"admin": {
-			"users:read",
-			"users:write",
-			"users:delete",
-		},
-		"user": {
-			"users:read",
-		},
-		"guest": {},
-	}
+	for _, roleSeed := range s.data.Roles {
+		role, ok := roles[roleSeed.Name]
+		if !ok {
+			log.Printf("   ⚠️  Role '%s' tidak ditemukan, skip", roleSeed.Name)
+			continue
+		}
 
-	for roleName, permNames := range assign {
-		role := roles[roleName]
-
-		for _, permName := range permNames {
-			perm := perms[permName]
+		for _, permName := range roleSeed.Permissions {
+			perm, ok := perms[permName]
+			if !ok {
+				log.Printf("   ⚠️  Permission '%s' tidak ditemukan, skip", permName)
+				continue
+			}
 
 			var count int64
-			s.db.Model(&models.RolePermission{}).
+			if err := s.db.Model(&models.RolePermission{}).
 				Where("role_id = ? AND permission_id = ?", role.ID, perm.ID).
-				Count(&count)
-
+				Count(&count).Error; err != nil {
+				return err
+			}
 			if count > 0 {
 				continue
 			}
 
-			err := s.db.Create(&models.RolePermission{
+			if err := s.db.Create(&models.RolePermission{
 				RoleID:       role.ID,
 				PermissionID: perm.ID,
-			}).Error
-
-			if err != nil {
+			}).Error; err != nil {
 				return err
 			}
-
 			log.Printf("   ✅ %s -> %s", role.Name, perm.Name)
 		}
 	}
@@ -222,151 +183,159 @@ func (s *RBACSeeder) assignPermissionsToRoles(
 	return nil
 }
 
-// ─── ASSIGNMENT Role To User ────────────────────────────────────────────────────
-func (s *RBACSeeder) assignRolesToUsers(roles map[string]*models.Role) error {
-	log.Println("   🔗 Assign roles ke users...")
-	// Ambil user superadmin
-	var superadmin userModels.User
-	if err := s.db.Where("username = ?", "superadmin").First(&superadmin).Error; err != nil {
-		log.Printf("   ⚠️  superadmin tidak ditemukan, skip assign role: %v", err)
-		return nil
-	}
+// ─── ASSIGN role + permission → user (dari JSON) ──────────────────────────────
 
-	// Assign semua role ke superuser
-	for _, role := range roles {
-		var count int64
-		s.db.Model(&models.UserRole{}).
-			Where("user_id = ? AND role_id = ?", superadmin.ID, role.ID).
-			Count(&count)
+func (s *RBACSeeder) assignToUsers(
+	perms map[string]*models.Permission,
+	roles map[string]*models.Role,
+) error {
+	log.Println("   🔗 Assign roles & permissions ke users...")
 
-		if count > 0 {
+	roleList := sortedRoles(roles)
+	permList := sortedPermissions(perms)
+
+	// 1) aturan khusus dari JSON (mis. superadmin)
+	for username, ua := range s.data.UserAssignments {
+		var user userModels.User
+		if err := s.db.Where("username = ?", username).First(&user).Error; err != nil {
+			log.Printf("   ⚠️  user '%s' tidak ditemukan, skip", username)
 			continue
 		}
-
-		err := s.db.Create(&models.UserRole{
-			UserID: superadmin.ID,
-			RoleID: role.ID,
-		}).Error
-
-		if err != nil {
+		if err := s.applyAssignment(user, ua, roleList, permList, true); err != nil {
 			return err
 		}
-
-		log.Printf("   ✅ User '%s' diberikan role '%s'", superadmin.Username, role.Name)
 	}
 
-	//buat user random untuk role random
-	//-----------------------------------------------------------------------------------
+	// 2) user lain pakai default_user rule
+	defaultRule, hasDefault := s.data.UserAssignments["default_user"]
+	if !hasDefault {
+		defaultRule = UserAssign{Roles: "one", Permissions: "one"}
+	}
+
 	users := []userModels.User{}
 	if err := s.db.Find(&users).Error; err != nil {
-		log.Printf("   ⚠️  Gagal mengambil users untuk assign role: %v", err)
+		log.Printf("   ⚠️  Gagal mengambil users: %v", err)
 		return nil
 	}
 
 	for _, user := range users {
-		if user.Username == "superadmin" {
-			continue
+		if _, special := s.data.UserAssignments[user.Username]; special {
+			continue // sudah di-handle di langkah 1
 		}
-
-		for _, role := range roles {
-			var count int64
-			s.db.Model(&models.UserRole{}).
-				Where("user_id = ? AND role_id = ?", user.ID, role.ID).
-				Count(&count)
-
-			if count > 0 {
-				continue
-			}
-
-			err := s.db.Create(&models.UserRole{
-				UserID: user.ID,
-				RoleID: role.ID,
-			}).Error
-
-			if err != nil {
-				return err
-			}
-
-			log.Printf("   ✅ User '%s' diberikan role '%s'", user.Username, role.Name)
-			break // assign 1 role saja untuk user selain superuser
+		if err := s.applyAssignment(user, defaultRule, roleList, permList, true); err != nil {
+			return err
 		}
 	}
 
 	return nil
 }
 
-// ─── ASSIGNMENT Permission To User ────────────────────────────────────────────────
-func (s *RBACSeeder) assignPermissionsToUsers(perms map[string]*models.Permission) error {
-	log.Println("   🔗 Assign permissions langsung ke users...")
-
-	// Ambil user superuser
-	var superadmin userModels.User
-	if err := s.db.Where("username = ?", "superadmin").First(&superadmin).Error; err != nil {
-		log.Printf("   ⚠️  superadmin tidak ditemukan, skip assign direct permission: %v", err)
-		return nil
-	}
-
-	// Assign semua permission ke superadmin
-	for _, perm := range perms {
-		var count int64
-		s.db.Model(&models.UserPermission{}).
-			Where("user_id = ? AND permission_id = ?", superadmin.ID, perm.ID).
-			Count(&count)
-
-		if count > 0 {
-			continue
-		}
-
-		err := s.db.Create(&models.UserPermission{
-			UserID:       superadmin.ID,
-			PermissionID: perm.ID,
-			IsGranted:    true,
-		}).Error
-
-		if err != nil {
-			return err
-		}
-
-		log.Printf("   ✅ User '%s' diberikan direct permission '%s'", superadmin.Username, perm.Name)
-	}
-
-	// ambil user random untuk permission
-	// -----------------------------------------------------------------------------------
-	users := []userModels.User{}
-
-	if err := s.db.Find(&users).Error; err != nil {
-		log.Printf("   ⚠️  Gagal mengambil users untuk assign permission: %v", err)
-		return nil
-	}
-
-	for _, user := range users {
-		if user.Username == "superadmin" {
-			continue
-		}
-
-		for _, prm := range perms {
-			var count int64
-			s.db.Model(&models.UserRole{}).
-				Where("user_id = ? AND role_id = ?", user.ID, prm.ID).
-				Count(&count)
-
-			if count > 0 {
-				continue
-			}
-
-			err := s.db.Create(&models.UserPermission{
-				UserID:       user.ID,
-				PermissionID: prm.ID,
-			}).Error
-
-			if err != nil {
+func (s *RBACSeeder) applyAssignment(
+	user userModels.User,
+	rule UserAssign,
+	roleList []*models.Role,
+	permList []*models.Permission,
+	granted bool,
+) error {
+	// ── Roles ──
+	switch rule.Roles {
+	case "all":
+		for _, r := range roleList {
+			if err := s.grantRole(user.ID, r.ID); err != nil {
 				return err
 			}
-
-			log.Printf("   ✅ User '%s' diberikan Permission '%s'", user.Username, prm.Name)
-			break // assign 1 Permission saja untuk user selain superuser
+			log.Printf("   ✅ User '%s' → role '%s'", user.Username, r.Name)
 		}
+	case "one":
+		if len(roleList) > 0 {
+			r := roleList[int(user.ID)%len(roleList)]
+			if err := s.grantRole(user.ID, r.ID); err != nil {
+				return err
+			}
+			log.Printf("   ✅ User '%s' → role '%s'", user.Username, r.Name)
+		}
+	case "none", "":
+		// skip
+	}
+
+	// ── Permissions ──
+	switch rule.Permissions {
+	case "all":
+		for _, p := range permList {
+			if err := s.grantPermission(user.ID, p.ID, granted); err != nil {
+				return err
+			}
+			log.Printf("   ✅ User '%s' → perm '%s'", user.Username, p.Name)
+		}
+	case "one":
+		if len(permList) > 0 {
+			p := permList[int(user.ID)%len(permList)]
+			if err := s.grantPermission(user.ID, p.ID, granted); err != nil {
+				return err
+			}
+			log.Printf("   ✅ User '%s' → perm '%s'", user.Username, p.Name)
+		}
+	case "none", "":
+		// skip
 	}
 
 	return nil
+}
+
+// ─── HELPERS ───────────────────────────────────────────────────────────────────
+
+func (s *RBACSeeder) grantRole(userID, roleID int64) error {
+	var count int64
+	if err := s.db.Model(&models.UserRole{}).
+		Where("user_id = ? AND role_id = ?", userID, roleID).
+		Count(&count).Error; err != nil {
+		return err
+	}
+	if count > 0 {
+		return nil
+	}
+	return s.db.Create(&models.UserRole{UserID: userID, RoleID: roleID}).Error
+}
+
+func (s *RBACSeeder) grantPermission(userID, permID int64, granted bool) error {
+	var count int64
+	if err := s.db.Model(&models.UserPermission{}).
+		Where("user_id = ? AND permission_id = ?", userID, permID).
+		Count(&count).Error; err != nil {
+		return err
+	}
+	if count > 0 {
+		return nil
+	}
+	return s.db.Create(&models.UserPermission{
+		UserID:       userID,
+		PermissionID: permID,
+		IsGranted:    granted,
+	}).Error
+}
+
+func sortedRoles(m map[string]*models.Role) []*models.Role {
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	out := make([]*models.Role, 0, len(m))
+	for _, k := range keys {
+		out = append(out, m[k])
+	}
+	return out
+}
+
+func sortedPermissions(m map[string]*models.Permission) []*models.Permission {
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	out := make([]*models.Permission, 0, len(m))
+	for _, k := range keys {
+		out = append(out, m[k])
+	}
+	return out
 }

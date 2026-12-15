@@ -1,0 +1,47 @@
+{
+  "permissions": [
+    { "resource": "users",       "action": "read"   },
+    { "resource": "users",       "action": "write"  },
+    { "resource": "users",       "action": "update" },
+    { "resource": "users",       "action": "delete" },
+    { "resource": "users",       "action": "manage" },
+
+    { "resource": "roles",       "action": "read"   },
+    { "resource": "roles",       "action": "write"  },
+    { "resource": "roles",       "action": "update" },
+    { "resource": "roles",       "action": "delete" },
+    { "resource": "roles",       "action": "manage" },
+
+    { "resource": "permissions", "action": "read"   },
+    { "resource": "permissions", "action": "write"  },
+    { "resource": "permissions", "action": "update" },
+    { "resource": "permissions", "action": "delete" },
+    { "resource": "permissions", "action": "manage" },
+
+    { "resource": "any",         "action": "read"   },
+    { "resource": "any",         "action": "write"  },
+    { "resource": "any",         "action": "update" },
+    { "resource": "any",         "action": "delete" },
+    { "resource": "any",         "action": "manage" },
+
+    { "resource": "master",      "action": "write"  },
+    { "resource": "master",      "action": "update" },
+    { "resource": "master",      "action": "delete" },
+    { "resource": "master",      "action": "manage" },
+
+    { "resource": "menu",       "action": "read"   },
+    { "resource": "menu",       "action": "write"  },
+    { "resource": "menu",       "action": "update" },
+    { "resource": "menu",       "action": "delete" },
+    { "resource": "menu",       "action": "manage" },
+
+
+    { "resource": "kepegawaian",  "action": "read"   },
+    { "resource": "kepegawaian",  "action": "write"  },
+    { "resource": "kepegawaian",  "action": "update" },
+    { "resource": "kepegawaian",  "action": "delete" },
+    { "resource": "kepegawaian",  "action": "manage" }
+
+    
+  ]
+}

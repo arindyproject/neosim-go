@@ -3,21 +3,23 @@ package factories
 import (
 	"fmt"
 	"math/rand"
+	"sync"
 	"time"
 
 	"neosim_go/internal/modules/rbac/models"
 )
 
-var roleRng = rand.New(rand.NewSource(time.Now().UnixNano()))
+var (
+	roleRng   = rand.New(rand.NewSource(time.Now().UnixNano()))
+	roleRngMu sync.Mutex
+)
 
 type RoleFactory struct {
 	overrides map[string]interface{}
 }
 
 func NewRoleFactory() *RoleFactory {
-	return &RoleFactory{
-		overrides: make(map[string]interface{}),
-	}
+	return &RoleFactory{overrides: make(map[string]interface{})}
 }
 
 func (f *RoleFactory) With(field string, value interface{}) *RoleFactory {
@@ -25,8 +27,18 @@ func (f *RoleFactory) With(field string, value interface{}) *RoleFactory {
 	return f
 }
 
+func (f *RoleFactory) clone() *RoleFactory {
+	nf := NewRoleFactory()
+	for k, v := range f.overrides {
+		nf.overrides[k] = v
+	}
+	return nf
+}
+
 func (f *RoleFactory) Make() *models.Role {
+	roleRngMu.Lock()
 	idx := roleRng.Intn(999999)
+	roleRngMu.Unlock()
 
 	name := fmt.Sprintf("role_%d", idx)
 	displayName := fmt.Sprintf("Role %d", idx)
@@ -60,69 +72,40 @@ func (f *RoleFactory) Make() *models.Role {
 func (f *RoleFactory) MakeMany(n int) []*models.Role {
 	items := make([]*models.Role, n)
 	for i := 0; i < n; i++ {
-		items[i] = NewRoleFactory().Make()
+		items[i] = f.clone().Make()
 	}
 	return items
 }
 
-// Make Roles
-func MakeSuperuserRole() *models.Role {
+// ─── Role standar ─────────────────────────────────────────────────────────────
+
+func makeSystemRole(name, displayName string) *models.Role {
 	return &models.Role{
-		Name:        "superuser",
-		DisplayName: "Superuser",
-		Description: nil,
+		Name:        name,
+		DisplayName: displayName,
 		IsSystem:    true,
 	}
 }
 
-func MakeAdminRole() *models.Role {
-	return &models.Role{
-		Name:        "admin",
-		DisplayName: "Administrator",
-		Description: nil,
-		IsSystem:    true,
-	}
+func MakeSuperuserRole() *models.Role { return makeSystemRole("superuser", "Superuser") }
+func MakeAdminRole() *models.Role     { return makeSystemRole("admin", "Administrator") }
+func MakeUserRole() *models.Role      { return makeSystemRole("user", "User") }
+func MakeGuestRole() *models.Role     { return makeSystemRole("guest", "Guest") }
+
+func makeRoleWithPermissions(base *models.Role, perms []models.Permission) *models.Role {
+	base.Permissions = perms
+	return base
 }
 
-func MakeUserRole() *models.Role {
-	return &models.Role{
-		Name:        "user",
-		DisplayName: "User",
-		Description: nil,
-		IsSystem:    true,
-	}
-}
-
-func MakeGuestRole() *models.Role {
-	return &models.Role{
-		Name:        "guest",
-		DisplayName: "Guest",
-		Description: nil,
-		IsSystem:    true,
-	}
-}
-
-// makse assing permission ke role UserPermission ke superuser, admin
 func MakeSuperuserRoleWithPermissions(perms []models.Permission) *models.Role {
-	role := MakeSuperuserRole()
-	role.Permissions = perms
-	return role
+	return makeRoleWithPermissions(MakeSuperuserRole(), perms)
 }
-
 func MakeAdminRoleWithPermissions(perms []models.Permission) *models.Role {
-	role := MakeAdminRole()
-	role.Permissions = perms
-	return role
+	return makeRoleWithPermissions(MakeAdminRole(), perms)
 }
-
 func MakeUserRoleWithPermissions(perms []models.Permission) *models.Role {
-	role := MakeUserRole()
-	role.Permissions = perms
-	return role
+	return makeRoleWithPermissions(MakeUserRole(), perms)
 }
-
 func MakeGuestRoleWithPermissions(perms []models.Permission) *models.Role {
-	role := MakeGuestRole()
-	role.Permissions = perms
-	return role
+	return makeRoleWithPermissions(MakeGuestRole(), perms)
 }

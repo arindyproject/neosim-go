@@ -3,12 +3,16 @@ package factories
 import (
 	"fmt"
 	"math/rand"
+	"sync"
 	"time"
 
 	"neosim_go/internal/modules/rbac/models"
 )
 
-var permRng = rand.New(rand.NewSource(time.Now().UnixNano()))
+var (
+	permRng   = rand.New(rand.NewSource(time.Now().UnixNano()))
+	permRngMu sync.Mutex
+)
 
 type PermissionFactory struct {
 	overrides map[string]interface{}
@@ -25,8 +29,18 @@ func (f *PermissionFactory) With(field string, value interface{}) *PermissionFac
 	return f
 }
 
+func (f *PermissionFactory) clone() *PermissionFactory {
+	nf := NewPermissionFactory()
+	for k, v := range f.overrides {
+		nf.overrides[k] = v
+	}
+	return nf
+}
+
 func (f *PermissionFactory) Make() *models.Permission {
+	permRngMu.Lock()
 	idx := permRng.Intn(999999)
+	permRngMu.Unlock()
 
 	name := fmt.Sprintf("resource_%d:read", idx)
 	displayName := fmt.Sprintf("Read Resource %d", idx)
@@ -61,62 +75,43 @@ func (f *PermissionFactory) Make() *models.Permission {
 	}
 }
 
+// MakeMany sekarang meneruskan overrides ke setiap item
 func (f *PermissionFactory) MakeMany(n int) []*models.Permission {
 	items := make([]*models.Permission, n)
 	for i := 0; i < n; i++ {
-		items[i] = NewPermissionFactory().Make()
+		items[i] = f.clone().Make()
 	}
 	return items
 }
 
-// Make Permmission untuk Users
-// ---- Resource: users, Actions: read, write, delete, all
-func MakeUserReadPermission(resourceName string) *models.Permission {
+// ─── Helper permission standar ────────────────────────────────────────────────
+
+func makePermission(resourceName, action, displayVerb string) *models.Permission {
 	return &models.Permission{
-		Name:        fmt.Sprintf("%s:read", resourceName),
-		DisplayName: fmt.Sprintf("Read %s", resourceName),
+		Name:        fmt.Sprintf("%s:%s", resourceName, action),
+		DisplayName: fmt.Sprintf("%s %s", displayVerb, resourceName),
 		Description: nil,
 		Resource:    resourceName,
-		Action:      "read",
+		Action:      action,
 	}
+}
+
+func MakeUserReadPermission(resourceName string) *models.Permission {
+	return makePermission(resourceName, "read", "Read")
 }
 
 func MakeUserWritePermission(resourceName string) *models.Permission {
-	return &models.Permission{
-		Name:        fmt.Sprintf("%s:write", resourceName),
-		DisplayName: fmt.Sprintf("Write %s", resourceName),
-		Description: nil,
-		Resource:    resourceName,
-		Action:      "write",
-	}
+	return makePermission(resourceName, "write", "Write")
 }
 
 func MakeUserUpdatePermission(resourceName string) *models.Permission {
-	return &models.Permission{
-		Name:        fmt.Sprintf("%s:update", resourceName),
-		DisplayName: fmt.Sprintf("Update %s", resourceName),
-		Description: nil,
-		Resource:    resourceName,
-		Action:      "update",
-	}
+	return makePermission(resourceName, "update", "Update")
 }
 
 func MakeUserDeletePermission(resourceName string) *models.Permission {
-	return &models.Permission{
-		Name:        fmt.Sprintf("%s:delete", resourceName),
-		DisplayName: fmt.Sprintf("Delete %s", resourceName),
-		Description: nil,
-		Resource:    resourceName,
-		Action:      "delete",
-	}
+	return makePermission(resourceName, "delete", "Delete")
 }
 
 func MakeUserAllPermission(resourceName string) *models.Permission {
-	return &models.Permission{
-		Name:        fmt.Sprintf("%s:manage", resourceName),
-		DisplayName: fmt.Sprintf("All permissions for %s", resourceName),
-		Description: nil,
-		Resource:    resourceName,
-		Action:      "manage",
-	}
+	return makePermission(resourceName, "manage", "All permissions for")
 }

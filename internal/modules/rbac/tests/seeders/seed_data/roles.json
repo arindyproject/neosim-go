@@ -1,0 +1,47 @@
+{
+  "roles": [
+    {
+      "name": "superuser",
+      "display_name": "Superuser",
+      "description": "Akses penuh ke seluruh sistem",
+      "is_system": true,
+      "permissions": [
+            "users:manage",
+            "roles:manage",
+            "permissions:manage",
+            "master:manage",
+            "menu:manage",
+            "kepegawaian:manage"
+        ]
+    },
+    {
+      "name": "user",
+      "display_name": "User",
+      "description": "User biasa",
+      "is_system": true,
+      "permissions": ["users:read"]
+    },
+    {
+      "name": "guest",
+      "display_name": "Guest",
+      "description": "Tamu tanpa akses",
+      "is_system": true,
+      "permissions": []
+    },
+    {
+        "name": "kepegawaian",
+        "display_name": "Kepegawaian",
+        "description": "Akses ke modul kepegawaian",
+        "is_system": true,
+        "permissions": [
+            "kepegawaian:manage",
+            "users:read",
+            "users:write",
+            "users:update",
+            "master:view",
+            "master:write",
+            "master:update"
+        ]
+    }
+  ]
+}

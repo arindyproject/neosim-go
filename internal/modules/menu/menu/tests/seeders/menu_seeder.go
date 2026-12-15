@@ -1,17 +1,33 @@
 package seeders
 
 import (
+	_ "embed"
+	"encoding/json"
 	"log"
-
 	"neosim_go/internal/modules/menu/menu/models"
 	"neosim_go/internal/modules/menu/menu/tests/factories"
 
 	"gorm.io/gorm"
 )
 
+//go:embed menus.json
+var menusJSON []byte
+
 // MenuSeeder mengelola seeding data Menu
 type MenuSeeder struct {
 	db *gorm.DB
+}
+
+type jsonMenu struct {
+	ID          int64    `json:"id"`
+	Name        string   `json:"name"`
+	Link        string   `json:"link"`
+	Icon        string   `json:"icon"`
+	Order       int      `json:"order"`
+	IsActive    bool     `json:"is_active"`
+	Roles       []string `json:"roles"`
+	Permissions []string `json:"permissions"`
+	ParentID    *int64   `json:"parent_id"`
 }
 
 func NewMenuSeeder(db *gorm.DB) *MenuSeeder {
@@ -21,13 +37,28 @@ func NewMenuSeeder(db *gorm.DB) *MenuSeeder {
 func (s *MenuSeeder) Run() error {
 	log.Println("🌱 Seeding menus...")
 
-	items := factories.NewMenuFactory().MakeMany(10)
-	for _, item := range items {
-		if err := s.db.Create(item).Error; err != nil {
-			log.Printf("   ⚠️  Gagal membuat Menu: %v", err)
-			continue
+	var menuItems []models.Menu
+	if err := json.Unmarshal(menusJSON, &menuItems); err != nil {
+		return err
+	}
+
+	// Peta/Map untuk menyimpan referensi ID berdasarkan Name (guna efisiensi pencarian relasi)
+	mapMenu := make(map[string]int64)
+	for _, item := range menuItems {
+
+		var existing models.Menu
+		// Cek eksistensi agar tidak duplikat jika dijalankan ulang
+		err := s.db.Where("name = ?", item.Name).First(&existing).Error
+		if err == gorm.ErrRecordNotFound {
+			if err := s.db.Create(&item).Error; err != nil {
+				log.Printf("   ⚠️  Gagal membuat Menu: %v", err)
+				continue
+			}
+			mapMenu[item.Name] = item.ID
+			log.Printf("   ✅ Menu '%s' dibuat.", item.Name)
+		} else {
+			mapMenu[existing.Name] = existing.ID
 		}
-		log.Printf("   ✅ Menu '%s' dibuat.", item.Name)
 	}
 
 	log.Println("✅ menus seeding selesai!")

@@ -1,6 +1,7 @@
 package factories
 
 import (
+	"strconv"
 	"time"
 
 	"neosim_go/internal/modules/rbac/models"
@@ -37,18 +38,20 @@ func MakePermissionList(count int) []models.Permission {
 		{"roles:read", "roles", "read"},
 		{"roles:create", "roles", "create"},
 	}
+	now := time.Now()
 	for i := 0; i < count; i++ {
 		idx := i % len(names)
-		desc := "Permission " + names[idx][0]
+		name := names[idx][0]
+		desc := "Permission " + name
 		perms[i] = models.Permission{
 			ID:          int64(i + 1),
-			Name:        names[idx][0],
-			DisplayName: names[idx][0],
+			Name:        name,
+			DisplayName: name, // catatan: bisa diubah jadi proper display name
 			Description: &desc,
 			Resource:    names[idx][1],
 			Action:      names[idx][2],
-			CreatedAt:   time.Now(),
-			UpdatedAt:   time.Now(),
+			CreatedAt:   now,
+			UpdatedAt:   now,
 		}
 	}
 	return perms
@@ -88,6 +91,7 @@ func MakeRoleWithPermissions() *models.Role {
 		*MakePermission(func(p *models.Permission) {
 			p.ID = 2
 			p.Name = "users:create"
+			p.DisplayName = "Create Users" // fix: display name konsisten
 			p.Action = "create"
 		}),
 	}
@@ -96,16 +100,18 @@ func MakeRoleWithPermissions() *models.Role {
 
 func MakeRoleList(count int) []models.Role {
 	roles := make([]models.Role, count)
+	now := time.Now()
 	for i := 0; i < count; i++ {
 		desc := "Role testing"
+		n := strconv.Itoa(i + 1)
 		roles[i] = models.Role{
 			ID:          int64(i + 1),
-			Name:        "role_" + itoa(i+1),
-			DisplayName: "Role " + itoa(i+1),
+			Name:        "role_" + n,
+			DisplayName: "Role " + n,
 			Description: &desc,
 			IsSystem:    false,
-			CreatedAt:   time.Now(),
-			UpdatedAt:   time.Now(),
+			CreatedAt:   now,
+			UpdatedAt:   now,
 		}
 	}
 	return roles
@@ -144,14 +150,4 @@ func MakeUser(overrides ...func(*userModels.User)) *userModels.User {
 	return u
 }
 
-func itoa(i int) string {
-	if i == 0 {
-		return "0"
-	}
-	digits := []byte{}
-	for i > 0 {
-		digits = append([]byte{byte('0' + i%10)}, digits...)
-		i /= 10
-	}
-	return string(digits)
-}
+// itoa dihapus — pakai strconv.Itoa

@@ -1,0 +1,12 @@
+{
+  "user_assignments": {
+    "superadmin": {
+      "roles": "all",
+      "permissions": "all"
+    },
+    "default_user": {
+      "roles": "one",
+      "permissions": "one"
+    }
+  }
+}
