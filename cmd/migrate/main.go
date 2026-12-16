@@ -32,6 +32,9 @@ import (
 	// Menu
 	_ "neosim_go/internal/modules/menu/menu"
 
+	// Farmasi
+	_ "neosim_go/internal/modules/farmasi/farmasi"
+
 	// artikel
 	_ "neosim_go/internal/modules/artikel/artikel"
 	_ "neosim_go/internal/modules/artikel/kategori"
@@ -78,6 +81,8 @@ func main() {
 		"Kepegawaian: Jabatan",
 
 		"Menu: Menu",
+
+		"Farmasi: Farmasi",
 
 		"Artikel: Artikel",
 		"Artikel: Kategori",

@@ -26,7 +26,7 @@ func (f *KepegawaianKontakFactory) With(field string, value interface{}) *Kepega
 
 func (f *KepegawaianKontakFactory) Make() *models.KepegawaianKontak {
 	idx := rng.Intn(999999)
-	pegawaiID := int64(rng.Intn(10) + 1)
+	pegawaiID := int64(rng.Intn(11) + 1)
 	tipeID := int64(rng.Intn(4) + 1)
 	nilai := fmt.Sprintf("3512345678%06d", idx)
 	desc := fmt.Sprintf("Deskripsi KepegawaianKontak %d", idx)

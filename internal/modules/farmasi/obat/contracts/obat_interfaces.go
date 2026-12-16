@@ -1,0 +1,30 @@
+package contracts
+
+import (
+	"context"
+	"neosim_go/internal/modules/farmasi/obat/dto"
+	"neosim_go/internal/modules/farmasi/obat/models"
+	he "neosim_go/internal/shared/httputil"
+)
+
+// FarmasiObatRepository defines database operations for FarmasiObat.
+// Diimplementasikan oleh struct 'repository' (lihat repositories/repository.go
+// & repositories/obat_repository.go).
+type FarmasiObatRepository interface {
+	CreateObat(ctx context.Context,m *models.FarmasiObat) error
+	GetObatByID(ctx context.Context,id int64) (*models.FarmasiObat, error)
+	ListObat(ctx context.Context,page, pageSize int, filter *dto.FilterFarmasiObatRequest) ([]models.FarmasiObat, int64, error)
+	UpdateObat(ctx context.Context,m *models.FarmasiObat) error
+	DeleteObat(ctx context.Context,id int64, deletedBy int64) error
+}
+
+// FarmasiObatService defines business logic operations for FarmasiObat.
+// Diimplementasikan oleh struct 'service' (lihat services/service.go
+// & services/obat_service.go).
+type FarmasiObatService interface {
+	CreateObat(ctx context.Context,req *dto.CreateFarmasiObatRequest, actor he.AuthContext) (*dto.FarmasiObatResponse, error)
+	GetObatByID(ctx context.Context,id int64, actor he.AuthContext) (*dto.FarmasiObatResponse, error)
+	ListObat(ctx context.Context,page, pageSize int, filter *dto.FilterFarmasiObatRequest, actor he.AuthContext) ([]dto.FarmasiObatResponse, int64, error)
+	UpdateObat(ctx context.Context,id int64, req *dto.UpdateFarmasiObatRequest, actor he.AuthContext) (*dto.FarmasiObatResponse, error)
+	DeleteObat(ctx context.Context,id int64, actor he.AuthContext) error
+}

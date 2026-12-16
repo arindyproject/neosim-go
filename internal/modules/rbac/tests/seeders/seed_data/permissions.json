@@ -24,6 +24,7 @@
     { "resource": "any",         "action": "delete" },
     { "resource": "any",         "action": "manage" },
 
+    { "resource": "master",      "action": "read"  },
     { "resource": "master",      "action": "write"  },
     { "resource": "master",      "action": "update" },
     { "resource": "master",      "action": "delete" },

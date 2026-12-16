@@ -35,13 +35,13 @@
     {
         "id": 4,
         "name": "Roles & Permissions",
-        "link": "/users/roles",
+        "link": "/roles-permissions",
         "icon": "fas fa-user-shield",
         "order": 2,
         "is_active": true,
-        "roles": ["admin"],
-        "permissions": ["roles.manage"],
-        "parent_id": 2
+        "roles": ["superuser"],
+        "permissions": ["roles.manage", "permissions.manage"],
+        "parent_id": null
     },
     {
         "id": 5,
@@ -50,74 +50,41 @@
         "icon": "fas fa-database",
         "order": 3,
         "is_active": true,
-        "roles": ["admin", "manager"],
-        "permissions": ["master.view"],
+        "roles": ["superuser"],
+        "permissions": ["master:manage","master:view","master:write","master:update"],
         "parent_id": null
     },
     {
         "id": 6,
-        "name": "Kategori",
-        "link": "/master/categories",
-        "icon": "fas fa-tags",
+        "name": "Master Alamat",
+        "link": "/master/alamat",
+        "icon": "ffas fa-map-marked",
         "order": 1,
         "is_active": true,
-        "roles": ["admin", "manager"],
-        "permissions": ["categories.view"],
+        "roles": ["superuser"],
+        "permissions": ["master:manage","master:view","master:write","master:update"],
         "parent_id": 5
     },
     {
         "id": 7,
-        "name": "Produk",
-        "link": "/master/products",
-        "icon": "fas fa-box",
+        "name": "Master Departments",
+        "link": "/master/departments",
+        "icon": "fas fa-building",
         "order": 2,
         "is_active": true,
-        "roles": ["admin", "manager"],
-        "permissions": ["products.view"],
+        "roles": ["superuser"],
+        "permissions": ["master:manage","master:view","master:write","master:update"],
         "parent_id": 5
     },
     {
         "id": 8,
-        "name": "Transaksi",
-        "link": "#",
-        "icon": "fas fa-shopping-cart",
-        "order": 4,
+        "name": "Master Attributes",
+        "link": "/master/attributes",
+        "icon": "fas fa-list",
+        "order": 3,
         "is_active": true,
-        "roles": ["admin", "kasir"],
-        "permissions": ["transactions.view"],
-        "parent_id": null
-    },
-    {
-        "id": 9,
-        "name": "Pesanan Masuk",
-        "link": "/transactions/orders",
-        "icon": "fas fa-receipt",
-        "order": 1,
-        "is_active": true,
-        "roles": ["admin", "kasir"],
-        "permissions": ["orders.view"],
-        "parent_id": 8
-    },
-    {
-        "id": 10,
-        "name": "Riwayat Pembayaran",
-        "link": "/transactions/payments",
-        "icon": "fas fa-credit-card",
-        "order": 2,
-        "is_active": true,
-        "roles": ["admin", "finance"],
-        "permissions": ["payments.view"],
-        "parent_id": 8
-    },
-    {
-        "id": 11,
-        "name": "Pengaturan",
-        "link": "/settings",
-        "icon": "fas fa-cog",
-        "order": 5,
-        "is_active": false,
-        "roles": ["admin"],
-        "permissions": ["settings.edit"],
-        "parent_id": null
+        "roles": ["superuser"],
+        "permissions": ["master:manage","master:view","master:write","master:update"],
+        "parent_id": 5
     }
 ]

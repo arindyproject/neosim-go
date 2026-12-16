@@ -38,7 +38,7 @@
             "users:read",
             "users:write",
             "users:update",
-            "master:view",
+            "master:read",
             "master:write",
             "master:update"
         ]

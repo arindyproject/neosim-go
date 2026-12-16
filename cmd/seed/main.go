@@ -31,6 +31,9 @@ import (
 	// Menu---------------------------------------------------------------
 	masterMenu "neosim_go/internal/modules/menu/menu/tests/seeders"
 
+	// Farmasi------------------------------------------------------------
+	farmasiSeeder "neosim_go/internal/modules/farmasi/farmasi/tests/seeders"
+
 	// Artikel---------------------------------------------------------------
 	masterArtikel "neosim_go/internal/modules/artikel/artikel/tests/seeders"
 	masterArtikelKategori "neosim_go/internal/modules/artikel/kategori/tests/seeders"
@@ -103,6 +106,10 @@ func main() {
 	runSeeder("departemen", masterDepartemen.NewMasterDepartemenSeeder(db), *fresh)
 
 	// Kepegawaian==============================================================
+	// Kepegawaian - Pegawai
+	runSeeder("Pegawai - jenis", masterKepegawaianPegawai.NewJenisSeeder(db), *fresh)
+	runSeeder("Pegawai - status", masterKepegawaianPegawai.NewStatusSeeder(db), *fresh)
+	runSeeder("Pegawai", masterKepegawaianPegawai.NewKepegawaianPegawaiSeeder(db), *fresh)
 	// Kepegawaian - Identifier
 	runSeeder("Identifier Type", masterKepegawaianIdentifier.NewTipeSeeder(db), *fresh)
 	runSeeder("Identifier", masterKepegawaianIdentifier.NewKepegawaianIdentifierSeeder(db), *fresh)
@@ -133,15 +140,15 @@ func main() {
 	runSeeder("jabatan - spesialisasi", masterKepegawaianJabatan.NewSpecializationSeeder(db), *fresh)
 	runSeeder("jabatan", masterKepegawaianJabatan.NewKepegawaianJabatanSeeder(db), *fresh)
 
-	// Kepegawaian - Pegawai
-	runSeeder("Pegawai - jenis", masterKepegawaianPegawai.NewJenisSeeder(db), *fresh)
-	runSeeder("Pegawai - status", masterKepegawaianPegawai.NewStatusSeeder(db), *fresh)
-	runSeeder("Pegawai", masterKepegawaianPegawai.NewKepegawaianPegawaiSeeder(db), *fresh)
 	// Kepegawaian==============================================================
 
 	// Menu=====================================================================
 	runSeeder("Menu", masterMenu.NewMenuSeeder(db), *fresh)
 	// Menu=====================================================================
+
+	// Farmasi==================================================================
+	runSeeder("Farmasi", farmasiSeeder.NewFarmasiSeeder(db), *fresh)
+	// Farmasi==================================================================
 
 	// Artikel------------------------------------------------------------------
 	runSeeder("Artikel", masterArtikel.NewArtikelSeeder(db), *fresh)
