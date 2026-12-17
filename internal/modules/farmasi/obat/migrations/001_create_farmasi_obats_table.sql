@@ -1,5 +1,5 @@
 -- Migration: Create farmasi_obats table
--- Timestamp: 20261216114729
+-- Timestamp: 20261217140318
 
 CREATE TABLE IF NOT EXISTS farmasi_obats (
     id          BIGSERIAL    PRIMARY KEY,

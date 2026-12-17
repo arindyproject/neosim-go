@@ -1,0 +1,52 @@
+[
+  {
+    "code": "KAT-001",
+    "label": "Analgesik & Antipiretik",
+    "fhir_code": "FHIR-KAT-ANALGESIK"
+  },
+  {
+    "code": "KAT-002",
+    "label": "Antibiotik",
+    "fhir_code": "FHIR-KAT-ANTIBIOTIK"
+  },
+  {
+    "code": "KAT-003",
+    "label": "Antihipertensi",
+    "fhir_code": "FHIR-KAT-ANTIHIPERTENSI"
+  },
+  {
+    "code": "KAT-004",
+    "label": "Antidiabetik",
+    "fhir_code": "FHIR-KAT-ANTIDIABETIK"
+  },
+  {
+    "code": "KAT-005",
+    "label": "Antihistamin & Antialergi",
+    "fhir_code": "FHIR-KAT-ANTIHISTAMIN"
+  },
+  {
+    "code": "KAT-006",
+    "label": "Gastrointestinal",
+    "fhir_code": "FHIR-KAT-GASTRO"
+  },
+  {
+    "code": "KAT-007",
+    "label": "Kardiovaskular",
+    "fhir_code": "FHIR-KAT-KARDIO"
+  },
+  {
+    "code": "KAT-008",
+    "label": "Respirasi",
+    "fhir_code": "FHIR-KAT-RESPIRASI"
+  },
+  {
+    "code": "KAT-009",
+    "label": "Vitamin & Suplemen",
+    "fhir_code": "FHIR-KAT-VITAMIN"
+  },
+  {
+    "code": "KAT-010",
+    "label": "Topikal & Dermatologi",
+    "fhir_code": "FHIR-KAT-TOPIKAL"
+  }
+]

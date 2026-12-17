@@ -256,6 +256,13 @@ test-kepegawaian-alamat:
 test-kepegawaian-jabatan: 
 	@go test -json ./internal/modules/kepegawaian/jabatan/tests | gotestfmt
 
+#---------------------------------------------------------------------------------
+test-farmasi: 
+	@go test -json ./internal/modules/farmasi/.../tests | gotestfmt
+
+test-farmasi-obat: 
+	@go test -json ./internal/modules/farmasi/obat/tests | gotestfmt
+
 
 #---------------------------------------------------------------------------------
 test-menu: 
@@ -268,6 +275,8 @@ test-artikel-artikel: ## Run tests for master module
 
 test-artikel-kategori: ## Run tests for master module
 	@go test -json ./internal/modules/artikel/kategori/tests | gotestfmt
+
+
 
 
 #---------------------------------------------------------------------------------

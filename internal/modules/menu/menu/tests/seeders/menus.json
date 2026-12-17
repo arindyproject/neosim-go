@@ -86,5 +86,72 @@
         "roles": ["superuser"],
         "permissions": ["master:manage","master:view","master:write","master:update"],
         "parent_id": 5
+    },
+    {
+        "id": 9,
+        "name": "Master x",
+        "link": "/master/x",
+        "icon": "fas fa-list",
+        "order": 4,
+        "is_active": true,
+        "roles": ["superuser"],
+        "permissions": ["master:manage","master:view","master:write","master:update"],
+        "parent_id": 5
+    },
+    {
+        "id": 10,
+        "name": "Master x y",
+        "link": "/master/x/y",
+        "icon": "fas fa-list",
+        "order": 1,
+        "is_active": true,
+        "roles": ["superuser"],
+        "permissions": ["master:manage","master:view","master:write","master:update"],
+        "parent_id": 9
+    },
+
+    {
+        "id": 11,
+        "name": "Farmasi",
+        "link": null,
+        "icon": "fas fa-pills",
+        "order": 1,
+        "is_active": true,
+        "roles": ["superuser"],
+        "permissions": [],
+        "parent_id": null
+    },
+    {
+        "id": 12,
+        "name": "Master Obat",
+        "link": null,
+        "icon": "fas fa-pills",
+        "order": 1,
+        "is_active": true,
+        "roles": ["superuser"],
+        "permissions": [],
+        "parent_id": 11
+    },
+    {
+        "id": 13,
+        "name": "Obat",
+        "link": "/farmasi/obat",
+        "icon": "fas fa-pills",
+        "order": 1,
+        "is_active": true,
+        "roles": ["superuser"],
+        "permissions": [],
+        "parent_id": 12
+    },
+    {
+        "id": 14,
+        "name": "Obat Attributes",
+        "link": "/farmasi/obat_attributes",
+        "icon": "fas fa-pills",
+        "order": 2,
+        "is_active": true,
+        "roles": ["superuser"],
+        "permissions": [],
+        "parent_id": 12
     }
 ]

@@ -1,7 +1,7 @@
--- Migration: Create farmasi_obat_obat_jeniss table
--- Timestamp: 20261216114754
+-- Migration: Create farmasi_obat_obat_satuans table
+-- Timestamp: 20261217140334
 
-CREATE TABLE IF NOT EXISTS farmasi_obat_obat_jeniss (
+CREATE TABLE IF NOT EXISTS farmasi_obat_obat_satuans (
     id          BIGSERIAL    PRIMARY KEY,
     name        VARCHAR(255) NOT NULL,
     description TEXT,
@@ -12,4 +12,4 @@ CREATE TABLE IF NOT EXISTS farmasi_obat_obat_jeniss (
     deleted_at  TIMESTAMPTZ
 );
 
-CREATE INDEX IF NOT EXISTS idx_farmasi_obat_obat_jeniss_deleted_at ON farmasi_obat_obat_jeniss(deleted_at);
+CREATE INDEX IF NOT EXISTS idx_farmasi_obat_obat_satuans_deleted_at ON farmasi_obat_obat_satuans(deleted_at);

@@ -1,0 +1,52 @@
+[
+  {
+    "code": "JNS-001",
+    "label": "Obat Bebas",
+    "fhir_code": "FHIR-JNS-BEBAS"
+  },
+  {
+    "code": "JNS-002",
+    "label": "Obat Bebas Terbatas",
+    "fhir_code": "FHIR-JNS-BEBAS-TERBATAS"
+  },
+  {
+    "code": "JNS-003",
+    "label": "Obat Keras",
+    "fhir_code": "FHIR-JNS-KERAS"
+  },
+  {
+    "code": "JNS-004",
+    "label": "Obat Generik",
+    "fhir_code": "FHIR-JNS-GENERIK"
+  },
+  {
+    "code": "JNS-005",
+    "label": "Obat Paten",
+    "fhir_code": "FHIR-JNS-PATEN"
+  },
+  {
+    "code": "JNS-006",
+    "label": "Obat Herbal",
+    "fhir_code": "FHIR-JNS-HERBAL"
+  },
+  {
+    "code": "JNS-007",
+    "label": "Obat Tradisional",
+    "fhir_code": "FHIR-JNS-TRADISIONAL"
+  },
+  {
+    "code": "JNS-008",
+    "label": "Obat Fitofarmaka",
+    "fhir_code": "FHIR-JNS-FITOFARMAKA"
+  },
+  {
+    "code": "JNS-009",
+    "label": "Obat Narkotika",
+    "fhir_code": "FHIR-JNS-NARKOTIKA"
+  },
+  {
+    "code": "JNS-010",
+    "label": "Obat Psikotropika",
+    "fhir_code": "FHIR-JNS-PSIKOTROPIKA"
+  }
+]

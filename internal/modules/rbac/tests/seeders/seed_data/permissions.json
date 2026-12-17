@@ -41,7 +41,20 @@
     { "resource": "kepegawaian",  "action": "write"  },
     { "resource": "kepegawaian",  "action": "update" },
     { "resource": "kepegawaian",  "action": "delete" },
-    { "resource": "kepegawaian",  "action": "manage" }
+    { "resource": "kepegawaian",  "action": "manage" },
+
+
+    { "resource": "Farmasi Obat",  "action": "read"   },
+    { "resource": "Farmasi Obat",  "action": "write"  },
+    { "resource": "Farmasi Obat",  "action": "update" },
+    { "resource": "Farmasi Obat",  "action": "delete" },
+    { "resource": "Farmasi Obat",  "action": "manage" },
+
+    { "resource": "Farmasi Obat Attributes",  "action": "read"   },
+    { "resource": "Farmasi Obat Attributes",  "action": "write"  },
+    { "resource": "Farmasi Obat Attributes",  "action": "update" },
+    { "resource": "Farmasi Obat Attributes",  "action": "delete" },
+    { "resource": "Farmasi Obat Attributes",  "action": "manage" }
 
     
   ]

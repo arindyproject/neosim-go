@@ -9,8 +9,9 @@ import (
 	"neosim_go/internal/modules/farmasi/obat/dto"
 	"neosim_go/internal/modules/farmasi/obat/models"
 
-	"gorm.io/gorm"
 	"neosim_go/internal/shared/sorting"
+
+	"gorm.io/gorm"
 )
 
 // NewObatJenisRepository mengembalikan struct repository yang SAMA
@@ -25,9 +26,11 @@ func NewObatJenisRepository(db *gorm.DB) contracts.ObatJenisRepository {
 // Hanya key di map ini yang boleh dipakai (mencegah SQL injection lewat Order()).
 var ObatJenisSort = sorting.Config{
 	Allowed: map[string]string{
-		"name":          "name",
-		"created_at":    "created_at",
-		"updated_at":    "updated_at",
+		"code":       "code",
+		"label":      "label",
+		"fhir_code":  "fhir_code",
+		"created_at": "created_at",
+		"updated_at": "updated_at",
 	},
 	DefaultColumn: "created_at",
 	DefaultDesc:   true,
@@ -35,12 +38,12 @@ var ObatJenisSort = sorting.Config{
 }
 
 // ── Create ────────────────────────────────────────────────────────────────────
-func (r *repository) CreateObatJenis(ctx context.Context,m *models.ObatJenis) error {
+func (r *repository) CreateObatJenis(ctx context.Context, m *models.ObatJenis) error {
 	return r.db.WithContext(ctx).Create(m).Error
 }
 
 // ── GetByID ───────────────────────────────────────────────────────────────────
-func (r *repository) GetObatJenisByID(ctx context.Context,id int64) (*models.ObatJenis, error) {
+func (r *repository) GetObatJenisByID(ctx context.Context, id int64) (*models.ObatJenis, error) {
 	var m models.ObatJenis
 	result := r.db.WithContext(ctx).Where("id = ? AND deleted_at IS NULL", id).First(&m)
 	if errors.Is(result.Error, gorm.ErrRecordNotFound) {
@@ -49,14 +52,56 @@ func (r *repository) GetObatJenisByID(ctx context.Context,id int64) (*models.Oba
 	return &m, result.Error
 }
 
+// ── GetByCode ─────────────────────────────────────────────────────────────────
+func (r *repository) GetObatJenisByCode(ctx context.Context, code string) (*models.ObatJenis, error) {
+	var m models.ObatJenis
+	result := r.db.WithContext(ctx).Where("code = ? AND deleted_at IS NULL", code).First(&m)
+	if errors.Is(result.Error, gorm.ErrRecordNotFound) {
+		return nil, nil
+	}
+	return &m, result.Error
+}
+
+// ── GetByLabel ────────────────────────────────────────────────────────────────
+func (r *repository) GetObatJenisByLabel(ctx context.Context, label string) (*models.ObatJenis, error) {
+	var m models.ObatJenis
+	result := r.db.WithContext(ctx).Where("label = ? AND deleted_at IS NULL", label).First(&m)
+	if errors.Is(result.Error, gorm.ErrRecordNotFound) {
+		return nil, nil
+	}
+	return &m, result.Error
+}
+
+// ── ListSelect ────────────────────────────────────────────────────────────────
+func (r *repository) ListSelectObatJenis(ctx context.Context, search string) ([]models.ObatJenis, error) {
+	var items []models.ObatJenis
+
+	query := r.db.WithContext(ctx).Model(&models.ObatJenis{}).
+		Select("id, code, label").
+		Where("deleted_at IS NULL")
+
+	if search != "" {
+		query = query.Where("label ILIKE ? OR code ILIKE ?", "%"+search+"%", "%"+search+"%")
+	}
+
+	if err := query.Order("label ASC").Find(&items).Error; err != nil {
+		return nil, err
+	}
+
+	return items, nil
+}
+
 // ── List ──────────────────────────────────────────────────────────────────────
-func (r *repository) ListObatJenis(ctx context.Context,page, pageSize int, filter *dto.FilterObatJenisRequest) ([]models.ObatJenis, int64, error) {
+func (r *repository) ListObatJenis(ctx context.Context, page, pageSize int, filter *dto.FilterObatJenisRequest) ([]models.ObatJenis, int64, error) {
 	var items []models.ObatJenis
 	var total int64
 
 	query := r.db.WithContext(ctx).Model(&models.ObatJenis{}).Where("deleted_at IS NULL")
-	if filter.Name != "" {
-		query = query.Where("name ILIKE ?", "%"+filter.Name+"%")
+	if filter.Code != "" {
+		query = query.Where("code ILIKE ?", "%"+filter.Code+"%")
+	}
+	if filter.Label != "" {
+		query = query.Where("label ILIKE ?", "%"+filter.Label+"%")
 	}
 	if err := query.Count(&total).Error; err != nil {
 		return nil, 0, err
@@ -73,17 +118,20 @@ func (r *repository) ListObatJenis(ctx context.Context,page, pageSize int, filte
 }
 
 // ── Update ────────────────────────────────────────────────────────────────────
-func (r *repository) UpdateObatJenis(ctx context.Context,m *models.ObatJenis) error {
-	return r.db.WithContext(ctx).Save(m).Error
+func (r *repository) UpdateObatJenis(ctx context.Context, m *models.ObatJenis) error {
+	return r.db.WithContext(ctx).
+		Model(m).
+		Where("id = ? AND deleted_at IS NULL", m.ID).
+		Updates(m).Error
 }
 
 // ── Delete ────────────────────────────────────────────────────────────────────
-func (r *repository) DeleteObatJenis(ctx context.Context,id int64, deletedBy int64) error {
+func (r *repository) DeleteObatJenis(ctx context.Context, id int64, deletedBy int64) error {
 	return r.db.WithContext(ctx).
 		Model(&models.ObatJenis{}).
 		Where("id = ? AND deleted_at IS NULL", id).
 		Updates(map[string]any{
 			"deleted_at": time.Now(),
 			"updated_by": deletedBy,
-	}).Error
+		}).Error
 }

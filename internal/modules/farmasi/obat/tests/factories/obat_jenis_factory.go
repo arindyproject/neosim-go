@@ -24,16 +24,33 @@ func (f *ObatJenisFactory) With(field string, value interface{}) *ObatJenisFacto
 
 func (f *ObatJenisFactory) Make() *models.ObatJenis {
 	idx := rng.Intn(999999)
-	name := fmt.Sprintf("ObatJenis %d", idx)
-	desc := fmt.Sprintf("Deskripsi ObatJenis %d", idx)
+	code := fmt.Sprintf("JNS-%d", idx)
+	label := fmt.Sprintf("ObatJenis %d", idx)
+	fhirCode := fmt.Sprintf("FHIR-JNS-%d", idx)
 
-	if v, ok := f.overrides["name"]; ok {
-		name = v.(string)
+	if v, ok := f.overrides["code"]; ok {
+		code = v.(string)
+	}
+	if v, ok := f.overrides["label"]; ok {
+		label = v.(string)
+	}
+	if v, ok := f.overrides["fhir_code"]; ok {
+		if v == nil {
+			fhirCode = ""
+		} else {
+			fhirCode = v.(string)
+		}
+	}
+
+	var fhirPtr *string
+	if fhirCode != "" {
+		fhirPtr = &fhirCode
 	}
 
 	return &models.ObatJenis{
-		Name:        name,
-		Description: &desc,
+		Code:     code,
+		Label:    label,
+		FHIRCode: fhirPtr,
 	}
 }
 

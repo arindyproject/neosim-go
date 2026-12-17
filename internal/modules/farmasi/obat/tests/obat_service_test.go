@@ -18,11 +18,11 @@ import (
 	"neosim_go/internal/modules/farmasi/obat/tests/factories"
 	"neosim_go/internal/modules/farmasi/obat/tests/mocks"
 
-	userMocks "neosim_go/internal/modules/users/tests/mocks"
 	rbacMocks "neosim_go/internal/modules/rbac/tests/mocks"
+	userMocks "neosim_go/internal/modules/users/tests/mocks"
 
 	obatContracts "neosim_go/internal/modules/farmasi/obat/contracts"
-	rbacModels "neosim_go/internal/modules/rbac/models"
+	"neosim_go/internal/shared/cache"
 	appErrors "neosim_go/internal/shared/errors"
 	he "neosim_go/internal/shared/httputil"
 )
@@ -57,7 +57,7 @@ type FarmasiObatServiceTestSuite struct {
 }
 
 func (s *FarmasiObatServiceTestSuite) SetupTest() {
-	s.repo     = new(mocks.FarmasiObatRepositoryMock)
+	s.repo = new(mocks.FarmasiObatRepositoryMock)
 	s.rbacRepo = new(rbacMocks.MockRBACRepository)
 	s.authRepo = new(mocks.AuthRepositoryMock)
 	s.userRepo = new(userMocks.MockUserRepository)
@@ -65,7 +65,8 @@ func (s *FarmasiObatServiceTestSuite) SetupTest() {
 		DefaultPageSize:    10,
 		DefaultPageSizeMax: 10,
 	}
-	s.svc = services.NewFarmasiObatService(s.repo, s.rbacRepo, s.authRepo, s.userRepo, s.cfg)
+	cacheManager := cache.NewManager(nil, false, 0)
+	s.svc = services.NewFarmasiObatService(s.repo, s.rbacRepo, s.authRepo, s.userRepo, s.cfg, cacheManager)
 
 	// Stub default agar buildCreator/buildAuditMaps tidak panic saat memanggil userRepo.
 	// Boleh dipanggil 0 kali atau lebih (.Maybe()) tergantung skenario test.
@@ -83,10 +84,6 @@ func superadminActor() he.AuthContext {
 
 func regularActor() he.AuthContext {
 	return he.AuthContext{UserID: 2, IsSuperadmin: false}
-}
-
-func (s *FarmasiObatServiceTestSuite) mockHasPermission(perm string, result bool) {
-	s.rbacRepo.On("HasPermission", regularActor().UserID, perm, mock.Anything).Return(result, nil).Maybe()
 }
 
 func (s *FarmasiObatServiceTestSuite) mockNoPermissions() {
@@ -111,10 +108,10 @@ func (s *FarmasiObatServiceTestSuite) Test_CreateObat_WithPermission_Success() {
 	req := &dto.CreateFarmasiObatRequest{Name: "Test FarmasiObat"}
 	actor := regularActor()
 
-	s.rbacRepo.On("HasPermission", actor.UserID, rbacModels.PermAnyCreate).Return(true, nil)
+	s.rbacRepo.On("HasPermission", actor.UserID, "Farmasi Obat:create").Return(true, nil)
 	s.repo.On("CreateObat", mock.AnythingOfType("*models.FarmasiObat")).Return(nil)
 
-	result, err := s.svc.CreateObat(context.Background(),req, actor)
+	result, err := s.svc.CreateObat(context.Background(), req, actor)
 
 	s.NoError(err)
 	s.NotNil(result)
@@ -125,11 +122,11 @@ func (s *FarmasiObatServiceTestSuite) Test_CreateObat_WithManagePermission_Succe
 	req := &dto.CreateFarmasiObatRequest{Name: "Test"}
 	actor := regularActor()
 
-	s.rbacRepo.On("HasPermission", actor.UserID, rbacModels.PermAnyCreate).Return(false, nil)
-	s.rbacRepo.On("HasPermission", actor.UserID, rbacModels.PermAnyManage).Return(true, nil)
+	s.rbacRepo.On("HasPermission", actor.UserID, "Farmasi Obat:create").Return(true, nil)
+	s.rbacRepo.On("HasPermission", actor.UserID, "Farmasi Obat:manage").Return(true, nil)
 	s.repo.On("CreateObat", mock.AnythingOfType("*models.FarmasiObat")).Return(nil)
 
-	result, err := s.svc.CreateObat(context.Background(),req, actor)
+	result, err := s.svc.CreateObat(context.Background(), req, actor)
 
 	s.NoError(err)
 	s.NotNil(result)
@@ -140,7 +137,7 @@ func (s *FarmasiObatServiceTestSuite) Test_CreateObat_Forbidden() {
 	actor := regularActor()
 	s.mockNoPermissions()
 
-	result, err := s.svc.CreateObat(context.Background(),req, actor)
+	result, err := s.svc.CreateObat(context.Background(), req, actor)
 
 	s.Nil(result)
 	s.Error(err)
@@ -155,7 +152,7 @@ func (s *FarmasiObatServiceTestSuite) Test_CreateObat_RepoError() {
 
 	s.repo.On("CreateObat", mock.AnythingOfType("*models.FarmasiObat")).Return(fmt.Errorf("db error"))
 
-	result, err := s.svc.CreateObat(context.Background(),req, actor)
+	result, err := s.svc.CreateObat(context.Background(), req, actor)
 
 	s.Nil(result)
 	s.Error(err)
@@ -168,7 +165,7 @@ func (s *FarmasiObatServiceTestSuite) Test_GetObatByID_Superadmin_Success() {
 
 	s.repo.On("GetObatByID", int64(1)).Return(item, nil)
 
-	result, err := s.svc.GetObatByID(context.Background(),1, actor)
+	result, err := s.svc.GetObatByID(context.Background(), 1, actor)
 
 	s.NoError(err)
 	s.NotNil(result)
@@ -181,10 +178,11 @@ func (s *FarmasiObatServiceTestSuite) Test_GetObatByID_WithPermission_Success() 
 	item := factories.NewFarmasiObatFactory().Make()
 	item.ID = 1
 
-	s.rbacRepo.On("HasPermission", actor.UserID, rbacModels.PermAnyRead).Return(true, nil)
+	s.rbacRepo.On("HasPermission", actor.UserID, "Farmasi Obat:read").Return(false, nil)
+	s.rbacRepo.On("HasPermission", actor.UserID, "Farmasi Obat:manage").Return(true, nil)
 	s.repo.On("GetObatByID", int64(1)).Return(item, nil)
 
-	result, err := s.svc.GetObatByID(context.Background(),1, actor)
+	result, err := s.svc.GetObatByID(context.Background(), 1, actor)
 
 	s.NoError(err)
 	s.NotNil(result)
@@ -194,7 +192,7 @@ func (s *FarmasiObatServiceTestSuite) Test_GetObatByID_Forbidden() {
 	actor := regularActor()
 	s.mockNoPermissions()
 
-	result, err := s.svc.GetObatByID(context.Background(),1, actor)
+	result, err := s.svc.GetObatByID(context.Background(), 1, actor)
 
 	s.Nil(result)
 	s.Error(err)
@@ -208,7 +206,7 @@ func (s *FarmasiObatServiceTestSuite) Test_GetObatByID_NotFound() {
 
 	s.repo.On("GetObatByID", int64(999)).Return(nil, nil)
 
-	result, err := s.svc.GetObatByID(context.Background(),999, actor)
+	result, err := s.svc.GetObatByID(context.Background(), 999, actor)
 
 	s.Nil(result)
 	s.Error(err)
@@ -220,7 +218,7 @@ func (s *FarmasiObatServiceTestSuite) Test_GetObatByID_RepoError() {
 
 	s.repo.On("GetObatByID", int64(1)).Return(nil, fmt.Errorf("db error"))
 
-	result, err := s.svc.GetObatByID(context.Background(),1, actor)
+	result, err := s.svc.GetObatByID(context.Background(), 1, actor)
 
 	s.Nil(result)
 	s.Error(err)
@@ -236,7 +234,7 @@ func (s *FarmasiObatServiceTestSuite) Test_ListObat_Superadmin_Success() {
 
 	s.repo.On("ListObat", 1, 10, filter).Return(items, int64(2), nil)
 
-	result, total, err := s.svc.ListObat(context.Background(),1, 10, filter, actor)
+	result, total, err := s.svc.ListObat(context.Background(), 1, 10, filter, actor)
 
 	s.NoError(err)
 	s.Equal(int64(2), total)
@@ -248,10 +246,10 @@ func (s *FarmasiObatServiceTestSuite) Test_ListObat_WithPermission_Success() {
 	filter := &dto.FilterFarmasiObatRequest{}
 	items := []models.FarmasiObat{*factories.NewFarmasiObatFactory().Make()}
 
-	s.rbacRepo.On("HasPermission", actor.UserID, rbacModels.PermAnyRead).Return(true, nil)
+	s.rbacRepo.On("HasPermission", actor.UserID, "Farmasi Obat:read").Return(true, nil)
 	s.repo.On("ListObat", 1, 10, filter).Return(items, int64(1), nil)
 
-	result, total, err := s.svc.ListObat(context.Background(),1, 10, filter, actor)
+	result, total, err := s.svc.ListObat(context.Background(), 1, 10, filter, actor)
 
 	s.NoError(err)
 	s.Equal(int64(1), total)
@@ -263,7 +261,7 @@ func (s *FarmasiObatServiceTestSuite) Test_ListObat_Forbidden() {
 	filter := &dto.FilterFarmasiObatRequest{}
 	s.mockNoPermissions()
 
-	result, total, err := s.svc.ListObat(context.Background(),1, 10, filter, actor)
+	result, total, err := s.svc.ListObat(context.Background(), 1, 10, filter, actor)
 
 	s.Nil(result)
 	s.Equal(int64(0), total)
@@ -279,7 +277,7 @@ func (s *FarmasiObatServiceTestSuite) Test_ListObat_DefaultPagination() {
 
 	s.repo.On("ListObat", 1, 10, filter).Return([]models.FarmasiObat{}, int64(0), nil)
 
-	result, total, err := s.svc.ListObat(context.Background(),0, 0, filter, actor)
+	result, total, err := s.svc.ListObat(context.Background(), 0, 0, filter, actor)
 
 	s.NoError(err)
 	s.Equal(int64(0), total)
@@ -292,7 +290,7 @@ func (s *FarmasiObatServiceTestSuite) Test_ListObat_PageSizeCapped() {
 
 	s.repo.On("ListObat", 1, 10, filter).Return([]models.FarmasiObat{}, int64(0), nil)
 
-	_, _, err := s.svc.ListObat(context.Background(),1, 999, filter, actor)
+	_, _, err := s.svc.ListObat(context.Background(), 1, 999, filter, actor)
 
 	s.NoError(err)
 	s.repo.AssertCalled(s.T(), "ListObat", 1, 10, filter)
@@ -305,7 +303,7 @@ func (s *FarmasiObatServiceTestSuite) Test_ListObat_WithNameFilter() {
 
 	s.repo.On("ListObat", 1, 10, filter).Return(items, int64(1), nil)
 
-	result, total, err := s.svc.ListObat(context.Background(),1, 10, filter, actor)
+	result, total, err := s.svc.ListObat(context.Background(), 1, 10, filter, actor)
 
 	s.NoError(err)
 	s.Equal(int64(1), total)
@@ -322,7 +320,7 @@ func (s *FarmasiObatServiceTestSuite) Test_UpdateObat_Superadmin_Success() {
 	s.repo.On("GetObatByID", int64(1)).Return(existing, nil)
 	s.repo.On("UpdateObat", mock.AnythingOfType("*models.FarmasiObat")).Return(nil)
 
-	result, err := s.svc.UpdateObat(context.Background(),1, req, actor)
+	result, err := s.svc.UpdateObat(context.Background(), 1, req, actor)
 
 	s.NoError(err)
 	s.NotNil(result)
@@ -336,11 +334,11 @@ func (s *FarmasiObatServiceTestSuite) Test_UpdateObat_WithPermission_Success() {
 	newName := "Updated"
 	req := &dto.UpdateFarmasiObatRequest{Name: &newName}
 
-	s.rbacRepo.On("HasPermission", actor.UserID, rbacModels.PermAnyUpdate).Return(true, nil)
+	s.rbacRepo.On("HasPermission", actor.UserID, "Farmasi Obat:update").Return(true, nil)
 	s.repo.On("GetObatByID", int64(1)).Return(existing, nil)
 	s.repo.On("UpdateObat", mock.AnythingOfType("*models.FarmasiObat")).Return(nil)
 
-	result, err := s.svc.UpdateObat(context.Background(),1, req, actor)
+	result, err := s.svc.UpdateObat(context.Background(), 1, req, actor)
 
 	s.NoError(err)
 	s.NotNil(result)
@@ -351,7 +349,7 @@ func (s *FarmasiObatServiceTestSuite) Test_UpdateObat_Forbidden() {
 	req := &dto.UpdateFarmasiObatRequest{}
 	s.mockNoPermissions()
 
-	result, err := s.svc.UpdateObat(context.Background(),1, req, actor)
+	result, err := s.svc.UpdateObat(context.Background(), 1, req, actor)
 
 	s.Nil(result)
 	s.Error(err)
@@ -366,7 +364,7 @@ func (s *FarmasiObatServiceTestSuite) Test_UpdateObat_NotFound() {
 
 	s.repo.On("GetObatByID", int64(999)).Return(nil, nil)
 
-	result, err := s.svc.UpdateObat(context.Background(),999, req, actor)
+	result, err := s.svc.UpdateObat(context.Background(), 999, req, actor)
 
 	s.Nil(result)
 	s.Error(err)
@@ -386,7 +384,7 @@ func (s *FarmasiObatServiceTestSuite) Test_UpdateObat_PartialFields() {
 		return m.Name == originalName && *m.Description == newDesc
 	})).Return(nil)
 
-	result, err := s.svc.UpdateObat(context.Background(),1, req, actor)
+	result, err := s.svc.UpdateObat(context.Background(), 1, req, actor)
 
 	s.NoError(err)
 	s.Equal(originalName, result.Name)
@@ -402,7 +400,7 @@ func (s *FarmasiObatServiceTestSuite) Test_UpdateObat_RepoError() {
 	s.repo.On("GetObatByID", int64(1)).Return(existing, nil)
 	s.repo.On("UpdateObat", mock.AnythingOfType("*models.FarmasiObat")).Return(fmt.Errorf("db error"))
 
-	result, err := s.svc.UpdateObat(context.Background(),1, req, actor)
+	result, err := s.svc.UpdateObat(context.Background(), 1, req, actor)
 
 	s.Nil(result)
 	s.Error(err)
@@ -416,7 +414,7 @@ func (s *FarmasiObatServiceTestSuite) Test_DeleteObat_Superadmin_Success() {
 	s.repo.On("GetObatByID", int64(1)).Return(existing, nil)
 	s.repo.On("DeleteObat", int64(1), actor.UserID).Return(nil)
 
-	err := s.svc.DeleteObat(context.Background(),1, actor)
+	err := s.svc.DeleteObat(context.Background(), 1, actor)
 
 	s.NoError(err)
 	s.repo.AssertExpectations(s.T())
@@ -427,11 +425,11 @@ func (s *FarmasiObatServiceTestSuite) Test_DeleteObat_WithPermission_Success() {
 	existing := factories.NewFarmasiObatFactory().Make()
 	existing.ID = 1
 
-	s.rbacRepo.On("HasPermission", actor.UserID, rbacModels.PermAnyDelete).Return(true, nil)
+	s.rbacRepo.On("HasPermission", actor.UserID, "Farmasi Obat:delete").Return(true, nil)
 	s.repo.On("GetObatByID", int64(1)).Return(existing, nil)
 	s.repo.On("DeleteObat", int64(1), actor.UserID).Return(nil)
 
-	err := s.svc.DeleteObat(context.Background(),1, actor)
+	err := s.svc.DeleteObat(context.Background(), 1, actor)
 
 	s.NoError(err)
 }
@@ -440,7 +438,7 @@ func (s *FarmasiObatServiceTestSuite) Test_DeleteObat_Forbidden() {
 	actor := regularActor()
 	s.mockNoPermissions()
 
-	err := s.svc.DeleteObat(context.Background(),1, actor)
+	err := s.svc.DeleteObat(context.Background(), 1, actor)
 
 	s.Error(err)
 	var appErr *appErrors.AppError
@@ -453,7 +451,7 @@ func (s *FarmasiObatServiceTestSuite) Test_DeleteObat_NotFound() {
 
 	s.repo.On("GetObatByID", int64(999)).Return(nil, nil)
 
-	err := s.svc.DeleteObat(context.Background(),999, actor)
+	err := s.svc.DeleteObat(context.Background(), 999, actor)
 
 	s.Error(err)
 	s.Contains(err.Error(), "tidak ditemukan")
@@ -467,7 +465,7 @@ func (s *FarmasiObatServiceTestSuite) Test_DeleteObat_RepoError() {
 	s.repo.On("GetObatByID", int64(1)).Return(existing, nil)
 	s.repo.On("DeleteObat", int64(1), actor.UserID).Return(fmt.Errorf("db error"))
 
-	err := s.svc.DeleteObat(context.Background(),1, actor)
+	err := s.svc.DeleteObat(context.Background(), 1, actor)
 
 	s.Error(err)
 }

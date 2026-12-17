@@ -6,6 +6,9 @@ package contracts
 type Repository interface {
 	FarmasiObatRepository
 	ObatJenisRepository
+	ObatKategoriRepository
+	ObatSatuanRepository
+	ObatGolonganRepository
 	// GEN:ITEM_REPOSITORY_INTERFACE
 }
 
@@ -15,5 +18,8 @@ type Repository interface {
 type Service interface {
 	FarmasiObatService
 	ObatJenisService
+	ObatKategoriService
+	ObatSatuanService
+	ObatGolonganService
 	// GEN:ITEM_SERVICE_INTERFACE
 }

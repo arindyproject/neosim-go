@@ -10,7 +10,7 @@ import (
 	"gorm.io/gorm"
 )
 
-//go:embed 20261216114754_create_farmasi_obat_obat_jeniss_table.sql
+//go:embed 20261217140324_create_farmasi_obat_obat_jeniss_table.sql
 var obat_jenisSQL string
 
 // MigrateObatJenis menjalankan GORM auto-migration

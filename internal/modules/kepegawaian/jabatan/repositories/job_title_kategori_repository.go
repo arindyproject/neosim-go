@@ -114,10 +114,10 @@ func (r *repository) ListJobTitleKategori(ctx context.Context, page, pageSize in
 
 	query := r.db.WithContext(ctx).Model(&models.JobTitleKategori{}).Where("deleted_at IS NULL")
 	if filter.Label != "" {
-		query = query.Where("name ILIKE ?", "%"+filter.Label+"%")
+		query = query.Where("label ILIKE ?", "%"+filter.Label+"%")
 	}
 	if filter.Code != "" {
-		query = query.Where("name ILIKE ?", "%"+filter.Code+"%")
+		query = query.Where("code ILIKE ?", "%"+filter.Code+"%")
 	}
 	if err := query.Count(&total).Error; err != nil {
 		return nil, 0, err

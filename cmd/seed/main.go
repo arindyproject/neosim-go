@@ -33,6 +33,7 @@ import (
 
 	// Farmasi------------------------------------------------------------
 	farmasiSeeder "neosim_go/internal/modules/farmasi/farmasi/tests/seeders"
+	farmasiObatSeeder "neosim_go/internal/modules/farmasi/obat/tests/seeders"
 
 	// Artikel---------------------------------------------------------------
 	masterArtikel "neosim_go/internal/modules/artikel/artikel/tests/seeders"
@@ -148,6 +149,12 @@ func main() {
 
 	// Farmasi==================================================================
 	runSeeder("Farmasi", farmasiSeeder.NewFarmasiSeeder(db), *fresh)
+
+	runSeeder("Farmasi Obat Jenis", farmasiObatSeeder.NewObatJenisSeeder(db), *fresh)
+	runSeeder("Farmasi Obat Kategori", farmasiObatSeeder.NewObatKategoriSeeder(db), *fresh)
+	runSeeder("Farmasi Obat Satuan", farmasiObatSeeder.NewObatSatuanSeeder(db), *fresh)
+	runSeeder("Farmasi Obat Golongan", farmasiObatSeeder.NewObatGolonganSeeder(db), *fresh)
+	runSeeder("Farmasi Obat", farmasiObatSeeder.NewFarmasiObatSeeder(db), *fresh)
 	// Farmasi==================================================================
 
 	// Artikel------------------------------------------------------------------

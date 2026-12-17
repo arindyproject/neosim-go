@@ -1,0 +1,52 @@
+[
+  {
+    "code": "GOL-001",
+    "label": "Analgesik",
+    "fhir_code": "FHIR-GOL-ANALGESIK"
+  },
+  {
+    "code": "GOL-002",
+    "label": "Antibiotik",
+    "fhir_code": "FHIR-GOL-ANTIBIOTIK"
+  },
+  {
+    "code": "GOL-003",
+    "label": "Antihipertensi",
+    "fhir_code": "FHIR-GOL-ANTIHIPERTENSI"
+  },
+  {
+    "code": "GOL-004",
+    "label": "Antidiabetik",
+    "fhir_code": "FHIR-GOL-ANTIDIABETIK"
+  },
+  {
+    "code": "GOL-005",
+    "label": "Antihistamin",
+    "fhir_code": "FHIR-GOL-ANTIHISTAMIN"
+  },
+  {
+    "code": "GOL-006",
+    "label": "Antipiretik",
+    "fhir_code": "FHIR-GOL-ANTIPIRETIK"
+  },
+  {
+    "code": "GOL-007",
+    "label": "Antasida",
+    "fhir_code": "FHIR-GOL-ANTASIDA"
+  },
+  {
+    "code": "GOL-008",
+    "label": "Antikoagulan",
+    "fhir_code": "FHIR-GOL-ANTIKOAGULAN"
+  },
+  {
+    "code": "GOL-009",
+    "label": "Diuretik",
+    "fhir_code": "FHIR-GOL-DIURETIK"
+  },
+  {
+    "code": "GOL-010",
+    "label": "Vitamin & Suplemen",
+    "fhir_code": "FHIR-GOL-VITAMIN"
+  }
+]

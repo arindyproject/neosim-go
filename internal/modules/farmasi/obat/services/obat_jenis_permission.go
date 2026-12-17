@@ -3,65 +3,60 @@ package services
 import (
 	"context"
 	rbacMiddlewares "neosim_go/internal/modules/rbac/middlewares"
-	rbacModels "neosim_go/internal/modules/rbac/models"
 	he "neosim_go/internal/shared/httputil"
 )
 
-
 // ── CanRead ───────────────────────────────────────────────────────────────────
-func (s *service) canReadObatJenis(ctx context.Context,actor he.AuthContext) (bool, error) {
+func (s *service) canReadObatJenis(ctx context.Context, actor he.AuthContext) (bool, error) {
 	if actor.IsSuperadmin {
 		return true, nil
 	}
-	if has, err := rbacMiddlewares.HasPermission(ctx,s.rbacRepo, actor.UserID, rbacModels.PermAnyRead); err != nil || has {
+	if has, err := rbacMiddlewares.HasPermission(ctx, s.rbacRepo, actor.UserID, "Farmasi Obat Attributes:read"); err != nil || has {
 		return has, err
 	}
-	if has, err := rbacMiddlewares.HasPermission(ctx,s.rbacRepo, actor.UserID, rbacModels.PermAnyManage); err != nil || has {
+	if has, err := rbacMiddlewares.HasPermission(ctx, s.rbacRepo, actor.UserID, "Farmasi Obat Attributes:manage"); err != nil || has {
 		return has, err
 	}
 	return false, nil
 }
-
 
 // ── canCreate ─────────────────────────────────────────────────────────────────
-func (s *service) canCreateObatJenis(ctx context.Context,actor he.AuthContext) (bool, error) {
+func (s *service) canCreateObatJenis(ctx context.Context, actor he.AuthContext) (bool, error) {
 	if actor.IsSuperadmin {
 		return true, nil
 	}
-	if has, err := rbacMiddlewares.HasPermission(ctx,s.rbacRepo, actor.UserID, rbacModels.PermAnyCreate); err != nil || has {
+	if has, err := rbacMiddlewares.HasPermission(ctx, s.rbacRepo, actor.UserID, "Farmasi Obat Attributes:create"); err != nil || has {
 		return has, err
 	}
-	if has, err := rbacMiddlewares.HasPermission(ctx,s.rbacRepo, actor.UserID, rbacModels.PermAnyManage); err != nil || has {
+	if has, err := rbacMiddlewares.HasPermission(ctx, s.rbacRepo, actor.UserID, "Farmasi Obat Attributes:manage"); err != nil || has {
 		return has, err
 	}
 	return false, nil
 }
-
 
 // ── canUpdate ─────────────────────────────────────────────────────────────────
-func (s *service) canUpdateObatJenis(ctx context.Context,actor he.AuthContext) (bool, error) {
+func (s *service) canUpdateObatJenis(ctx context.Context, actor he.AuthContext) (bool, error) {
 	if actor.IsSuperadmin {
 		return true, nil
 	}
-	if has, err := rbacMiddlewares.HasPermission(ctx,s.rbacRepo, actor.UserID, rbacModels.PermAnyUpdate); err != nil || has {
+	if has, err := rbacMiddlewares.HasPermission(ctx, s.rbacRepo, actor.UserID, "Farmasi Obat Attributes:update"); err != nil || has {
 		return has, err
 	}
-	if has, err := rbacMiddlewares.HasPermission(ctx,s.rbacRepo, actor.UserID, rbacModels.PermAnyManage); err != nil || has {
+	if has, err := rbacMiddlewares.HasPermission(ctx, s.rbacRepo, actor.UserID, "Farmasi Obat Attributes:manage"); err != nil || has {
 		return has, err
 	}
 	return false, nil
 }
 
-
 // ── canDelete ─────────────────────────────────────────────────────────────────
-func (s *service) canDeleteObatJenis(ctx context.Context,actor he.AuthContext) (bool, error) {
+func (s *service) canDeleteObatJenis(ctx context.Context, actor he.AuthContext) (bool, error) {
 	if actor.IsSuperadmin {
 		return true, nil
 	}
-	if has, err := rbacMiddlewares.HasPermission(ctx,s.rbacRepo, actor.UserID, rbacModels.PermAnyDelete); err != nil || has {
+	if has, err := rbacMiddlewares.HasPermission(ctx, s.rbacRepo, actor.UserID, "Farmasi Obat Attributes:delete"); err != nil || has {
 		return has, err
 	}
-	if has, err := rbacMiddlewares.HasPermission(ctx,s.rbacRepo, actor.UserID, rbacModels.PermAnyManage); err != nil || has {
+	if has, err := rbacMiddlewares.HasPermission(ctx, s.rbacRepo, actor.UserID, "Farmasi Obat Attributes:manage"); err != nil || has {
 		return has, err
 	}
 	return false, nil

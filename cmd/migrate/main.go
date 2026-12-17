@@ -34,6 +34,7 @@ import (
 
 	// Farmasi
 	_ "neosim_go/internal/modules/farmasi/farmasi"
+	_ "neosim_go/internal/modules/farmasi/obat"
 
 	// artikel
 	_ "neosim_go/internal/modules/artikel/artikel"
@@ -83,6 +84,7 @@ func main() {
 		"Menu: Menu",
 
 		"Farmasi: Farmasi",
+		"Farmasi: Obat",
 
 		"Artikel: Artikel",
 		"Artikel: Kategori",

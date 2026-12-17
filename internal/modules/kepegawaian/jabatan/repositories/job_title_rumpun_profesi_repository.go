@@ -114,7 +114,7 @@ func (r *repository) ListJobTitleRumpunProfesi(ctx context.Context, page, pageSi
 
 	query := r.db.WithContext(ctx).Model(&models.JobTitleRumpunProfesi{}).Where("deleted_at IS NULL")
 	if filter.Code != "" {
-		query = query.Where("name ILIKE ?", "%"+filter.Code+"%")
+		query = query.Where("code ILIKE ?", "%"+filter.Code+"%")
 	}
 	if filter.Label != "" {
 		query = query.Where("label ILIKE ?", "%"+filter.Label+"%")

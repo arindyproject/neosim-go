@@ -1,0 +1,52 @@
+[
+  {
+    "code": "SAT-001",
+    "label": "Tablet",
+    "fhir_code": "FHIR-SAT-TABLET"
+  },
+  {
+    "code": "SAT-002",
+    "label": "Kapsul",
+    "fhir_code": "FHIR-SAT-KAPSUL"
+  },
+  {
+    "code": "SAT-003",
+    "label": "Sirup",
+    "fhir_code": "FHIR-SAT-SIRUP"
+  },
+  {
+    "code": "SAT-004",
+    "label": "Suspensi",
+    "fhir_code": "FHIR-SAT-SUSPENSI"
+  },
+  {
+    "code": "SAT-005",
+    "label": "Injeksi",
+    "fhir_code": "FHIR-SAT-INJEKSI"
+  },
+  {
+    "code": "SAT-006",
+    "label": "Salep",
+    "fhir_code": "FHIR-SAT-SALEP"
+  },
+  {
+    "code": "SAT-007",
+    "label": "Krim",
+    "fhir_code": "FHIR-SAT-KRIM"
+  },
+  {
+    "code": "SAT-008",
+    "label": "Tetes Mata",
+    "fhir_code": "FHIR-SAT-TETES-MATA"
+  },
+  {
+    "code": "SAT-009",
+    "label": "Inhaler",
+    "fhir_code": "FHIR-SAT-INHALER"
+  },
+  {
+    "code": "SAT-010",
+    "label": "Suppositoria",
+    "fhir_code": "FHIR-SAT-SUPPOSITORIA"
+  }
+]
