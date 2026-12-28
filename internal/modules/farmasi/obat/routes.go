@@ -49,5 +49,17 @@ func RegisterRoutes(e *echo.Echo, h *handlers.FarmasiObatHandler, jwtManager *ut
 	gObatGolongan.POST("", h.CreateObatGolongan)
 	gObatGolongan.PUT("/:id", h.UpdateObatGolongan)
 	gObatGolongan.DELETE("/:id", h.DeleteObatGolongan)
+
+	gObatRak := e.Group("/api/v1/farmasi/obat/obat_raks", jwt)
+	gObatRak.GET("", h.ListObatRak)
+	gObatRak.GET("/:id", h.GetObatRakByID)
+	gObatRak.POST("", h.CreateObatRak)
+	gObatRak.PUT("/:id", h.UpdateObatRak)
+	gObatRak.DELETE("/:id", h.DeleteObatRak)
+
+	gObatLog := e.Group("/api/v1/farmasi/obat/obat_logs", jwt)
+	gObatLog.GET("", h.ListObatLog)
+	gObatLog.GET("/:id", h.GetObatLogByID)
+	gObatLog.DELETE("/:id", h.DeleteObatLog)
 	// GEN:ITEM_ROUTES
 }

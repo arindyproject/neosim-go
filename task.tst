@@ -16,3 +16,5 @@ make gen-module name=farmasi sub=obat add=obat_jenis
 make gen-module name=farmasi sub=obat add=obat_kategori
 make gen-module name=farmasi sub=obat add=obat_satuan
 make gen-module name=farmasi sub=obat add=obat_golongan
+make gen-module name=farmasi sub=obat add=obat_rak
+make gen-module name=farmasi sub=obat add=obat_log

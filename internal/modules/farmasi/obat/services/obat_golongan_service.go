@@ -99,6 +99,9 @@ func (s *service) GetObatGolonganByID(ctx context.Context, id int64, actor he.Au
 
 // ── ListSelect ────────────────────────────────────────────────────────────────
 func (s *service) ListSelectObatGolongan(ctx context.Context, search string, actor he.AuthContext) ([]dto.ObatGolonganSelectResponse, error) {
+	ctxs := context.Background()
+	cacheKey := cacheKeyObatGolonganSelectList(search)
+
 	can, err := s.canReadObatGolongan(ctx, actor)
 	if err != nil {
 		return nil, appErrors.Internal("gagal cek akses")
@@ -107,9 +110,6 @@ func (s *service) ListSelectObatGolongan(ctx context.Context, search string, act
 		return nil, appErrors.Wrap(http.StatusForbidden,
 			"Akses ditolak. Anda tidak memiliki hak akses untuk melihat daftar ObatGolongan.", nil)
 	}
-
-	ctxs := context.Background()
-	cacheKey := cacheKeyObatGolonganSelectList(search)
 
 	// 1. Cek Cache
 	var cachedRes []dto.ObatGolonganSelectResponse

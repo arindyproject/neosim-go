@@ -116,6 +116,30 @@ definitions:
     required:
     - name
     type: object
+  dto.CreateFarmasiObatRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
+  dto.CreateFarmasiRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
   dto.CreateJenisRequest:
     properties:
       code:
@@ -778,6 +802,86 @@ definitions:
     - code
     - name
     type: object
+  dto.CreateObatGolonganRequest:
+    properties:
+      code:
+        maxLength: 255
+        minLength: 1
+        type: string
+      fhir_code:
+        maxLength: 500
+        type: string
+      label:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - code
+    - label
+    type: object
+  dto.CreateObatJenisRequest:
+    properties:
+      code:
+        maxLength: 255
+        minLength: 1
+        type: string
+      fhir_code:
+        maxLength: 500
+        type: string
+      label:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - code
+    - label
+    type: object
+  dto.CreateObatKategoriRequest:
+    properties:
+      code:
+        maxLength: 255
+        minLength: 1
+        type: string
+      fhir_code:
+        maxLength: 500
+        type: string
+      label:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - code
+    - label
+    type: object
+  dto.CreateObatRakRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
+  dto.CreateObatSatuanRequest:
+    properties:
+      code:
+        maxLength: 255
+        minLength: 1
+        type: string
+      fhir_code:
+        maxLength: 500
+        type: string
+      label:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - code
+    - label
+    type: object
   dto.CreatePermissionRequest:
     properties:
       action:
@@ -1015,6 +1119,40 @@ definitions:
         type: integer
       name:
         type: string
+    type: object
+  dto.FarmasiObatResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
+  dto.FarmasiResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
     type: object
   dto.ForgotPasswordRequest:
     properties:
@@ -2039,6 +2177,162 @@ definitions:
       name:
         type: string
     type: object
+  dto.ObatGolonganResponse:
+    properties:
+      code:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      fhir_code:
+        type: string
+      id:
+        type: integer
+      label:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
+  dto.ObatGolonganSimpelResponse:
+    properties:
+      code:
+        type: string
+      fhir_code:
+        type: string
+      id:
+        type: integer
+      label:
+        type: string
+    type: object
+  dto.ObatJenisResponse:
+    properties:
+      code:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      fhir_code:
+        type: string
+      id:
+        type: integer
+      label:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
+  dto.ObatJenisSimpelResponse:
+    properties:
+      code:
+        type: string
+      fhir_code:
+        type: string
+      id:
+        type: integer
+      label:
+        type: string
+    type: object
+  dto.ObatKategoriResponse:
+    properties:
+      code:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      fhir_code:
+        type: string
+      id:
+        type: integer
+      label:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
+  dto.ObatKategoriSimpelResponse:
+    properties:
+      code:
+        type: string
+      fhir_code:
+        type: string
+      id:
+        type: integer
+      label:
+        type: string
+    type: object
+  dto.ObatLogResponse:
+    properties:
+      aksi:
+        type: string
+      changes:
+        items:
+          type: integer
+        type: array
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      id:
+        type: integer
+      keterangan:
+        type: string
+      obat_id:
+        type: integer
+    type: object
+  dto.ObatRakResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
+  dto.ObatSatuanResponse:
+    properties:
+      code:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      fhir_code:
+        type: string
+      id:
+        type: integer
+      label:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
+  dto.ObatSatuanSimpelResponse:
+    properties:
+      code:
+        type: string
+      fhir_code:
+        type: string
+      id:
+        type: integer
+      label:
+        type: string
+    type: object
   dto.PermissionResponse:
     properties:
       action:
@@ -2511,6 +2805,26 @@ definitions:
         type: string
     type: object
   dto.UpdateArtikelRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    type: object
+  dto.UpdateFarmasiObatRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    type: object
+  dto.UpdateFarmasiRequest:
     properties:
       description:
         maxLength: 500
@@ -3087,6 +3401,84 @@ definitions:
         maxLength: 255
         minLength: 1
         type: string
+    type: object
+  dto.UpdateObatGolonganRequest:
+    properties:
+      code:
+        maxLength: 255
+        minLength: 1
+        type: string
+      fhir_code:
+        maxLength: 500
+        type: string
+      label:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - code
+    - label
+    type: object
+  dto.UpdateObatJenisRequest:
+    properties:
+      code:
+        maxLength: 255
+        minLength: 1
+        type: string
+      fhir_code:
+        maxLength: 500
+        type: string
+      label:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - code
+    - label
+    type: object
+  dto.UpdateObatKategoriRequest:
+    properties:
+      code:
+        maxLength: 255
+        minLength: 1
+        type: string
+      fhir_code:
+        maxLength: 500
+        type: string
+      label:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - code
+    - label
+    type: object
+  dto.UpdateObatRakRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    type: object
+  dto.UpdateObatSatuanRequest:
+    properties:
+      code:
+        maxLength: 255
+        minLength: 1
+        type: string
+      fhir_code:
+        maxLength: 500
+        type: string
+      label:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - code
+    - label
     type: object
   dto.UpdatePermissionRequest:
     properties:
@@ -4396,6 +4788,1435 @@ paths:
       summary: Reset password
       tags:
       - Auth
+  /farmasi:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of Farmasi
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.FarmasiResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of Farmasi
+      tags:
+      - farmasi/farmasi
+    post:
+      consumes:
+      - application/json
+      description: Create New Farmasi
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateFarmasiRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.FarmasiResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create Farmasi
+      tags:
+      - farmasi/farmasi
+  /farmasi/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Farmasi by :id
+      parameters:
+      - description: Farmasi ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete Farmasi
+      tags:
+      - farmasi/farmasi
+    get:
+      consumes:
+      - application/json
+      description: Get Farmasi by :id
+      parameters:
+      - description: Farmasi ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.FarmasiResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get Farmasi
+      tags:
+      - farmasi/farmasi
+    put:
+      consumes:
+      - application/json
+      description: Update Farmasi by :id
+      parameters:
+      - description: Farmasi ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateFarmasiRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.FarmasiResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update Farmasi
+      tags:
+      - farmasi/farmasi
+  /farmasi/obat:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of FarmasiObat
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.FarmasiObatResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of FarmasiObat
+      tags:
+      - farmasi/obat
+    post:
+      consumes:
+      - application/json
+      description: Create New FarmasiObat
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateFarmasiObatRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.FarmasiObatResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create FarmasiObat
+      tags:
+      - farmasi/obat
+  /farmasi/obat/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete FarmasiObat by :id
+      parameters:
+      - description: FarmasiObat ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete FarmasiObat
+      tags:
+      - farmasi/obat
+    get:
+      consumes:
+      - application/json
+      description: Get FarmasiObat by :id
+      parameters:
+      - description: FarmasiObat ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.FarmasiObatResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get FarmasiObat
+      tags:
+      - farmasi/obat
+    put:
+      consumes:
+      - application/json
+      description: Update FarmasiObat by :id
+      parameters:
+      - description: FarmasiObat ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateFarmasiObatRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.FarmasiObatResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update FarmasiObat
+      tags:
+      - farmasi/obat
+  /farmasi/obat/obat_golongans:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of ObatGolongan
+      parameters:
+      - description: Filter by label (partial match)
+        in: query
+        name: label
+        type: string
+      - description: Filter by code (partial match)
+        in: query
+        name: code
+        type: string
+      - description: Sort column (label, code, created_at, updated_at)
+        enum:
+        - label
+        - code
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.ObatGolonganResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of ObatGolongan
+      tags:
+      - farmasi/obat/golongan
+    post:
+      consumes:
+      - application/json
+      description: Create New ObatGolongan
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateObatGolonganRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ObatGolonganResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create ObatGolongan
+      tags:
+      - farmasi/obat/golongan
+  /farmasi/obat/obat_golongans/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete ObatGolongan by :id
+      parameters:
+      - description: ObatGolongan ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete ObatGolongan
+      tags:
+      - farmasi/obat/golongan
+    get:
+      consumes:
+      - application/json
+      description: Get ObatGolongan by :id
+      parameters:
+      - description: ObatGolongan ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ObatGolonganResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get ObatGolongan
+      tags:
+      - farmasi/obat/golongan
+    put:
+      consumes:
+      - application/json
+      description: Update ObatGolongan by :id
+      parameters:
+      - description: ObatGolongan ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateObatGolonganRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ObatGolonganResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update ObatGolongan
+      tags:
+      - farmasi/obat/golongan
+  /farmasi/obat/obat_golongans/select:
+    get:
+      consumes:
+      - application/json
+      description: Get list of ObatGolongan for select with optional search
+      parameters:
+      - description: Search by label or code
+        in: query
+        name: search
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.ObatGolonganSimpelResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of ObatGolongan for select
+      tags:
+      - farmasi/obat/golongan
+  /farmasi/obat/obat_jeniss:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of ObatJenis
+      parameters:
+      - description: Filter by label (partial match)
+        in: query
+        name: label
+        type: string
+      - description: Filter by code (partial match)
+        in: query
+        name: code
+        type: string
+      - description: Sort column (label, code, created_at, updated_at)
+        enum:
+        - label
+        - code
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.ObatJenisResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of ObatJenis
+      tags:
+      - farmasi/obat/jenis
+    post:
+      consumes:
+      - application/json
+      description: Create New ObatJenis
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateObatJenisRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ObatJenisResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create ObatJenis
+      tags:
+      - farmasi/obat/jenis
+  /farmasi/obat/obat_jeniss/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete ObatJenis by :id
+      parameters:
+      - description: ObatJenis ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete ObatJenis
+      tags:
+      - farmasi/obat/jenis
+    get:
+      consumes:
+      - application/json
+      description: Get ObatJenis by :id
+      parameters:
+      - description: ObatJenis ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ObatJenisResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get ObatJenis
+      tags:
+      - farmasi/obat/jenis
+    put:
+      consumes:
+      - application/json
+      description: Update ObatJenis by :id
+      parameters:
+      - description: ObatJenis ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateObatJenisRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ObatJenisResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update ObatJenis
+      tags:
+      - farmasi/obat/jenis
+  /farmasi/obat/obat_jeniss/select:
+    get:
+      consumes:
+      - application/json
+      description: Get list of ObatJenis for select with optional search
+      parameters:
+      - description: Search by label or code
+        in: query
+        name: search
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.ObatJenisSimpelResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of ObatJenis for select
+      tags:
+      - farmasi/obat/jenis
+  /farmasi/obat/obat_kategoris:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of ObatKategori
+      parameters:
+      - description: Filter by label (partial match)
+        in: query
+        name: label
+        type: string
+      - description: Filter by code (partial match)
+        in: query
+        name: code
+        type: string
+      - description: Sort column (label, code, created_at, updated_at)
+        enum:
+        - label
+        - code
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.ObatKategoriResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of ObatKategori
+      tags:
+      - farmasi/obat/kategori
+    post:
+      consumes:
+      - application/json
+      description: Create New ObatKategori
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateObatKategoriRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ObatKategoriResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create ObatKategori
+      tags:
+      - farmasi/obat/kategori
+  /farmasi/obat/obat_kategoris/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete ObatKategori by :id
+      parameters:
+      - description: ObatKategori ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete ObatKategori
+      tags:
+      - farmasi/obat/kategori
+    get:
+      consumes:
+      - application/json
+      description: Get ObatKategori by :id
+      parameters:
+      - description: ObatKategori ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ObatKategoriResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get ObatKategori
+      tags:
+      - farmasi/obat/kategori
+    put:
+      consumes:
+      - application/json
+      description: Update ObatKategori by :id
+      parameters:
+      - description: ObatKategori ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateObatKategoriRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ObatKategoriResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update ObatKategori
+      tags:
+      - farmasi/obat/kategori
+  /farmasi/obat/obat_kategoris/select:
+    get:
+      consumes:
+      - application/json
+      description: Get list of ObatKategori for select with optional search
+      parameters:
+      - description: Search by label or code
+        in: query
+        name: search
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.ObatKategoriSimpelResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of ObatKategori for select
+      tags:
+      - farmasi/obat/kategori
+  /farmasi/obat/obat_logs:
+    get:
+      description: Get paginated list of ObatLog
+      parameters:
+      - description: Filter by Obat ID
+        in: query
+        name: obat_id
+        type: integer
+      - description: Filter by aksi
+        enum:
+        - CREATE
+        - UPDATE
+        - DELETE
+        in: query
+        name: aksi
+        type: string
+      - description: Filter by field yang berubah
+        enum:
+        - name
+        - description
+        in: query
+        name: field
+        type: string
+      - description: Tanggal awal (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: Tanggal akhir (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      - description: Urutan waktu
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.ObatLogResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of ObatLog
+      tags:
+      - farmasi/obat/logs
+  /farmasi/obat/obat_logs/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete ObatLog by :id
+      parameters:
+      - description: ObatLog ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete ObatLog
+      tags:
+      - farmasi/obat/logs
+    get:
+      parameters:
+      - description: Obat ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Aksi
+        enum:
+        - CREATE
+        - UPDATE
+        - DELETE
+        in: query
+        name: aksi
+        type: string
+      - description: Field
+        enum:
+        - name
+        - description
+        in: query
+        name: field
+        type: string
+      - description: YYYY-MM-DD
+        in: query
+        name: start_date
+        type: string
+      - description: YYYY-MM-DD
+        in: query
+        name: end_date
+        type: string
+      - description: Urutan waktu
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.ObatLogResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Riwayat perubahan satu obat
+      tags:
+      - farmasi/obat/logs
+  /farmasi/obat/obat_raks:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of ObatRak
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.ObatRakResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of ObatRak
+      tags:
+      - farmasi/obat/rak
+    post:
+      consumes:
+      - application/json
+      description: Create New ObatRak
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateObatRakRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ObatRakResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create ObatRak
+      tags:
+      - farmasi/obat/rak
+  /farmasi/obat/obat_raks/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete ObatRak by :id
+      parameters:
+      - description: ObatRak ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete ObatRak
+      tags:
+      - farmasi/obat/rak
+    get:
+      consumes:
+      - application/json
+      description: Get ObatRak by :id
+      parameters:
+      - description: ObatRak ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ObatRakResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get ObatRak
+      tags:
+      - farmasi/obat/rak
+    put:
+      consumes:
+      - application/json
+      description: Update ObatRak by :id
+      parameters:
+      - description: ObatRak ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateObatRakRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ObatRakResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update ObatRak
+      tags:
+      - farmasi/obat/rak
+  /farmasi/obat/obat_satuans:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of ObatSatuan
+      parameters:
+      - description: Filter by label (partial match)
+        in: query
+        name: label
+        type: string
+      - description: Filter by code (partial match)
+        in: query
+        name: code
+        type: string
+      - description: Sort column (label, code, created_at, updated_at)
+        enum:
+        - label
+        - code
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.ObatSatuanResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of ObatSatuan
+      tags:
+      - farmasi/obat/satuan
+    post:
+      consumes:
+      - application/json
+      description: Create New ObatSatuan
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateObatSatuanRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ObatSatuanResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create ObatSatuan
+      tags:
+      - farmasi/obat/satuan
+  /farmasi/obat/obat_satuans/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete ObatSatuan by :id
+      parameters:
+      - description: ObatSatuan ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete ObatSatuan
+      tags:
+      - farmasi/obat/satuan
+    get:
+      consumes:
+      - application/json
+      description: Get ObatSatuan by :id
+      parameters:
+      - description: ObatSatuan ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ObatSatuanResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get ObatSatuan
+      tags:
+      - farmasi/obat/satuan
+    put:
+      consumes:
+      - application/json
+      description: Update ObatSatuan by :id
+      parameters:
+      - description: ObatSatuan ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateObatSatuanRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ObatSatuanResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update ObatSatuan
+      tags:
+      - farmasi/obat/satuan
+  /farmasi/obat/obat_satuans/select:
+    get:
+      consumes:
+      - application/json
+      description: Get list of ObatSatuan for select with optional search
+      parameters:
+      - description: Search by label or code
+        in: query
+        name: search
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.ObatSatuanSimpelResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of ObatSatuan for select
+      tags:
+      - farmasi/obat/satuan
   /kepegawaian/alamat:
     get:
       consumes:

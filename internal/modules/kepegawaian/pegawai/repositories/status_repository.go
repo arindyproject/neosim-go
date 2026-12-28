@@ -3,6 +3,7 @@ package repositories
 import (
 	"context"
 	"errors"
+	"strings"
 	"time"
 
 	"neosim_go/internal/modules/kepegawaian/pegawai/contracts"
@@ -79,8 +80,11 @@ func (r *repository) ListSelectStatus(ctx context.Context, search string) ([]mod
 		Select("id, code, label").
 		Where("kepegawaian_pegawai_statuss.deleted_at IS NULL")
 
-	if search != "" {
-		query = query.Where("label ILIKE ? OR code ILIKE ?", "%"+search+"%", "%"+search+"%")
+	q := strings.TrimSpace(search)
+	if q != "" {
+		query = query.Where("label ILIKE ? OR code ILIKE ?", "%"+q+"%", "%"+q+"%")
+	} else {
+		query = query.Limit(20)
 	}
 
 	if err := query.Order("label ASC").Find(&items).Error; err != nil {

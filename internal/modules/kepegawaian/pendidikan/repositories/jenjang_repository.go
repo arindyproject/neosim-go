@@ -3,6 +3,7 @@ package repositories
 import (
 	"context"
 	"errors"
+	"strings"
 	"time"
 
 	"neosim_go/internal/modules/kepegawaian/pendidikan/contracts"
@@ -62,8 +63,11 @@ func (r *repository) ListSelectJenjang(ctx context.Context, search string) ([]mo
 		Where("kepegawaian_pendidikan_jenjangs.deleted_at IS NULL")
 
 	// Filter pencarian berdasarkan nama jika parameter search diisi
-	if search != "" {
-		query = query.Where("label ILIKE ? OR code ILIKE ?", "%"+search+"%", "%"+search+"%")
+	q := strings.TrimSpace(search)
+	if q != "" {
+		query = query.Where("label ILIKE ? OR code ILIKE ?", "%"+q+"%", "%"+q+"%")
+	} else {
+		query = query.Limit(20)
 	}
 
 	if err := query.Order("label ASC").Find(&items).Error; err != nil {

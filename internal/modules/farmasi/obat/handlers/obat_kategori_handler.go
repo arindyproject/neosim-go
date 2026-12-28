@@ -28,7 +28,7 @@ import (
 //	@Security		BearerAuth
 //	@Param			search	query	string	false	"Search by label or code"
 //	@Success		200		{object}	response.MyGoResponse{data=[]dto.ObatKategoriSimpelResponse}
-//	@Router			/farmasi/obat/kategoris/select [get]
+//	@Router			/farmasi/obat/obat_kategoris/select [get]
 func (h *FarmasiObatHandler) ListSelectObatKategori(c *echo.Context) error {
 	search := c.QueryParam("search")
 

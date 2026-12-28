@@ -71,11 +71,13 @@ func (r *registryModule) InitRoutes(e *echo.Echo) {
 
 func (r *registryModule) Models() []interface{} {
 	return []interface{}{
+		&models.ObatRak{},
 		&models.ObatJenis{},
 		&models.ObatKategori{},
 		&models.ObatSatuan{},
 		&models.ObatGolongan{},
 		&models.FarmasiObat{},
+		&models.ObatLog{},
 		// GEN:ITEM_MODELS
 	}
 }
@@ -98,6 +100,12 @@ func (r *registryModule) MigrateSQL(sqlDB *sql.DB) error {
 		return err
 	}
 	if err := migrations.MigrateObatGolonganWithSQL(sqlDB); err != nil {
+		return err
+	}
+	if err := migrations.MigrateObatRakWithSQL(sqlDB); err != nil {
+		return err
+	}
+	if err := migrations.MigrateObatLogWithSQL(sqlDB); err != nil {
 		return err
 	}
 	// GEN:ITEM_MIGRATIONS
