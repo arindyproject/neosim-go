@@ -84,13 +84,35 @@ func AllModels() []interface{} {
 	return all
 }
 
+//func DropAll(db *gorm.DB) error {
+//	models := AllModels()
+//	reversed := make([]interface{}, len(models))
+//	for i, m := range models {
+//		reversed[len(models)-1-i] = m
+//	}
+//	return db.Migrator().DropTable(reversed...)
+//}
+
 func DropAll(db *gorm.DB) error {
 	models := AllModels()
+
+	var joinTables []interface{}
 	reversed := make([]interface{}, len(models))
+
 	for i, m := range models {
 		reversed[len(models)-1-i] = m
+
+		stmt := &gorm.Statement{DB: db}
+		if err := stmt.Parse(m); err != nil {
+			return err
+		}
+		for _, rel := range stmt.Schema.Relationships.Many2Many {
+			joinTables = append(joinTables, rel.JoinTable.Table)
+		}
 	}
-	return db.Migrator().DropTable(reversed...)
+
+	// Pivot di-drop lebih dulu, baru tabel induknya
+	return db.Migrator().DropTable(append(joinTables, reversed...)...)
 }
 
 func MigrateAll(db *gorm.DB) error {

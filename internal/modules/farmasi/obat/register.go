@@ -68,7 +68,6 @@ func (r *registryModule) InitRoutes(e *echo.Echo) {
 
 	NewModule(r.db, jwtManager, r.rbacRepo, r.authRepo, userRepo, r.cfg, r.cacheManager).InitRoutes(e)
 }
-
 func (r *registryModule) Models() []interface{} {
 	return []interface{}{
 		&models.ObatRak{},
@@ -87,9 +86,7 @@ func (r *registryModule) SeedData(db *gorm.DB) error {
 }
 
 func (r *registryModule) MigrateSQL(sqlDB *sql.DB) error {
-	if err := migrations.MigrateFarmasiObatWithSQL(sqlDB); err != nil {
-		return err
-	}
+	// 1. Tabel master / referensi terlebih dahulu
 	if err := migrations.MigrateObatJenisWithSQL(sqlDB); err != nil {
 		return err
 	}
@@ -105,6 +102,13 @@ func (r *registryModule) MigrateSQL(sqlDB *sql.DB) error {
 	if err := migrations.MigrateObatRakWithSQL(sqlDB); err != nil {
 		return err
 	}
+
+	// 2. Tabel utama setelah referensi siap
+	if err := migrations.MigrateFarmasiObatWithSQL(sqlDB); err != nil {
+		return err
+	}
+
+	// 3. Log / audit trail paling akhir
 	if err := migrations.MigrateObatLogWithSQL(sqlDB); err != nil {
 		return err
 	}

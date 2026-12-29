@@ -1,16 +1,20 @@
 package seeders
 
 import (
+	_ "embed"
 	"encoding/json"
 	"log"
-	"os"
-	"path/filepath"
+	"strings"
 
 	"neosim_go/internal/modules/farmasi/obat/models"
 	"neosim_go/internal/modules/farmasi/obat/tests/factories"
+	"neosim_go/internal/shared/stringutil"
 
 	"gorm.io/gorm"
 )
+
+//go:embed obat_golongan_seed.json
+var obatGolonganSeedJSON []byte
 
 // ObatGolonganSeeder mengelola seeding data ObatGolongan.
 // Seeder tetap punya struct sendiri per entitas (bukan digabung ke seeder
@@ -34,20 +38,10 @@ type obatGolonganSeedItem struct {
 	FHIRCode *string `json:"fhir_code"`
 }
 
-// seedFilePath mengembalikan path file JSON seed.
-// File JSON diletakkan di folder yang sama dengan seeder ini.
-func (s *ObatGolonganSeeder) seedFilePath() string {
-	return filepath.Join("internal", "modules", "farmasi", "obat", "seeders", "obat_golongan_seed.json")
-}
-
-// loadSeedItems membaca dan mem-parse file JSON seed.
+// loadSeedItems mem-parse file JSON seed yang di-embed.
 func (s *ObatGolonganSeeder) loadSeedItems() ([]obatGolonganSeedItem, error) {
-	raw, err := os.ReadFile(s.seedFilePath())
-	if err != nil {
-		return nil, err
-	}
 	var items []obatGolonganSeedItem
-	if err := json.Unmarshal(raw, &items); err != nil {
+	if err := json.Unmarshal(obatGolonganSeedJSON, &items); err != nil {
 		return nil, err
 	}
 	return items, nil
@@ -60,19 +54,38 @@ func (s *ObatGolonganSeeder) Run() error {
 
 	seedItems, err := s.loadSeedItems()
 	if err != nil {
-		log.Printf("   ⚠️  Gagal membaca file seed JSON: %v", err)
+		log.Printf("   ⚠️  Gagal parse file seed JSON: %v", err)
 		// fallback ke factory agar seeding tetap jalan
 		return s.runFromFactory()
 	}
 
+	actorID := int64(1)
+
 	for _, si := range seedItems {
+		code := strings.TrimSpace(si.Code)
+		label := strings.TrimSpace(si.Label)
+		if code == "" || label == "" {
+			continue
+		}
+
+		var existingCount int64
+		s.db.Model(&models.ObatGolongan{}).
+			Where("(code = ? OR label = ?) AND deleted_at IS NULL", code, label).
+			Count(&existingCount)
+		if existingCount > 0 {
+			log.Printf("   ⏭️  ObatGolongan '%s' (%s) sudah ada, skip.", label, code)
+			continue
+		}
+
 		item := &models.ObatGolongan{
-			Code:     si.Code,
-			Label:    si.Label,
-			FHIRCode: si.FHIRCode,
+			Code:      code,
+			Label:     label,
+			FHIRCode:  stringutil.TrimOrNil(si.FHIRCode),
+			CreatedBy: &actorID,
+			UpdatedBy: &actorID,
 		}
 		if err := s.db.Create(item).Error; err != nil {
-			log.Printf("   ⚠️  Gagal membuat ObatGolongan '%s': %v", si.Label, err)
+			log.Printf("   ⚠️  Gagal membuat ObatGolongan '%s': %v", label, err)
 			continue
 		}
 		log.Printf("   ✅ ObatGolongan '%s' dibuat.", item.Label)
@@ -82,7 +95,7 @@ func (s *ObatGolonganSeeder) Run() error {
 	return nil
 }
 
-// runFromFactory adalah fallback jika file JSON tidak tersedia.
+// runFromFactory adalah fallback jika JSON gagal di-parse.
 func (s *ObatGolonganSeeder) runFromFactory() error {
 	items := factories.NewObatGolonganFactory().MakeMany(10)
 	for _, item := range items {
@@ -113,7 +126,7 @@ func (s *ObatGolonganSeeder) Fresh() error {
 
 func (s *ObatGolonganSeeder) seedDefault(label string) error {
 	var count int64
-	s.db.Model(&models.ObatGolongan{}).Where("label = ?", label).Count(&count)
+	s.db.Model(&models.ObatGolongan{}).Where("label = ? AND deleted_at IS NULL", label).Count(&count)
 	if count > 0 {
 		log.Printf("   ⏭️  '%s' sudah ada, skip.", label)
 		return nil

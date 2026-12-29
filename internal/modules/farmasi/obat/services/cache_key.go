@@ -21,6 +21,10 @@ func cacheKeyObatSatuanSelectList(search string) string {
 	return fmt.Sprintf("%ssearch%s", cachePrefixObatSatuanSelectList, search)
 }
 
+func cacheKeyObatSelectList(search string) string {
+	return fmt.Sprintf("%ssearch%s", cachePrefixObatSelectList, search)
+}
+
 // ─── Cache Prefix Constants ──────────────────────────────────────────────────
 // Digunakan untuk InvalidateList agar konsisten dan tidak typo
 const (
@@ -28,4 +32,5 @@ const (
 	cachePrefixObatJenisSelectList    = "farmasi:obat:jenis:selectlist:"
 	cachePrefixObatKategoriSelectList = "farmasi:obat:kategori:selectlist:"
 	cachePrefixObatSatuanSelectList   = "farmasi:obat:satuan:selectlist:"
+	cachePrefixObatSelectList         = "farmasi:obat:selectlist:"
 )

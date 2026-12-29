@@ -118,15 +118,74 @@ definitions:
     type: object
   dto.CreateFarmasiObatRequest:
     properties:
-      description:
-        maxLength: 500
+      barcode:
+        maxLength: 64
+        minLength: 1
         type: string
+      bpjs_code:
+        maxLength: 64
+        minLength: 1
+        type: string
+      code:
+        maxLength: 64
+        minLength: 1
+        type: string
+      fhir_code:
+        maxLength: 64
+        minLength: 1
+        type: string
+      golongan_id:
+        type: integer
+      is_aktif:
+        type: boolean
+      is_kemo:
+        type: boolean
+      is_kronis:
+        type: boolean
+      is_prb:
+        type: boolean
+      jenis_id:
+        type: integer
+      kategori_ids:
+        items:
+          type: integer
+        type: array
+      keterangan:
+        maxLength: 1000
+        type: string
+      kfa_code:
+        maxLength: 64
+        minLength: 1
+        type: string
+      margin:
+        maximum: 1000
+        minimum: 0
+        type: number
+      margin_khusus:
+        maximum: 1000
+        minimum: 0
+        type: number
       name:
         maxLength: 255
         minLength: 1
         type: string
+      pack:
+        minimum: 0
+        type: number
+      psikotropika:
+        type: boolean
+      satuan_besar_id:
+        type: integer
+      satuan_kecil_id:
+        type: integer
+      support_bpjs:
+        type: boolean
     required:
+    - golongan_id
+    - jenis_id
     - name
+    - satuan_besar_id
+    - satuan_kecil_id
     type: object
   dto.CreateFarmasiRequest:
     properties:
@@ -1105,6 +1164,12 @@ definitions:
     - password
     - username
     type: object
+  dto.DeleteFarmasiObatRequest:
+    properties:
+      alasan_menghapus:
+        maxLength: 500
+        type: string
+    type: object
   dto.DeleteUserRequest:
     properties:
       reason:
@@ -1122,16 +1187,58 @@ definitions:
     type: object
   dto.FarmasiObatResponse:
     properties:
+      alasan_menghapus:
+        type: string
+      barcode:
+        type: string
+      bpjs_code:
+        type: string
+      code:
+        type: string
       created_at:
         type: string
       created_by:
         $ref: '#/definitions/httputil.UserData'
-      description:
+      fhir_code:
         type: string
+      golongan:
+        $ref: '#/definitions/dto.RefItemResponse'
       id:
         type: integer
+      is_aktif:
+        type: boolean
+      is_kemo:
+        type: boolean
+      is_kronis:
+        type: boolean
+      is_prb:
+        type: boolean
+      jenis:
+        $ref: '#/definitions/dto.RefItemResponse'
+      kategoris:
+        items:
+          $ref: '#/definitions/dto.RefItemResponse'
+        type: array
+      keterangan:
+        type: string
+      kfa_code:
+        type: string
+      margin:
+        type: number
+      margin_khusus:
+        type: number
       name:
         type: string
+      pack:
+        type: number
+      psikotropika:
+        type: boolean
+      satuan_besar:
+        $ref: '#/definitions/dto.RefItemResponse'
+      satuan_kecil:
+        $ref: '#/definitions/dto.RefItemResponse'
+      support_bpjs:
+        type: boolean
       updated_at:
         type: string
       updated_by:
@@ -2526,6 +2633,13 @@ definitions:
       negara_id:
         type: integer
     type: object
+  dto.RefItemResponse:
+    properties:
+      id:
+        type: integer
+      label:
+        type: string
+    type: object
   dto.RefreshTokenRequest:
     properties:
       refresh_token:
@@ -2816,13 +2930,74 @@ definitions:
     type: object
   dto.UpdateFarmasiObatRequest:
     properties:
-      description:
+      alasan_perubahan:
         maxLength: 500
         type: string
+      barcode:
+        maxLength: 64
+        minLength: 1
+        type: string
+      bpjs_code:
+        maxLength: 64
+        minLength: 1
+        type: string
+      clear_margin_khusus:
+        description: true = set margin_khusus menjadi NULL
+        type: boolean
+      code:
+        maxLength: 64
+        minLength: 1
+        type: string
+      fhir_code:
+        maxLength: 64
+        minLength: 1
+        type: string
+      golongan_id:
+        type: integer
+      is_aktif:
+        type: boolean
+      is_kemo:
+        type: boolean
+      is_kronis:
+        type: boolean
+      is_prb:
+        type: boolean
+      jenis_id:
+        type: integer
+      kategori_ids:
+        items:
+          type: integer
+        type: array
+      keterangan:
+        maxLength: 1000
+        type: string
+      kfa_code:
+        maxLength: 64
+        minLength: 1
+        type: string
+      margin:
+        maximum: 1000
+        minimum: 0
+        type: number
+      margin_khusus:
+        maximum: 1000
+        minimum: 0
+        type: number
       name:
         maxLength: 255
         minLength: 1
         type: string
+      pack:
+        minimum: 0
+        type: number
+      psikotropika:
+        type: boolean
+      satuan_besar_id:
+        type: integer
+      satuan_kecil_id:
+        type: integer
+      support_bpjs:
+        type: boolean
     type: object
   dto.UpdateFarmasiRequest:
     properties:
@@ -4957,13 +5132,76 @@ paths:
       - application/json
       description: Get paginated list of FarmasiObat
       parameters:
+      - description: Filter by code (partial match)
+        in: query
+        name: code
+        type: string
+      - description: Filter by KFA code (partial match)
+        in: query
+        name: kfa_code
+        type: string
+      - description: Filter by FHIR code (partial match)
+        in: query
+        name: fhir_code
+        type: string
+      - description: Filter by BPJS code (partial match)
+        in: query
+        name: bpjs_code
+        type: string
+      - description: Filter by barcode (partial match)
+        in: query
+        name: barcode
+        type: string
       - description: Filter by name (partial match)
         in: query
         name: name
         type: string
-      - description: Sort column (name, created_at, updated_at)
+      - description: Filter psikotropika
+        in: query
+        name: psikotropika
+        type: boolean
+      - description: Filter support BPJS
+        in: query
+        name: support_bpjs
+        type: boolean
+      - description: Filter satuan besar ID
+        in: query
+        name: satuan_besar_id
+        type: integer
+      - description: Filter satuan kecil ID
+        in: query
+        name: satuan_kecil_id
+        type: integer
+      - description: Filter jenis ID
+        in: query
+        name: jenis_id
+        type: integer
+      - description: Filter golongan ID
+        in: query
+        name: golongan_id
+        type: integer
+      - description: Filter kategori ID
+        in: query
+        name: kategori_id
+        type: integer
+      - description: Filter obat dengan margin khusus
+        in: query
+        name: has_margin_khusus
+        type: boolean
+      - description: Filter status aktif
+        in: query
+        name: is_aktif
+        type: boolean
+      - description: Sort column
         enum:
+        - code
+        - kfa_code
+        - bpjs_code
+        - barcode
         - name
+        - margin
+        - margin_khusus
+        - is_aktif
         - created_at
         - updated_at
         in: query
@@ -5042,6 +5280,11 @@ paths:
         name: id
         required: true
         type: integer
+      - description: Delete Request
+        in: body
+        name: body
+        schema:
+          $ref: '#/definitions/dto.DeleteFarmasiObatRequest'
       produces:
       - application/json
       responses:

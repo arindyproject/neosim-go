@@ -1,39 +1,128 @@
 package dto
 
 import (
-
 	"neosim_go/internal/modules/farmasi/obat/models"
-	"neosim_go/internal/shared/types"
 	he "neosim_go/internal/shared/httputil"
+	"neosim_go/internal/shared/types"
 )
+
+// RefItemResponse ringkasan referensi untuk response
+type RefItemResponse struct {
+	ID    int64  `json:"id"`
+	Label string `json:"label"`
+}
 
 // FarmasiObatResponse response untuk single FarmasiObat
 type FarmasiObatResponse struct {
-	ID          int64     `json:"id"`
-	Name        string    `json:"name"`
-	Description *string   `json:"description"`
-	CreatedBy   *he.UserData `json:"created_by"`
-	UpdatedBy   *he.UserData `json:"updated_by"`
-	CreatedAt   types.CustomTime `json:"created_at"`
-	UpdatedAt   types.CustomTime `json:"updated_at"`
+	ID       int64   `json:"id"`
+	Code     *string `json:"code"`
+	KFCode   *string `json:"kfa_code"`
+	FHIRCode *string `json:"fhir_code"`
+	BPJSCode *string `json:"bpjs_code"`
+	Barcode  *string `json:"barcode"`
+
+	Name         string  `json:"name"`
+	Keterangan   *string `json:"keterangan"`
+	Psikotropika bool    `json:"psikotropika"`
+	SupportBPJS  bool    `json:"support_bpjs"`
+
+	SatuanBesar *RefItemResponse `json:"satuan_besar,omitempty"`
+	SatuanKecil *RefItemResponse `json:"satuan_kecil,omitempty"`
+	Pack        float64          `json:"pack"`
+
+	Jenis     *RefItemResponse  `json:"jenis,omitempty"`
+	Golongan  *RefItemResponse  `json:"golongan,omitempty"`
+	Kategoris []RefItemResponse `json:"kategoris,omitempty"`
+
+	Margin       float64  `json:"margin"`
+	MarginKhusus *float64 `json:"margin_khusus"`
+
+	IsAktif  bool `json:"is_aktif"`
+	IsKronis bool `json:"is_kronis"`
+	IsPRB    bool `json:"is_prb"`
+	IsKemo   bool `json:"is_kemo"`
+
+	AlasanMenghapus *string          `json:"alasan_menghapus"`
+	CreatedBy       *he.UserData     `json:"created_by"`
+	UpdatedBy       *he.UserData     `json:"updated_by"`
+	CreatedAt       types.CustomTime `json:"created_at"`
+	UpdatedAt       types.CustomTime `json:"updated_at"`
 }
 
 type FarmasiObatResponseParams struct {
 	FarmasiObat *models.FarmasiObat
-	Creator         *he.UserData
-	Updater         *he.UserData
+	Creator     *he.UserData
+	Updater     *he.UserData
 }
 
 // ToFarmasiObatResponse mengubah model menjadi response
 func ToFarmasiObatResponse(params FarmasiObatResponseParams) *FarmasiObatResponse {
+	m := params.FarmasiObat
+	if m == nil {
+		return nil
+	}
+
+	var satuanBesar *RefItemResponse
+	if m.SatuanBesar != nil {
+		satuanBesar = &RefItemResponse{ID: m.SatuanBesar.ID, Label: m.SatuanBesar.Label}
+	}
+
+	var satuanKecil *RefItemResponse
+	if m.SatuanKecil != nil {
+		satuanKecil = &RefItemResponse{ID: m.SatuanKecil.ID, Label: m.SatuanKecil.Label}
+	}
+
+	var jenis *RefItemResponse
+	if m.Jenis != nil {
+		jenis = &RefItemResponse{ID: m.Jenis.ID, Label: m.Jenis.Label}
+	}
+
+	var golongan *RefItemResponse
+	if m.Golongan != nil {
+		golongan = &RefItemResponse{ID: m.Golongan.ID, Label: m.Golongan.Label}
+	}
+
+	kategoriIDs := make([]int64, 0, len(m.Kategoris))
+	kategoris := make([]RefItemResponse, 0, len(m.Kategoris))
+	for _, k := range m.Kategoris {
+		kategoriIDs = append(kategoriIDs, k.ID)
+		kategoris = append(kategoris, RefItemResponse{ID: k.ID, Label: k.Label})
+	}
+
 	return &FarmasiObatResponse{
-		ID:          params.FarmasiObat.ID,
-		Name:        params.FarmasiObat.Name,
-		Description: params.FarmasiObat.Description,
-		CreatedBy:   params.Creator,
-		UpdatedBy:   params.Updater,
-		CreatedAt:   types.CustomTime(params.FarmasiObat.CreatedAt),
-		UpdatedAt:   types.CustomTime(params.FarmasiObat.UpdatedAt),
+		ID: m.ID,
+
+		FHIRCode:     m.FHIRCode,
+		KFCode:       m.KFCode,
+		Code:         m.Code,
+		BPJSCode:     m.BPJSCode,
+		Barcode:      m.Barcode,
+		Name:         m.Name,
+		Keterangan:   m.Keterangan,
+		Psikotropika: m.Psikotropika,
+		SupportBPJS:  m.SupportBPJS,
+
+		SatuanBesar: satuanBesar,
+
+		SatuanKecil: satuanKecil,
+		Pack:        m.Pack,
+
+		Jenis:        jenis,
+		Golongan:     golongan,
+		Kategoris:    kategoris,
+		Margin:       m.Margin,
+		MarginKhusus: m.MarginKhusus,
+
+		IsAktif:  m.IsAktif,
+		IsKronis: m.IsKronis,
+		IsPRB:    m.IsPRB,
+		IsKemo:   m.IsKemo,
+
+		AlasanMenghapus: m.AlasanMenghapus,
+		CreatedBy:       params.Creator,
+		UpdatedBy:       params.Updater,
+		CreatedAt:       types.CustomTime(m.CreatedAt),
+		UpdatedAt:       types.CustomTime(m.UpdatedAt),
 	}
 }
 
@@ -46,20 +135,24 @@ func ToFarmasiObatListResponse(
 	responses := make([]FarmasiObatResponse, 0, len(items))
 
 	for _, m := range items {
+		item := m
 		var creator, updater *he.UserData
 
-		if creatorsMap != nil && m.CreatedBy != nil {
-			creator = creatorsMap[*m.CreatedBy]
+		if creatorsMap != nil && item.CreatedBy != nil {
+			creator = creatorsMap[*item.CreatedBy]
 		}
-		if updatersMap != nil && m.UpdatedBy != nil {
-			updater = updatersMap[*m.UpdatedBy]
+		if updatersMap != nil && item.UpdatedBy != nil {
+			updater = updatersMap[*item.UpdatedBy]
 		}
 
-		responses = append(responses, *ToFarmasiObatResponse(FarmasiObatResponseParams{
-			FarmasiObat: &m,
-			Creator:    creator,
-			Updater:    updater,
-		}))
+		res := ToFarmasiObatResponse(FarmasiObatResponseParams{
+			FarmasiObat: &item,
+			Creator:     creator,
+			Updater:     updater,
+		})
+		if res != nil {
+			responses = append(responses, *res)
+		}
 	}
 
 	return responses

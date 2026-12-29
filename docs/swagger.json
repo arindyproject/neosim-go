@@ -1285,18 +1285,109 @@
                 "parameters": [
                     {
                         "type": "string",
+                        "description": "Filter by code (partial match)",
+                        "name": "code",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by KFA code (partial match)",
+                        "name": "kfa_code",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by FHIR code (partial match)",
+                        "name": "fhir_code",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by BPJS code (partial match)",
+                        "name": "bpjs_code",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by barcode (partial match)",
+                        "name": "barcode",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
                         "description": "Filter by name (partial match)",
                         "name": "name",
                         "in": "query"
                     },
                     {
+                        "type": "boolean",
+                        "description": "Filter psikotropika",
+                        "name": "psikotropika",
+                        "in": "query"
+                    },
+                    {
+                        "type": "boolean",
+                        "description": "Filter support BPJS",
+                        "name": "support_bpjs",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Filter satuan besar ID",
+                        "name": "satuan_besar_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Filter satuan kecil ID",
+                        "name": "satuan_kecil_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Filter jenis ID",
+                        "name": "jenis_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Filter golongan ID",
+                        "name": "golongan_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Filter kategori ID",
+                        "name": "kategori_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "boolean",
+                        "description": "Filter obat dengan margin khusus",
+                        "name": "has_margin_khusus",
+                        "in": "query"
+                    },
+                    {
+                        "type": "boolean",
+                        "description": "Filter status aktif",
+                        "name": "is_aktif",
+                        "in": "query"
+                    },
+                    {
                         "enum": [
+                            "code",
+                            "kfa_code",
+                            "bpjs_code",
+                            "barcode",
                             "name",
+                            "margin",
+                            "margin_khusus",
+                            "is_aktif",
                             "created_at",
                             "updated_at"
                         ],
                         "type": "string",
-                        "description": "Sort column (name, created_at, updated_at)",
+                        "description": "Sort column",
                         "name": "sort_by",
                         "in": "query"
                     },
@@ -3363,6 +3454,14 @@
                         "name": "id",
                         "in": "path",
                         "required": true
+                    },
+                    {
+                        "description": "Delete Request",
+                        "name": "body",
+                        "in": "body",
+                        "schema": {
+                            "$ref": "#/definitions/dto.DeleteFarmasiObatRequest"
+                        }
                     }
                 ],
                 "responses": {
@@ -17980,17 +18079,96 @@
         "dto.CreateFarmasiObatRequest": {
             "type": "object",
             "required": [
-                "name"
+                "golongan_id",
+                "jenis_id",
+                "name",
+                "satuan_besar_id",
+                "satuan_kecil_id"
             ],
             "properties": {
-                "description": {
+                "barcode": {
                     "type": "string",
-                    "maxLength": 500
+                    "maxLength": 64,
+                    "minLength": 1
+                },
+                "bpjs_code": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "minLength": 1
+                },
+                "code": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "minLength": 1
+                },
+                "fhir_code": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "minLength": 1
+                },
+                "golongan_id": {
+                    "type": "integer"
+                },
+                "is_aktif": {
+                    "type": "boolean"
+                },
+                "is_kemo": {
+                    "type": "boolean"
+                },
+                "is_kronis": {
+                    "type": "boolean"
+                },
+                "is_prb": {
+                    "type": "boolean"
+                },
+                "jenis_id": {
+                    "type": "integer"
+                },
+                "kategori_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "keterangan": {
+                    "type": "string",
+                    "maxLength": 1000
+                },
+                "kfa_code": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "minLength": 1
+                },
+                "margin": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "minimum": 0
+                },
+                "margin_khusus": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "minimum": 0
                 },
                 "name": {
                     "type": "string",
                     "maxLength": 255,
                     "minLength": 1
+                },
+                "pack": {
+                    "type": "number",
+                    "minimum": 0
+                },
+                "psikotropika": {
+                    "type": "boolean"
+                },
+                "satuan_besar_id": {
+                    "type": "integer"
+                },
+                "satuan_kecil_id": {
+                    "type": "integer"
+                },
+                "support_bpjs": {
+                    "type": "boolean"
                 }
             }
         },
@@ -19320,6 +19498,15 @@
                 }
             }
         },
+        "dto.DeleteFarmasiObatRequest": {
+            "type": "object",
+            "properties": {
+                "alasan_menghapus": {
+                    "type": "string",
+                    "maxLength": 500
+                }
+            }
+        },
         "dto.DeleteUserRequest": {
             "type": "object",
             "required": [
@@ -19346,20 +19533,83 @@
         "dto.FarmasiObatResponse": {
             "type": "object",
             "properties": {
+                "alasan_menghapus": {
+                    "type": "string"
+                },
+                "barcode": {
+                    "type": "string"
+                },
+                "bpjs_code": {
+                    "type": "string"
+                },
+                "code": {
+                    "type": "string"
+                },
                 "created_at": {
                     "type": "string"
                 },
                 "created_by": {
                     "$ref": "#/definitions/httputil.UserData"
                 },
-                "description": {
+                "fhir_code": {
                     "type": "string"
+                },
+                "golongan": {
+                    "$ref": "#/definitions/dto.RefItemResponse"
                 },
                 "id": {
                     "type": "integer"
                 },
+                "is_aktif": {
+                    "type": "boolean"
+                },
+                "is_kemo": {
+                    "type": "boolean"
+                },
+                "is_kronis": {
+                    "type": "boolean"
+                },
+                "is_prb": {
+                    "type": "boolean"
+                },
+                "jenis": {
+                    "$ref": "#/definitions/dto.RefItemResponse"
+                },
+                "kategoris": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.RefItemResponse"
+                    }
+                },
+                "keterangan": {
+                    "type": "string"
+                },
+                "kfa_code": {
+                    "type": "string"
+                },
+                "margin": {
+                    "type": "number"
+                },
+                "margin_khusus": {
+                    "type": "number"
+                },
                 "name": {
                     "type": "string"
+                },
+                "pack": {
+                    "type": "number"
+                },
+                "psikotropika": {
+                    "type": "boolean"
+                },
+                "satuan_besar": {
+                    "$ref": "#/definitions/dto.RefItemResponse"
+                },
+                "satuan_kecil": {
+                    "$ref": "#/definitions/dto.RefItemResponse"
+                },
+                "support_bpjs": {
+                    "type": "boolean"
                 },
                 "updated_at": {
                     "type": "string"
@@ -21506,6 +21756,17 @@
                 }
             }
         },
+        "dto.RefItemResponse": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "label": {
+                    "type": "string"
+                }
+            }
+        },
         "dto.RefreshTokenRequest": {
             "type": "object",
             "required": [
@@ -21944,14 +22205,97 @@
         "dto.UpdateFarmasiObatRequest": {
             "type": "object",
             "properties": {
-                "description": {
+                "alasan_perubahan": {
                     "type": "string",
                     "maxLength": 500
+                },
+                "barcode": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "minLength": 1
+                },
+                "bpjs_code": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "minLength": 1
+                },
+                "clear_margin_khusus": {
+                    "description": "true = set margin_khusus menjadi NULL",
+                    "type": "boolean"
+                },
+                "code": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "minLength": 1
+                },
+                "fhir_code": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "minLength": 1
+                },
+                "golongan_id": {
+                    "type": "integer"
+                },
+                "is_aktif": {
+                    "type": "boolean"
+                },
+                "is_kemo": {
+                    "type": "boolean"
+                },
+                "is_kronis": {
+                    "type": "boolean"
+                },
+                "is_prb": {
+                    "type": "boolean"
+                },
+                "jenis_id": {
+                    "type": "integer"
+                },
+                "kategori_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "keterangan": {
+                    "type": "string",
+                    "maxLength": 1000
+                },
+                "kfa_code": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "minLength": 1
+                },
+                "margin": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "minimum": 0
+                },
+                "margin_khusus": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "minimum": 0
                 },
                 "name": {
                     "type": "string",
                     "maxLength": 255,
                     "minLength": 1
+                },
+                "pack": {
+                    "type": "number",
+                    "minimum": 0
+                },
+                "psikotropika": {
+                    "type": "boolean"
+                },
+                "satuan_besar_id": {
+                    "type": "integer"
+                },
+                "satuan_kecil_id": {
+                    "type": "integer"
+                },
+                "support_bpjs": {
+                    "type": "boolean"
                 }
             }
         },
