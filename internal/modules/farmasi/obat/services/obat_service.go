@@ -132,6 +132,72 @@ func (s *service) GetObatByID(ctx context.Context, id int64, actor he.AuthContex
 	}), nil
 }
 
+// ── GetByBarcode ──────────────────────────────────────────────────────────────
+func (s *service) GetObatByBarcode(ctx context.Context, barcode string, actor he.AuthContext) (*dto.FarmasiObatResponse, error) {
+	can, err := s.canReadFarmasiObat(ctx, actor)
+	if err != nil {
+		return nil, appErrors.Internal("gagal cek akses: " + err.Error())
+	}
+	if !can {
+		return nil, appErrors.Wrap(http.StatusForbidden,
+			"Akses ditolak. Anda tidak memiliki hak akses untuk melihat FarmasiObat.", nil)
+	}
+
+	barcode = strings.TrimSpace(barcode) // scanner kadang menambah spasi/enter
+	if barcode == "" {
+		return nil, appErrors.Wrap(http.StatusBadRequest, "Barcode wajib diisi", nil)
+	}
+
+	m, err := s.repo.GetObatByBarcode(ctx, barcode)
+	if err != nil {
+		return nil, err
+	}
+	if m == nil {
+		return nil, errObatNotFound
+	}
+
+	return dto.ToFarmasiObatResponse(dto.FarmasiObatResponseParams{
+		FarmasiObat: m,
+		Creator:     s.buildCreator(ctx, m.CreatedBy),
+		Updater:     s.buildCreator(ctx, m.UpdatedBy),
+	}), nil
+}
+
+// ── ListSelect ────────────────────────────────────────────────────────────────
+func (s *service) ListSelectObat(ctx context.Context, search string, actor he.AuthContext) ([]dto.ObatSelectResponse, error) {
+	can, err := s.canReadFarmasiObat(ctx, actor)
+	if err != nil {
+		return nil, appErrors.Internal("gagal cek akses")
+	}
+	if !can {
+		return nil, appErrors.Wrap(http.StatusForbidden,
+			"Akses ditolak. Anda tidak memiliki hak akses untuk melihat daftar Obat.", nil)
+	}
+
+	ctxs := context.Background()
+	cacheKey := cacheKeyObatSelectList(search)
+
+	// 1. Cek Cache
+	var cachedRes []dto.ObatSelectResponse
+	if s.cache.Get(ctxs, cacheKey, &cachedRes) {
+		return cachedRes, nil
+	}
+
+	items, err := s.repo.ListSelectObat(ctx, search)
+	if err != nil {
+		return nil, err
+	}
+
+	if len(items) == 0 {
+		return nil, appErrors.Wrap(http.StatusNotFound, "data Obat tidak ditemukan", nil)
+	}
+
+	res := dto.ToObatSelectResponse(items)
+
+	s.cache.SetDefault(ctxs, cacheKey, res)
+	return res, nil
+}
+
 // ── List ──────────────────────────────────────────────────────────────────────
 func (s *service) ListObat(ctx context.Context, page, pageSize int, filter *dto.FilterFarmasiObatRequest, actor he.AuthContext) ([]dto.FarmasiObatResponse, int64, error) {
 	can, err := s.canReadFarmasiObat(ctx, actor)

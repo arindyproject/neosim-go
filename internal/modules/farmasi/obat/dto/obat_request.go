@@ -56,23 +56,24 @@ type DeleteFarmasiObatRequest struct {
 }
 
 type FilterFarmasiObatRequest struct {
-	Code          string `query:"code"`
-	KFCode        string `query:"kfa_code"`
-	FHIRCode      string `query:"fhir_code"`
-	BPJSCode      string `query:"bpjs_code"`
-	Barcode       string `query:"barcode"`
-	Name          string `query:"name"`
-	Psikotropika  *bool  `query:"psikotropika"`
-	SupportBPJS   *bool  `query:"support_bpjs"`
-	SatuanBesarID *int64 `query:"satuan_besar_id"`
-	SatuanKecilID *int64 `query:"satuan_kecil_id"`
-	JenisID       *int64 `query:"jenis_id"`
-	GolonganID    *int64 `query:"golongan_id"`
-	KategoriID    *int64 `query:"kategori_id"`
-	IsAktif       *bool  `query:"is_aktif"`
-	IsKronis      *bool  `query:"is_kronis"`
-	IsPRB         *bool  `query:"is_prb"`
-	IsKemo        *bool  `query:"is_kemo"`
+	Code          string  `query:"code"`
+	KFCode        string  `query:"kfa_code"`
+	FHIRCode      string  `query:"fhir_code"`
+	BPJSCode      string  `query:"bpjs_code"`
+	Barcode       string  `query:"barcode"`
+	Name          string  `query:"name"`
+	Psikotropika  *bool   `query:"psikotropika"`
+	SupportBPJS   *bool   `query:"support_bpjs"`
+	SatuanBesarID *int64  `query:"satuan_besar_id"`
+	SatuanKecilID *int64  `query:"satuan_kecil_id"`
+	JenisID       *int64  `query:"jenis_id"`
+	GolonganID    *int64  `query:"golongan_id"`
+	KategoriID    *int64  `query:"kategori_id"`
+	KategoriIDs   []int64 `query:"kategori_id"`
+	IsAktif       *bool   `query:"is_aktif"`
+	IsKronis      *bool   `query:"is_kronis"`
+	IsPRB         *bool   `query:"is_prb"`
+	IsKemo        *bool   `query:"is_kemo"`
 
 	HasMarginKhusus *bool `query:"has_margin_khusus"`
 

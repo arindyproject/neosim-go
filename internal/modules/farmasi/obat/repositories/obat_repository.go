@@ -44,6 +44,11 @@ const (
 	aksiDelete = "DELETE"
 )
 
+const selectObatLimit = 60
+
+// agar %, _ dan \ dari user dicari sebagai teks biasa
+var likeEscaper = strings.NewReplacer("\\", "\\\\", "%", "\\%", "_", "\\_")
+
 // ── Create ────────────────────────────────────────────────────────────────────
 func (r *repository) CreateObat(ctx context.Context, m *models.FarmasiObat) error {
 	return r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
@@ -71,6 +76,26 @@ func (r *repository) GetObatByID(ctx context.Context, id int64) (*models.Farmasi
 		return nil, nil
 	}
 	return &m, result.Error
+}
+
+// ── GetByBarcode ──────────────────────────────────────────────────────────────
+func (r *repository) GetObatByBarcode(ctx context.Context, barcode string) (*models.FarmasiObat, error) {
+	var m models.FarmasiObat
+	err := r.db.WithContext(ctx).
+		Preload("SatuanBesar").
+		Preload("SatuanKecil").
+		Preload("Jenis").
+		Preload("Golongan").
+		Preload("Kategoris").
+		Where("lower(barcode) = lower(?) AND is_aktif = ?", barcode, true).
+		Take(&m).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	return &m, nil
 }
 
 // ── List ──────────────────────────────────────────────────────────────────────
@@ -133,10 +158,26 @@ func (r *repository) ListObat(ctx context.Context, page, pageSize int, filter *d
 
 		if filter.KategoriID != nil {
 			query = query.Where(
-				"EXISTS (SELECT 1 FROM farmasi_obat_obat_kategoris pivot WHERE pivot.farmasi_obat_id = farmasi_obats.id AND pivot.obat_kategori_id = ?)",
+				"EXISTS (SELECT 1 FROM farmasi_obat_kategori_pivots pivot WHERE pivot.farmasi_obat_id = farmasi_obats.id AND pivot.obat_kategori_id = ?)",
 				*filter.KategoriID,
 			)
 		}
+
+		// di ketik 1,2 yang punya 1 atau 2 semua muncul
+		if len(filter.KategoriIDs) > 0 {
+			query = query.Where(
+				"EXISTS (SELECT 1 FROM farmasi_obat_kategori_pivots pivot WHERE pivot.farmasi_obat_id = farmasi_obats.id AND pivot.obat_kategori_id IN ?)",
+				filter.KategoriIDs,
+			)
+		}
+
+		// di ketik 1,2 yang punya 1 dan 2 saja yang muncul
+		//if len(filter.KategoriIDs) > 0 {
+		//	query = query.Where(
+		//		"(SELECT COUNT(DISTINCT pivot.obat_kategori_id) FROM farmasi_obat_kategori_pivots pivot WHERE pivot.farmasi_obat_id = farmasi_obats.id AND pivot.obat_kategori_id IN ?) = ?",
+		//		filter.KategoriIDs, len(filter.KategoriIDs),
+		//	)
+		//}
 
 		if filter.IsKronis != nil {
 			query = query.Where("is_kronis = ?", *filter.IsKronis)
@@ -174,6 +215,38 @@ func (r *repository) ListObat(ctx context.Context, page, pageSize int, filter *d
 	}
 
 	return items, total, nil
+}
+
+// ── ListSelect ────────────────────────────────────────────────────────────────
+func (r *repository) ListSelectObat(ctx context.Context, search string) ([]models.FarmasiObat, error) {
+	var items []models.FarmasiObat
+
+	query := r.db.WithContext(ctx).
+		Select("id", "code", "name").
+		Where("is_aktif = ?", true).
+		Limit(selectObatLimit)
+
+	q := strings.TrimSpace(search)
+	if q == "" {
+		query = query.Order("name ASC, id ASC")
+	} else {
+		q = likeEscaper.Replace(q)
+		contains, prefix := "%"+q+"%", q+"%"
+
+		query = query.
+			Where("(name ILIKE ? OR code ILIKE ? OR barcode ILIKE ?)", contains, contains, contains).
+			// urutan: kode/barcode persis, lalu nama berawalan kata cari, lalu sisanya
+			Clauses(clause.OrderBy{Expression: clause.Expr{
+				SQL:                "CASE WHEN code ILIKE ? OR barcode ILIKE ? THEN 0 WHEN name ILIKE ? THEN 1 ELSE 2 END, name ASC, id ASC",
+				Vars:               []any{q, q, prefix},
+				WithoutParentheses: true,
+			}})
+	}
+
+	if err := query.Find(&items).Error; err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 // ── Update ────────────────────────────────────────────────────────────────────

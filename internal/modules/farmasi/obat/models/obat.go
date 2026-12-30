@@ -42,7 +42,7 @@ type FarmasiObat struct {
 	Golongan    *ObatGolongan `gorm:"foreignKey:GolonganID;references:ID;constraint:OnUpdate:CASCADE,OnDelete:RESTRICT" json:"golongan,omitempty"`
 
 	// Many-to-many kategori
-	Kategoris []ObatKategori `gorm:"many2many:farmasi_obat_obat_kategori_pivots;joinForeignKey:FarmasiObatID;joinReferences:ObatKategoriID" json:"kategoris,omitempty"`
+	Kategoris []ObatKategori `gorm:"many2many:farmasi_obat_kategori_pivots;joinForeignKey:FarmasiObatID;joinReferences:ObatKategoriID" json:"kategoris,omitempty"`
 
 	// Audit log dipisah (hindari preload default di list)
 	Logs []ObatLog `gorm:"foreignKey:ObatID;references:ID" json:"logs,omitempty"`

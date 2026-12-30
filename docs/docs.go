@@ -1368,6 +1368,12 @@ const docTemplate = `{
                         "in": "query"
                     },
                     {
+                        "type": "string",
+                        "description": "Filter kategori IDs, pisahkan dengan koma (1,2)",
+                        "name": "kategori_ids",
+                        "in": "query"
+                    },
+                    {
                         "type": "boolean",
                         "description": "Filter obat dengan margin khusus",
                         "name": "has_margin_khusus",
@@ -1377,6 +1383,24 @@ const docTemplate = `{
                         "type": "boolean",
                         "description": "Filter status aktif",
                         "name": "is_aktif",
+                        "in": "query"
+                    },
+                    {
+                        "type": "boolean",
+                        "description": "Filter obat kronis",
+                        "name": "is_kronis",
+                        "in": "query"
+                    },
+                    {
+                        "type": "boolean",
+                        "description": "Filter obat PRB",
+                        "name": "is_prb",
+                        "in": "query"
+                    },
+                    {
+                        "type": "boolean",
+                        "description": "Filter obat kemoterapi",
+                        "name": "is_kemo",
                         "in": "query"
                     },
                     {
@@ -3327,6 +3351,102 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/response.MyGoResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/farmasi/obat/select": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Get list of Obat for select with optional search",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "farmasi/obat"
+                ],
+                "summary": "Get list of Obat for select",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Search by name or code of barcode",
+                        "name": "search",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.MyGoResponse"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/definitions/dto.ObatSelectResponse"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/farmasi/obat/{barcode}/barcode": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "farmasi/obat"
+                ],
+                "summary": "Cari obat dari barcode",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Barcode",
+                        "name": "barcode",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.MyGoResponse"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/dto.FarmasiObatResponse"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -21457,6 +21577,20 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "label": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.ObatSelectResponse": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
                     "type": "string"
                 }
             }

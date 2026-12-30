@@ -2440,6 +2440,15 @@ definitions:
       label:
         type: string
     type: object
+  dto.ObatSelectResponse:
+    properties:
+      code:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
   dto.PermissionResponse:
     properties:
       action:
@@ -5184,6 +5193,10 @@ paths:
         in: query
         name: kategori_id
         type: integer
+      - description: Filter kategori IDs, pisahkan dengan koma (1,2)
+        in: query
+        name: kategori_ids
+        type: string
       - description: Filter obat dengan margin khusus
         in: query
         name: has_margin_khusus
@@ -5191,6 +5204,18 @@ paths:
       - description: Filter status aktif
         in: query
         name: is_aktif
+        type: boolean
+      - description: Filter obat kronis
+        in: query
+        name: is_kronis
+        type: boolean
+      - description: Filter obat PRB
+        in: query
+        name: is_prb
+        type: boolean
+      - description: Filter obat kemoterapi
+        in: query
+        name: is_kemo
         type: boolean
       - description: Sort column
         enum:
@@ -5267,6 +5292,31 @@ paths:
       security:
       - BearerAuth: []
       summary: Create FarmasiObat
+      tags:
+      - farmasi/obat
+  /farmasi/obat/{barcode}/barcode:
+    get:
+      parameters:
+      - description: Barcode
+        in: path
+        name: barcode
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.FarmasiObatResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Cari obat dari barcode
       tags:
       - farmasi/obat
   /farmasi/obat/{id}:
@@ -6460,6 +6510,35 @@ paths:
       summary: Get list of ObatSatuan for select
       tags:
       - farmasi/obat/satuan
+  /farmasi/obat/select:
+    get:
+      consumes:
+      - application/json
+      description: Get list of Obat for select with optional search
+      parameters:
+      - description: Search by name or code of barcode
+        in: query
+        name: search
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.ObatSelectResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of Obat for select
+      tags:
+      - farmasi/obat
   /kepegawaian/alamat:
     get:
       consumes:

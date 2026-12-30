@@ -6,7 +6,7 @@ import (
 	"gorm.io/gorm"
 )
 
-// ObatJenis represents the farmasi_obat_obat_jeniss table in database
+// ObatJenis represents the farmasi_obat_jeniss table in database
 type ObatJenis struct {
 	ID       int64   `gorm:"primaryKey;autoIncrement;column:id" json:"id"`
 	Code     string  `gorm:"column:code;type:varchar(100);not null;unique" json:"code"`

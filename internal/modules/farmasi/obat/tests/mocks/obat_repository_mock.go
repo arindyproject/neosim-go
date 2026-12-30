@@ -27,6 +27,14 @@ func (m *FarmasiObatRepositoryMock) GetObatByID(ctx context.Context, id int64) (
 	return args.Get(0).(*models.FarmasiObat), args.Error(1)
 }
 
+func (m *FarmasiObatRepositoryMock) GetObatByBarcode(ctx context.Context, barcode string) (*models.FarmasiObat, error) {
+	args := m.Called(ctx, barcode)
+	if args.Get(0) == nil {
+		return nil, args.Error(1)
+	}
+	return args.Get(0).(*models.FarmasiObat), args.Error(1)
+}
+
 func (m *FarmasiObatRepositoryMock) GetByIDs(ctx context.Context, ids []int64) ([]models.FarmasiObat, error) {
 	args := m.Called(ctx, ids)
 	if args.Get(0) == nil {
@@ -70,4 +78,9 @@ func (m *FarmasiObatRepositoryMock) FindObatDuplicates(ctx context.Context, c dt
 func (m *FarmasiObatRepositoryMock) CountObatRef(ctx context.Context, model any, ids []int64) (int64, error) {
 	args := m.Called(ctx, model, ids)
 	return args.Get(0).(int64), args.Error(1)
+}
+
+func (m *FarmasiObatRepositoryMock) ListSelectObat(ctx context.Context, search string) ([]models.FarmasiObat, error) {
+	args := m.Called(search)
+	return args.Get(0).([]models.FarmasiObat), args.Error(1)
 }

@@ -49,10 +49,28 @@ type FarmasiObatResponse struct {
 	UpdatedAt       types.CustomTime `json:"updated_at"`
 }
 
+type ObatSelectResponse struct {
+	ID   int64  `json:"id"`
+	Code string `json:"code"`
+	Name string `json:"name"`
+}
+
 type FarmasiObatResponseParams struct {
 	FarmasiObat *models.FarmasiObat
 	Creator     *he.UserData
 	Updater     *he.UserData
+}
+
+func ToObatSelectResponse(items []models.FarmasiObat) []ObatSelectResponse {
+	responses := make([]ObatSelectResponse, 0, len(items))
+	for _, item := range items {
+		responses = append(responses, ObatSelectResponse{
+			ID:   item.ID,
+			Code: *item.Code,
+			Name: item.Name,
+		})
+	}
+	return responses
 }
 
 // ToFarmasiObatResponse mengubah model menjadi response

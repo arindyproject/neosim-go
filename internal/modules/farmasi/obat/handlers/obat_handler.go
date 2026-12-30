@@ -1,13 +1,16 @@
 package handlers
 
 import (
+	"errors"
 	"io"
 	"net/http"
+	"slices"
 	"strconv"
 	"strings"
 
 	"neosim_go/internal/modules/farmasi/obat/dto"
 	"neosim_go/internal/shared/binding"
+	appErrors "neosim_go/internal/shared/errors"
 	he "neosim_go/internal/shared/httputil"
 	"neosim_go/internal/shared/response"
 	"neosim_go/internal/shared/validator"
@@ -39,6 +42,28 @@ func parseQueryInt64Ptr(c *echo.Context, key string) *int64 {
 	return &v
 }
 
+// ─── ListSelectObat ───────────────────────────────────────────────
+//
+//	@Summary		Get list of Obat for select
+//	@Description	Get list of Obat for select with optional search
+//	@Tags			farmasi/obat
+//	@Accept			json
+//	@Produce		json
+//	@Security		BearerAuth
+//	@Param			search	query	string	false	"Search by name or code of barcode"
+//	@Success		200		{object}	response.MyGoResponse{data=[]dto.ObatSelectResponse}
+//	@Router			/farmasi/obat/select [get]
+func (h *FarmasiObatHandler) ListSelectObat(c *echo.Context) error {
+	search := c.QueryParam("search")
+
+	actor := he.BuildAuthContext(c)
+	items, err := h.service.ListSelectObat(c.Request().Context(), search, actor)
+	if err != nil {
+		return response.Response(c, http.StatusInternalServerError, false, "Gagal mengambil data : "+err.Error(), nil, nil)
+	}
+	return response.Response(c, http.StatusOK, true, "Berhasil mengambil data", items, nil)
+}
+
 // ─── ListObat ─────────────────────────────────────────────────────
 //
 //	@Summary		Get list of FarmasiObat
@@ -60,8 +85,12 @@ func parseQueryInt64Ptr(c *echo.Context, key string) *int64 {
 //	@Param			jenis_id			query		int		false	"Filter jenis ID"
 //	@Param			golongan_id			query		int		false	"Filter golongan ID"
 //	@Param			kategori_id			query		int		false	"Filter kategori ID"
+//	@Param			kategori_ids		query		string	false	"Filter kategori IDs, pisahkan dengan koma (1,2)"
 //	@Param			has_margin_khusus	query		bool	false	"Filter obat dengan margin khusus"
 //	@Param			is_aktif			query		bool	false	"Filter status aktif"
+//	@Param			is_kronis			query		bool	false	"Filter obat kronis"
+//	@Param			is_prb				query		bool	false	"Filter obat PRB"
+//	@Param			is_kemo				query		bool	false	"Filter obat kemoterapi"
 //	@Param			sort_by				query		string	false	"Sort column"	Enums(code, kfa_code, bpjs_code, barcode, name, margin, margin_khusus, is_aktif, created_at, updated_at)
 //	@Param			sort_order			query		string	false	"Sort direction"	Enums(asc, desc)
 //	@Param			page				query		int		false	"Page number"
@@ -83,8 +112,12 @@ func (h *FarmasiObatHandler) ListObat(c *echo.Context) error {
 		JenisID:         parseQueryInt64Ptr(c, "jenis_id"),
 		GolonganID:      parseQueryInt64Ptr(c, "golongan_id"),
 		KategoriID:      parseQueryInt64Ptr(c, "kategori_id"),
+		KategoriIDs:     parseQueryInt64Slice(c, "kategori_ids"),
 		HasMarginKhusus: parseQueryBoolPtr(c, "has_margin_khusus"),
 		IsAktif:         parseQueryBoolPtr(c, "is_aktif"),
+		IsKronis:        parseQueryBoolPtr(c, "is_kronis"),
+		IsPRB:           parseQueryBoolPtr(c, "is_prb"),
+		IsKemo:          parseQueryBoolPtr(c, "is_kemo"),
 		// Sorting ---------------------------
 		SortBy:    c.QueryParam("sort_by"),
 		SortOrder: c.QueryParam("sort_order"),
@@ -119,6 +152,30 @@ func (h *FarmasiObatHandler) GetObatByID(c *echo.Context) error {
 	item, err := h.service.GetObatByID(c.Request().Context(), id, actor)
 	if err != nil {
 		return response.Response(c, http.StatusNotFound, false, err.Error(), nil, nil)
+	}
+	return response.Response(c, http.StatusOK, true, "Berhasil mengambil data", item, nil)
+}
+
+// GetObatByBarcode
+//
+//	@Summary	Cari obat dari barcode
+//	@Tags		farmasi/obat
+//	@Produce	json
+//	@Security	BearerAuth
+//	@Param		barcode	path		string	true	"Barcode"
+//	@Success	200		{object}	response.MyGoResponse{data=dto.FarmasiObatResponse}
+//	@Router		/farmasi/obat/{barcode}/barcode [get]
+func (h *FarmasiObatHandler) GetObatByBarcode(c *echo.Context) error {
+	item, err := h.service.GetObatByBarcode(c.Request().Context(), c.Param("barcode"), he.BuildAuthContext(c))
+	if err != nil {
+		status := http.StatusInternalServerError
+		var appErr *appErrors.AppError
+		if errors.As(err, &appErr) {
+			status = appErr.Code
+		} else if err.Error() == "FarmasiObat tidak ditemukan" {
+			status = http.StatusNotFound
+		}
+		return response.Response(c, status, false, err.Error(), nil, nil)
 	}
 	return response.Response(c, http.StatusOK, true, "Berhasil mengambil data", item, nil)
 }
@@ -241,4 +298,19 @@ func (h *FarmasiObatHandler) DeleteObat(c *echo.Context) error {
 		return response.Response(c, status, false, err.Error(), nil, nil)
 	}
 	return response.Response(c, http.StatusOK, true, "Data berhasil dihapus", nil, nil)
+}
+
+// menerima ?key=1,2 maupun ?key=1&key=2
+func parseQueryInt64Slice(c *echo.Context, key string) []int64 {
+	var ids []int64
+	for _, raw := range c.Request().URL.Query()[key] {
+		for _, part := range strings.Split(raw, ",") {
+			v, err := strconv.ParseInt(strings.TrimSpace(part), 10, 64)
+			if err == nil && v > 0 {
+				ids = append(ids, v)
+			}
+		}
+	}
+	slices.Sort(ids)
+	return slices.Compact(ids) // buang ID kembar
 }

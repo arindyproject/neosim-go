@@ -6,7 +6,7 @@ import (
 	"gorm.io/gorm"
 )
 
-// ObatSatuan represents the farmasi_obat_obat_satuans table in database
+// ObatSatuan represents the farmasi_obat_satuans table in database
 type ObatSatuan struct {
 	ID       int64   `gorm:"primaryKey;autoIncrement;column:id" json:"id"`
 	Code     string  `gorm:"column:code;type:varchar(100);not null;unique" json:"code"`
@@ -22,5 +22,5 @@ type ObatSatuan struct {
 }
 
 func (ObatSatuan) TableName() string {
-	return "farmasi_obat_obat_satuans"
+	return "farmasi_obat_satuans"
 }
