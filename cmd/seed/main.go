@@ -78,6 +78,10 @@ func main() {
 		log.Fatal("❌ Environment tidak valid. Gunakan DEV atau PROD")
 	}
 
+	if *env != cfg.EnvCode {
+		log.Fatalf("❌ -env=%s tidak cocok dengan APP_ENV=%s", *env, cfg.EnvCode)
+	}
+
 	// Safety guard: fresh seed tidak boleh di PROD
 	if *fresh && *env == "PROD" {
 		log.Fatal("❌ Fresh seed TIDAK diizinkan di environment PROD!")

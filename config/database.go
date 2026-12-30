@@ -34,7 +34,7 @@ func (c *Config) ConnectDB() (*gorm.DB, error) {
 
 	// Konfigurasi GORM logger (tetap sama seperti kode kamu)
 	var gormLogger logger.Interface
-	if c.Env == "DEV" {
+	if c.Env == "development" {
 		gormLogger = logger.New(
 			log.New(log.Writer(), "\r\n", log.LstdFlags),
 			logger.Config{

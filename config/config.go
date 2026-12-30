@@ -87,7 +87,8 @@ type Config struct {
 
 // LoadConfig loads configuration from environment variables
 func LoadConfig() *Config {
-	var env string = "DEV" // default to DEV
+	env := strings.ToUpper(getEnv("APP_ENV", "DEV"))
+
 	var envFile string
 	switch env {
 	case "DEV":
@@ -95,8 +96,7 @@ func LoadConfig() *Config {
 	case "PROD":
 		envFile = "config/.env.prod"
 	default:
-		log.Printf("Warning: Invalid env '%s', defaulting to DEV", env)
-		envFile = "config/.env.dev"
+		log.Fatalf("APP_ENV tidak valid: %s (gunakan DEV atau PROD)", env)
 	}
 
 	if err := godotenv.Load(envFile); err != nil {

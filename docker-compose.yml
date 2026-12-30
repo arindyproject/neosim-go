@@ -1,0 +1,80 @@
+x-app-env: &app-env
+  APP_ENV: ${APP_ENV:-DEV}
+  DATABASE_URL: ""
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+
+x-app: &app
+  env_file: ${ENV_FILE:-config/.env.dev}
+  environment: *app-env
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  api:
+    <<: *app
+    build:
+      context: .
+      target: api
+    ports:
+      - "${SERVER_PORT:-1323}:${SERVER_PORT:-1323}"
+    volumes:
+      - uploads:/app/uploads
+      - logs:/app/logs
+    restart: unless-stopped
+
+  migrate:
+    <<: *app
+    build:
+      context: .
+      target: tools
+    entrypoint: ["/bin/migrate"]
+    profiles: ["tools"]
+
+  seed:
+    <<: *app
+    build:
+      context: .
+      target: tools
+    entrypoint: ["/bin/seed"]
+    profiles: ["tools"]
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASS:?DB_PASS wajib diisi}
+      POSTGRES_DB: ${DB_NAME:-neosim}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:-}"]
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:-}
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
+  uploads:
+  logs:

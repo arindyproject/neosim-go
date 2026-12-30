@@ -1,3 +1,18 @@
+dalam go saya,
+terdapat root folder neosim-go
+neosim-go/
+	|- cmd/
+	|	|- api/
+	|	|	|- main.go
+	|	|
+	|	|- migrate/
+	|	|	|- main.go
+	|	|
+	|	|- seed/
+	|	|	|- main.go
+
+
+
 ## Auth
 -------------------------------------------------------------------
 /auth/login 
