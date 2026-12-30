@@ -70,7 +70,6 @@ func (r *registryModule) InitRoutes(e *echo.Echo) {
 }
 func (r *registryModule) Models() []interface{} {
 	return []interface{}{
-		&models.ObatRak{},
 		&models.ObatJenis{},
 		&models.ObatKategori{},
 		&models.ObatSatuan{},
@@ -97,9 +96,6 @@ func (r *registryModule) MigrateSQL(sqlDB *sql.DB) error {
 		return err
 	}
 	if err := migrations.MigrateObatGolonganWithSQL(sqlDB); err != nil {
-		return err
-	}
-	if err := migrations.MigrateObatRakWithSQL(sqlDB); err != nil {
 		return err
 	}
 

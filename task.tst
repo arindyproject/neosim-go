@@ -1,3 +1,4 @@
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 dalam go saya,
 terdapat root folder neosim-go
 neosim-go/
@@ -10,8 +11,16 @@ neosim-go/
 	|	|
 	|	|- seed/
 	|	|	|- main.go
+	|	|
+	|	|- config/
+	|	|	|- config.go
+	|	|	|- database.go
+	|	|	|- redis.go
+	|	|	|- .env.dev
+	|	|	|- .env.prod
 
-
+saya ingin buatkan docker nya, apa saya yang harus di sesuaikan kembali supaya bisa di pakaikan docker
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 ## Auth
 -------------------------------------------------------------------
@@ -26,6 +35,7 @@ clear; make gen-module name=kepegawaian sub=pegawai add=status_pegawai
 
 
 make gen-module name=farmasi
+
 make gen-module name=farmasi add=obat
 make gen-module name=farmasi sub=obat add=obat_jenis
 make gen-module name=farmasi sub=obat add=obat_kategori
@@ -34,6 +44,46 @@ make gen-module name=farmasi sub=obat add=obat_golongan
 make gen-module name=farmasi sub=obat add=obat_rak
 make gen-module name=farmasi sub=obat add=obat_log
 
+---------------------------------------
+# 1. Dasar gudang
+make gen-module name=farmasi add=gudang;      
+make gen-module name=farmasi sub=gudang add=log;
+make gen-module name=farmasi sub=gudang add=member;
+make gen-module name=farmasi sub=gudang add=rak;
+
+# 2. Master transaksi
+make gen-module name=farmasi sub=gudang add=master_supplier;
+make gen-module name=farmasi sub=gudang add=master_tipe_pembayaran;
+make gen-module name=farmasi sub=gudang add=master_sumber_dana;
+
+# 3. Pemesanan
+make gen-module name=farmasi sub=gudang add=surat_pesanan;
+make gen-module name=farmasi sub=gudang add=surat_pesanan_item;
+
+# 4. Stok (harus ada sebelum penerimaan di-posting)
+make gen-module name=farmasi sub=gudang add=stok;
+make gen-module name=farmasi sub=gudang add=stok_kartu;
+
+# 5. Penerimaan
+make gen-module name=farmasi sub=gudang add=penerimaan;
+make gen-module name=farmasi sub=gudang add=penerimaan_item;
+
+# 6. Distribusi ke depo
+make gen-module name=farmasi sub=gudang add=mutasi;
+make gen-module name=farmasi sub=gudang add=mutasi_item;
+
+# 7. Retur ke supplier
+make gen-module name=farmasi sub=gudang add=retur;
+make gen-module name=farmasi sub=gudang add=retur_item;
+
+# 8. Stok opname
+make gen-module name=farmasi sub=gudang add=stok_opname;
+make gen-module name=farmasi sub=gudang add=stok_opname_item;
+
+# 9. Pemusnahan
+make gen-module name=farmasi sub=gudang add=pemusnahan;
+make gen-module name=farmasi sub=gudang add=pemusnahan_item;
+---------------------------------------
 
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 type FarmasiObat struct {

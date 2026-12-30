@@ -158,7 +158,6 @@ func main() {
 	runSeeder("Farmasi Obat Kategori", farmasiObatSeeder.NewObatKategoriSeeder(db), *fresh)
 	runSeeder("Farmasi Obat Satuan", farmasiObatSeeder.NewObatSatuanSeeder(db), *fresh)
 	runSeeder("Farmasi Obat Golongan", farmasiObatSeeder.NewObatGolonganSeeder(db), *fresh)
-	runSeeder("Farmasi Obat Rak", farmasiObatSeeder.NewObatRakSeeder(db), *fresh)
 	runSeeder("Farmasi Obat", farmasiObatSeeder.NewFarmasiObatSeeder(db), *fresh)
 	runSeeder("Farmasi Obat Log", farmasiObatSeeder.NewObatLogSeeder(db), *fresh)
 	// Farmasi==================================================================

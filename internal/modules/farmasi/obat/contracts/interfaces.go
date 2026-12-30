@@ -9,7 +9,6 @@ type Repository interface {
 	ObatKategoriRepository
 	ObatSatuanRepository
 	ObatGolonganRepository
-	ObatRakRepository
 	ObatLogRepository
 	// GEN:ITEM_REPOSITORY_INTERFACE
 }
@@ -23,7 +22,6 @@ type Service interface {
 	ObatKategoriService
 	ObatSatuanService
 	ObatGolonganService
-	ObatRakService
 	ObatLogService
 	// GEN:ITEM_SERVICE_INTERFACE
 }
