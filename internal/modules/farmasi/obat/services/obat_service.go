@@ -100,6 +100,8 @@ func (s *service) CreateObat(ctx context.Context, req *dto.CreateFarmasiObatRequ
 		return nil, translateDBError(err)
 	}
 
+	s.cache.InvalidateList(context.Background(), cachePrefixObatSelectList)
+
 	return s.obatResponse(ctx, m), nil
 }
 
@@ -373,6 +375,8 @@ func (s *service) UpdateObat(ctx context.Context, id int64, req *dto.UpdateFarma
 		return nil, translateDBError(err)
 	}
 
+	s.cache.InvalidateList(context.Background(), cachePrefixObatSelectList)
+
 	return s.obatResponse(ctx, m), nil
 }
 
@@ -399,6 +403,8 @@ func (s *service) DeleteObat(ctx context.Context, id int64, req *dto.DeleteFarma
 	if req != nil {
 		alasan = stringutil.TrimOrNil(req.AlasanMenghapus)
 	}
+
+	s.cache.InvalidateList(context.Background(), cachePrefixObatSelectList)
 
 	return s.repo.DeleteObat(ctx, id, actor.UserID, alasan)
 }
