@@ -10,7 +10,7 @@ import (
 	"gorm.io/gorm"
 )
 
-//go:embed 20261230152647_create_farmasi_gudang_master_sumber_danas_table.sql
+//go:embed 20261231083930_create_farmasi_gudang_master_sumber_danas_table.sql
 var master_sumber_danaSQL string
 
 // MigrateMasterSumberDana menjalankan GORM auto-migration

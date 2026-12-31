@@ -1,61 +1,75 @@
 package seeders
 
 import (
+	"embed"
+	"encoding/json"
+	"fmt"
 	"log"
 
 	"neosim_go/internal/modules/farmasi/gudang/models"
-	"neosim_go/internal/modules/farmasi/gudang/tests/factories"
 
 	"gorm.io/gorm"
 )
 
-// FarmasiGudangSeeder mengelola seeding data FarmasiGudang
-type FarmasiGudangSeeder struct {
-	db *gorm.DB
+//go:embed gudang_seed.json
+var gudangJSONFS embed.FS
+
+type FarmasiGudangSeedItem struct {
+	Code                string  `json:"code"`
+	Name                string  `json:"name"`
+	Description         *string `json:"description"`
+	IsAktif             *bool   `json:"is_aktif"`
+	SatusehatLocationID *string `json:"satusehat_location_id"`
 }
+
+type FarmasiGudangSeeder struct{ db *gorm.DB }
 
 func NewFarmasiGudangSeeder(db *gorm.DB) *FarmasiGudangSeeder {
 	return &FarmasiGudangSeeder{db: db}
 }
 
 func (s *FarmasiGudangSeeder) Run() error {
-	log.Println("🌱 Seeding farmasi_gudangs...")
-
-	items := factories.NewFarmasiGudangFactory().MakeMany(10)
-	for _, item := range items {
-		if err := s.db.Create(item).Error; err != nil {
-			log.Printf("   ⚠️  Gagal membuat FarmasiGudang: %v", err)
+	raw, err := gudangJSONFS.ReadFile("gudang_seed.json")
+	if err != nil {
+		return fmt.Errorf("baca seed gudang: %w", err)
+	}
+	var items []FarmasiGudangSeedItem
+	if err := json.Unmarshal(raw, &items); err != nil {
+		return fmt.Errorf("parse seed gudang: %w", err)
+	}
+	for _, it := range items {
+		var n int64
+		err := s.db.Model(&models.FarmasiGudang{}).
+			Where("lower(code) = lower(?) OR lower(name) = lower(?)", it.Code, it.Name).
+			Count(&n).Error
+		if err != nil {
+			return err
+		}
+		if n > 0 {
+			log.Printf("gudang %s sudah ada, dilewati", it.Code)
 			continue
 		}
-		log.Printf("   ✅ FarmasiGudang '%s' dibuat.", item.Name)
+		m := models.FarmasiGudang{
+			Code:                it.Code,
+			Name:                it.Name,
+			Description:         it.Description,
+			IsAktif:             it.IsAktif,
+			SatusehatLocationID: it.SatusehatLocationID,
+		}
+		if err := s.db.Create(&m).Error; err != nil {
+			return fmt.Errorf("seed gudang %s: %w", it.Code, err)
+		}
 	}
-
-	log.Println("✅ farmasi_gudangs seeding selesai!")
 	return nil
 }
 
+// Fresh bersifat DESTRUKTIF: menghapus permanen semua data gudang lalu mengisi ulang.
 func (s *FarmasiGudangSeeder) Fresh() error {
-	log.Println("🗑️  Menghapus semua data farmasi_gudangs...")
 	if err := s.db.Exec("DELETE FROM farmasi_gudangs").Error; err != nil {
 		return err
 	}
 	if err := s.db.Exec("ALTER SEQUENCE farmasi_gudangs_id_seq RESTART WITH 1").Error; err != nil {
-		log.Printf("Warning: Gagal reset sequence: %v", err)
-	}
-	return s.Run()
-}
-
-func (s *FarmasiGudangSeeder) seedDefault(name string) error {
-	var count int64
-	s.db.Model(&models.FarmasiGudang{}).Where("name = ?", name).Count(&count)
-	if count > 0 {
-		log.Printf("   ⏭️  '%s' sudah ada, skip.", name)
-		return nil
-	}
-	item := factories.NewFarmasiGudangFactory().With("name", name).Make()
-	if err := s.db.Create(item).Error; err != nil {
 		return err
 	}
-	log.Printf("   ✅ '%s' dibuat.", name)
-	return nil
+	return s.Run()
 }

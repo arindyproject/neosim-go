@@ -10,9 +10,7 @@ type FarmasiGudangResponse struct {
 	ID                  int64            `json:"id"`
 	Code                string           `json:"code"`
 	Name                string           `json:"name"`
-	Tipe                string           `json:"tipe"`
 	Description         *string          `json:"description"`
-	TerimaPembelian     bool             `json:"terima_pembelian"`
 	IsAktif             bool             `json:"is_aktif"`
 	SatusehatLocationID *string          `json:"satusehat_location_id"`
 	CreatedBy           *he.UserData     `json:"created_by"`
@@ -35,9 +33,7 @@ func ToFarmasiGudangResponse(m *models.FarmasiGudang, users map[int64]*he.UserDa
 		ID:                  m.ID,
 		Code:                m.Code,
 		Name:                m.Name,
-		Tipe:                m.Tipe,
 		Description:         m.Description,
-		TerimaPembelian:     m.TerimaPembelian,
 		IsAktif:             m.IsAktif != nil && *m.IsAktif,
 		SatusehatLocationID: m.SatusehatLocationID,
 		CreatedAt:           types.CustomTime(m.CreatedAt),
@@ -50,6 +46,14 @@ func ToFarmasiGudangResponse(m *models.FarmasiGudang, users map[int64]*he.UserDa
 		res.UpdatedBy = users[*m.UpdatedBy]
 	}
 	return res
+}
+
+func ToFarmasiGudangListResponse(items []models.FarmasiGudang, users map[int64]*he.UserData) []FarmasiGudangResponse {
+	out := make([]FarmasiGudangResponse, 0, len(items))
+	for i := range items {
+		out = append(out, *ToFarmasiGudangResponse(&items[i], users))
+	}
+	return out
 }
 
 func ToGudangSelectResponse(items []models.FarmasiGudang) []GudangSelectResponse {

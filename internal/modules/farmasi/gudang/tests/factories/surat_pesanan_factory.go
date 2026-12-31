@@ -2,6 +2,7 @@ package factories
 
 import (
 	"fmt"
+	"math/rand"
 
 	"neosim_go/internal/modules/farmasi/gudang/models"
 )
@@ -23,7 +24,7 @@ func (f *SuratPesananFactory) With(field string, value interface{}) *SuratPesana
 }
 
 func (f *SuratPesananFactory) Make() *models.SuratPesanan {
-	idx := rng.Intn(999999)
+	idx := rand.Intn(999999)
 	name := fmt.Sprintf("SuratPesanan %d", idx)
 	desc := fmt.Sprintf("Deskripsi SuratPesanan %d", idx)
 

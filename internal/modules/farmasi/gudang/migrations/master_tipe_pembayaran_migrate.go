@@ -10,7 +10,7 @@ import (
 	"gorm.io/gorm"
 )
 
-//go:embed 20261230152647_create_farmasi_gudang_master_tipe_pembayarans_table.sql
+//go:embed 20261231083930_create_farmasi_gudang_master_tipe_pembayarans_table.sql
 var master_tipe_pembayaranSQL string
 
 // MigrateMasterTipePembayaran menjalankan GORM auto-migration

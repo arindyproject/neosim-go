@@ -1,7 +1,7 @@
--- Migration: Create farmasi_gudang_stok_opnames table
--- Timestamp: 20261230152719
+-- Migration: Create farmasi_gudang_surat_pesanans table
+-- Timestamp: 20261231083934
 
-CREATE TABLE IF NOT EXISTS farmasi_gudang_stok_opnames (
+CREATE TABLE IF NOT EXISTS farmasi_gudang_surat_pesanans (
     id          BIGSERIAL    PRIMARY KEY,
     name        VARCHAR(255) NOT NULL,
     description TEXT,
@@ -12,4 +12,4 @@ CREATE TABLE IF NOT EXISTS farmasi_gudang_stok_opnames (
     deleted_at  TIMESTAMPTZ
 );
 
-CREATE INDEX IF NOT EXISTS idx_farmasi_gudang_stok_opnames_deleted_at ON farmasi_gudang_stok_opnames(deleted_at);
+CREATE INDEX IF NOT EXISTS idx_farmasi_gudang_surat_pesanans_deleted_at ON farmasi_gudang_surat_pesanans(deleted_at);

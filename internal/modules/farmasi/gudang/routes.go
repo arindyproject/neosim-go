@@ -1,8 +1,8 @@
 package gudang
 
 import (
-	"neosim_go/internal/modules/farmasi/gudang/handlers"
 	authMiddlewares "neosim_go/internal/modules/auth/middlewares"
+	"neosim_go/internal/modules/farmasi/gudang/handlers"
 	"neosim_go/internal/shared/utils"
 
 	"github.com/labstack/echo/v5"
@@ -13,10 +13,16 @@ func RegisterRoutes(e *echo.Echo, h *handlers.FarmasiGudangHandler, jwtManager *
 	jwt := authMiddlewares.JWTMiddleware(jwtManager, db)
 	g := e.Group("/api/v1/farmasi/gudang", jwt)
 	g.GET("", h.ListGudang)
+	g.GET("/select", h.SelectGudang)
+	g.GET("/duplicate", h.CheckDuplicateGudang)
+	g.GET("/code/:code", h.GetGudangByCode)
 	g.GET("/:id", h.GetGudangByID)
 	g.POST("", h.CreateGudang)
 	g.PUT("/:id", h.UpdateGudang)
+	g.PATCH("/:id/toggle", h.ToggleGudangAktif)
+	g.PATCH("/:id/restore", h.RestoreGudang)
 	g.DELETE("/:id", h.DeleteGudang)
+
 	gLog := e.Group("/api/v1/farmasi/gudang/logs", jwt)
 	gLog.GET("", h.ListLog)
 	gLog.GET("/:id", h.GetLogByID)
@@ -125,5 +131,17 @@ func RegisterRoutes(e *echo.Echo, h *handlers.FarmasiGudangHandler, jwtManager *
 	gStokOpnameItem.POST("", h.CreateStokOpnameItem)
 	gStokOpnameItem.PUT("/:id", h.UpdateStokOpnameItem)
 	gStokOpnameItem.DELETE("/:id", h.DeleteStokOpnameItem)
+	gPemusnahan := e.Group("/api/v1/farmasi/gudang/pemusnahans", jwt)
+	gPemusnahan.GET("", h.ListPemusnahan)
+	gPemusnahan.GET("/:id", h.GetPemusnahanByID)
+	gPemusnahan.POST("", h.CreatePemusnahan)
+	gPemusnahan.PUT("/:id", h.UpdatePemusnahan)
+	gPemusnahan.DELETE("/:id", h.DeletePemusnahan)
+	gPemusnahanItem := e.Group("/api/v1/farmasi/gudang/pemusnahan_items", jwt)
+	gPemusnahanItem.GET("", h.ListPemusnahanItem)
+	gPemusnahanItem.GET("/:id", h.GetPemusnahanItemByID)
+	gPemusnahanItem.POST("", h.CreatePemusnahanItem)
+	gPemusnahanItem.PUT("/:id", h.UpdatePemusnahanItem)
+	gPemusnahanItem.DELETE("/:id", h.DeletePemusnahanItem)
 	// GEN:ITEM_ROUTES
 }

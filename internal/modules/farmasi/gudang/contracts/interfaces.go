@@ -23,6 +23,8 @@ type Repository interface {
 	ReturItemRepository
 	StokOpnameRepository
 	StokOpnameItemRepository
+	PemusnahanRepository
+	PemusnahanItemRepository
 	// GEN:ITEM_REPOSITORY_INTERFACE
 }
 
@@ -49,5 +51,7 @@ type Service interface {
 	ReturItemService
 	StokOpnameService
 	StokOpnameItemService
+	PemusnahanService
+	PemusnahanItemService
 	// GEN:ITEM_SERVICE_INTERFACE
 }

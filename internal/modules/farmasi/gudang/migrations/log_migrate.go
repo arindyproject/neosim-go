@@ -10,7 +10,7 @@ import (
 	"gorm.io/gorm"
 )
 
-//go:embed 20261230152604_create_farmasi_gudang_logs_table.sql
+//go:embed 20261231083924_create_farmasi_gudang_logs_table.sql
 var logSQL string
 
 // MigrateLog menjalankan GORM auto-migration

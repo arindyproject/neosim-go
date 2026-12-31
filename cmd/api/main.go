@@ -68,6 +68,7 @@ import (
 
 	// Farmasi
 	_ "neosim_go/internal/modules/farmasi/farmasi"
+	_ "neosim_go/internal/modules/farmasi/gudang"
 	_ "neosim_go/internal/modules/farmasi/obat"
 
 	// Artikel

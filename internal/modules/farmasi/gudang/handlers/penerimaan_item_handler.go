@@ -5,10 +5,10 @@ import (
 	"net/http"
 
 	"neosim_go/internal/modules/farmasi/gudang/dto"
+	"neosim_go/internal/shared/binding"
 	he "neosim_go/internal/shared/httputil"
 	"neosim_go/internal/shared/response"
 	"neosim_go/internal/shared/validator"
-	"neosim_go/internal/shared/binding"
 
 	"github.com/labstack/echo/v5"
 )
@@ -22,7 +22,7 @@ import (
 //
 //	@Summary		Get list of PenerimaanItem
 //	@Description	Get paginated list of PenerimaanItem
-//	@Tags			farmasi/gudang
+//	@Tags			farmasi/gudang/penerimaan_items
 //	@Accept			json
 //	@Produce		json
 //	@Security		BearerAuth
@@ -43,7 +43,7 @@ func (h *FarmasiGudangHandler) ListPenerimaanItem(c *echo.Context) error {
 	page, pageSize := he.ParsePagination(c, h.cfg)
 
 	actor := he.BuildAuthContext(c)
-	items, total, err := h.service.ListPenerimaanItem(c.Request().Context(),page, pageSize, &filter, actor)
+	items, total, err := h.service.ListPenerimaanItem(c.Request().Context(), page, pageSize, &filter, actor)
 	if err != nil {
 		return response.Response(c, http.StatusInternalServerError, false, err.Error(), nil, nil)
 	}
@@ -54,7 +54,7 @@ func (h *FarmasiGudangHandler) ListPenerimaanItem(c *echo.Context) error {
 //
 //	@Summary		Get PenerimaanItem
 //	@Description	Get PenerimaanItem by :id
-//	@Tags			farmasi/gudang
+//	@Tags			farmasi/gudang/penerimaan_items
 //	@Accept			json
 //	@Produce		json
 //	@Security		BearerAuth
@@ -67,7 +67,7 @@ func (h *FarmasiGudangHandler) GetPenerimaanItemByID(c *echo.Context) error {
 		return response.Response(c, http.StatusBadRequest, false, "ID tidak valid", nil, nil)
 	}
 	actor := he.BuildAuthContext(c)
-	item, err := h.service.GetPenerimaanItemByID(c.Request().Context(),id, actor)
+	item, err := h.service.GetPenerimaanItemByID(c.Request().Context(), id, actor)
 	if err != nil {
 		return response.Response(c, http.StatusNotFound, false, err.Error(), nil, nil)
 	}
@@ -78,7 +78,7 @@ func (h *FarmasiGudangHandler) GetPenerimaanItemByID(c *echo.Context) error {
 //
 //	@Summary		Create PenerimaanItem
 //	@Description	Create New PenerimaanItem
-//	@Tags			farmasi/gudang
+//	@Tags			farmasi/gudang/penerimaan_items
 //	@Accept			json
 //	@Produce		json
 //	@Security		BearerAuth
@@ -99,7 +99,7 @@ func (h *FarmasiGudangHandler) CreatePenerimaanItem(c *echo.Context) error {
 		return response.Response(c, http.StatusUnprocessableEntity, false, "Validasi gagal (validator)", nil, errs)
 	}
 	actor := he.BuildAuthContext(c)
-	item, err := h.service.CreatePenerimaanItem(c.Request().Context(),&req, actor)
+	item, err := h.service.CreatePenerimaanItem(c.Request().Context(), &req, actor)
 	if err != nil {
 		return response.Response(c, http.StatusBadRequest, false, err.Error(), nil, nil)
 	}
@@ -110,7 +110,7 @@ func (h *FarmasiGudangHandler) CreatePenerimaanItem(c *echo.Context) error {
 //
 //	@Summary		Update PenerimaanItem
 //	@Description	Update PenerimaanItem by :id
-//	@Tags			farmasi/gudang
+//	@Tags			farmasi/gudang/penerimaan_items
 //	@Accept			json
 //	@Produce		json
 //	@Security		BearerAuth
@@ -137,7 +137,7 @@ func (h *FarmasiGudangHandler) UpdatePenerimaanItem(c *echo.Context) error {
 		return response.Response(c, http.StatusUnprocessableEntity, false, "Validasi gagal (validator)", nil, errs)
 	}
 	actor := he.BuildAuthContext(c)
-	item, err := h.service.UpdatePenerimaanItem(c.Request().Context(),id, &req, actor)
+	item, err := h.service.UpdatePenerimaanItem(c.Request().Context(), id, &req, actor)
 	if err != nil {
 		status := http.StatusBadRequest
 		if err.Error() == "PenerimaanItem tidak ditemukan" {
@@ -152,7 +152,7 @@ func (h *FarmasiGudangHandler) UpdatePenerimaanItem(c *echo.Context) error {
 //
 //	@Summary		Delete PenerimaanItem
 //	@Description	Delete PenerimaanItem by :id
-//	@Tags			farmasi/gudang
+//	@Tags			farmasi/gudang/penerimaan_items
 //	@Accept			json
 //	@Produce		json
 //	@Security		BearerAuth
@@ -165,7 +165,7 @@ func (h *FarmasiGudangHandler) DeletePenerimaanItem(c *echo.Context) error {
 		return response.Response(c, http.StatusBadRequest, false, "ID tidak valid", nil, nil)
 	}
 	actor := he.BuildAuthContext(c)
-	if err := h.service.DeletePenerimaanItem(c.Request().Context(),id, actor); err != nil {
+	if err := h.service.DeletePenerimaanItem(c.Request().Context(), id, actor); err != nil {
 		status := http.StatusInternalServerError
 		if err.Error() == "PenerimaanItem tidak ditemukan" {
 			status = http.StatusNotFound

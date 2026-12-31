@@ -1,0 +1,24 @@
+[
+  {
+    "code": "GD-UTAMA",
+    "name": "Gudang Farmasi Utama",
+    "description": "Pusat penerimaan dan penyimpanan obat",
+    "is_aktif": true,
+    "satusehat_location_id": null
+  },
+   {
+    "code": "GD-BARAT",
+    "name": "Gudang Farmasi Barat",
+    "description": "Pusat penerimaan dan penyimpanan obat",
+    "is_aktif": true,
+    "satusehat_location_id": null
+  },
+   {
+    "code": "GD-CADANGAN",
+    "name": "Gudang Farmasi Cadangan",
+    "description": "Cadangan penerimaan dan penyimpanan obat",
+    "is_aktif": true,
+    "satusehat_location_id": null
+  }
+  
+]

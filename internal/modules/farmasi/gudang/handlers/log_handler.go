@@ -5,10 +5,10 @@ import (
 	"net/http"
 
 	"neosim_go/internal/modules/farmasi/gudang/dto"
+	"neosim_go/internal/shared/binding"
 	he "neosim_go/internal/shared/httputil"
 	"neosim_go/internal/shared/response"
 	"neosim_go/internal/shared/validator"
-	"neosim_go/internal/shared/binding"
 
 	"github.com/labstack/echo/v5"
 )
@@ -22,7 +22,7 @@ import (
 //
 //	@Summary		Get list of Log
 //	@Description	Get paginated list of Log
-//	@Tags			farmasi/gudang
+//	@Tags			farmasi/gudang/logs
 //	@Accept			json
 //	@Produce		json
 //	@Security		BearerAuth
@@ -43,7 +43,7 @@ func (h *FarmasiGudangHandler) ListLog(c *echo.Context) error {
 	page, pageSize := he.ParsePagination(c, h.cfg)
 
 	actor := he.BuildAuthContext(c)
-	items, total, err := h.service.ListLog(c.Request().Context(),page, pageSize, &filter, actor)
+	items, total, err := h.service.ListLog(c.Request().Context(), page, pageSize, &filter, actor)
 	if err != nil {
 		return response.Response(c, http.StatusInternalServerError, false, err.Error(), nil, nil)
 	}
@@ -54,7 +54,7 @@ func (h *FarmasiGudangHandler) ListLog(c *echo.Context) error {
 //
 //	@Summary		Get Log
 //	@Description	Get Log by :id
-//	@Tags			farmasi/gudang
+//	@Tags			farmasi/gudang/logs
 //	@Accept			json
 //	@Produce		json
 //	@Security		BearerAuth
@@ -67,7 +67,7 @@ func (h *FarmasiGudangHandler) GetLogByID(c *echo.Context) error {
 		return response.Response(c, http.StatusBadRequest, false, "ID tidak valid", nil, nil)
 	}
 	actor := he.BuildAuthContext(c)
-	item, err := h.service.GetLogByID(c.Request().Context(),id, actor)
+	item, err := h.service.GetLogByID(c.Request().Context(), id, actor)
 	if err != nil {
 		return response.Response(c, http.StatusNotFound, false, err.Error(), nil, nil)
 	}
@@ -78,7 +78,7 @@ func (h *FarmasiGudangHandler) GetLogByID(c *echo.Context) error {
 //
 //	@Summary		Create Log
 //	@Description	Create New Log
-//	@Tags			farmasi/gudang
+//	@Tags			farmasi/gudang/logs
 //	@Accept			json
 //	@Produce		json
 //	@Security		BearerAuth
@@ -99,7 +99,7 @@ func (h *FarmasiGudangHandler) CreateLog(c *echo.Context) error {
 		return response.Response(c, http.StatusUnprocessableEntity, false, "Validasi gagal (validator)", nil, errs)
 	}
 	actor := he.BuildAuthContext(c)
-	item, err := h.service.CreateLog(c.Request().Context(),&req, actor)
+	item, err := h.service.CreateLog(c.Request().Context(), &req, actor)
 	if err != nil {
 		return response.Response(c, http.StatusBadRequest, false, err.Error(), nil, nil)
 	}
@@ -110,7 +110,7 @@ func (h *FarmasiGudangHandler) CreateLog(c *echo.Context) error {
 //
 //	@Summary		Update Log
 //	@Description	Update Log by :id
-//	@Tags			farmasi/gudang
+//	@Tags			farmasi/gudang/logs
 //	@Accept			json
 //	@Produce		json
 //	@Security		BearerAuth
@@ -137,7 +137,7 @@ func (h *FarmasiGudangHandler) UpdateLog(c *echo.Context) error {
 		return response.Response(c, http.StatusUnprocessableEntity, false, "Validasi gagal (validator)", nil, errs)
 	}
 	actor := he.BuildAuthContext(c)
-	item, err := h.service.UpdateLog(c.Request().Context(),id, &req, actor)
+	item, err := h.service.UpdateLog(c.Request().Context(), id, &req, actor)
 	if err != nil {
 		status := http.StatusBadRequest
 		if err.Error() == "Log tidak ditemukan" {
@@ -152,7 +152,7 @@ func (h *FarmasiGudangHandler) UpdateLog(c *echo.Context) error {
 //
 //	@Summary		Delete Log
 //	@Description	Delete Log by :id
-//	@Tags			farmasi/gudang
+//	@Tags			farmasi/gudang/logs
 //	@Accept			json
 //	@Produce		json
 //	@Security		BearerAuth
@@ -165,7 +165,7 @@ func (h *FarmasiGudangHandler) DeleteLog(c *echo.Context) error {
 		return response.Response(c, http.StatusBadRequest, false, "ID tidak valid", nil, nil)
 	}
 	actor := he.BuildAuthContext(c)
-	if err := h.service.DeleteLog(c.Request().Context(),id, actor); err != nil {
+	if err := h.service.DeleteLog(c.Request().Context(), id, actor); err != nil {
 		status := http.StatusInternalServerError
 		if err.Error() == "Log tidak ditemukan" {
 			status = http.StatusNotFound

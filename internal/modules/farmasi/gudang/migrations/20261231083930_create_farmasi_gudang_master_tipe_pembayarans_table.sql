@@ -1,5 +1,5 @@
 -- Migration: Create farmasi_gudang_master_tipe_pembayarans table
--- Timestamp: 20261230152647
+-- Timestamp: 20261231083930
 
 CREATE TABLE IF NOT EXISTS farmasi_gudang_master_tipe_pembayarans (
     id          BIGSERIAL    PRIMARY KEY,

@@ -2,52 +2,67 @@ package factories
 
 import (
 	"fmt"
-	"math/rand"
-	"time"
+	"math/rand/v2"
 
 	"neosim_go/internal/modules/farmasi/gudang/models"
 )
 
-var rng = rand.New(rand.NewSource(time.Now().UnixNano()))
-
-// FarmasiGudangFactory membuat data FarmasiGudang untuk testing/seeding
-type FarmasiGudangFactory struct {
-	overrides map[string]interface{}
-}
+type FarmasiGudangFactory struct{ overrides map[string]any }
 
 func NewFarmasiGudangFactory() *FarmasiGudangFactory {
-	return &FarmasiGudangFactory{overrides: make(map[string]interface{})}
+	return &FarmasiGudangFactory{overrides: map[string]any{}}
 }
 
-func (f *FarmasiGudangFactory) With(field string, value interface{}) *FarmasiGudangFactory {
-	f.overrides[field] = value
+// With memakai nama kolom sebagai key.
+func (f *FarmasiGudangFactory) With(key string, value any) *FarmasiGudangFactory {
+	f.overrides[key] = value
 	return f
 }
 
 func (f *FarmasiGudangFactory) Make() *models.FarmasiGudang {
-	idx := rng.Intn(999999)
-	name := fmt.Sprintf("FarmasiGudang %d", idx)
-	desc := fmt.Sprintf("Deskripsi FarmasiGudang %d", idx)
-
-	if v, ok := f.overrides["name"]; ok {
-		name = v.(string)
+	n := rand.IntN(1_000_000_000)
+	active, userID := true, int64(1)
+	m := &models.FarmasiGudang{
+		Code:      fmt.Sprintf("GD%d", n),
+		Name:      fmt.Sprintf("Gudang %d", n),
+		IsAktif:   &active,
+		CreatedBy: &userID,
+		UpdatedBy: &userID,
 	}
-
-	createdBy := int64(rng.Intn(99) + 1)
-	updatedBy := int64(rng.Intn(99) + 1)
-
-	return &models.FarmasiGudang{
-		Name:        name,
-		Description: &desc,
-		CreatedBy:      &createdBy,
-		UpdatedBy:      &updatedBy,
+	for key, value := range f.overrides {
+		switch key {
+		case "id":
+			m.ID = value.(int64)
+		case "code":
+			m.Code = value.(string)
+		case "name":
+			m.Name = value.(string)
+		case "description":
+			v := value.(string)
+			m.Description = &v
+		case "is_aktif":
+			v := value.(bool)
+			m.IsAktif = &v
+		case "satusehat_location_id":
+			v := value.(string)
+			m.SatusehatLocationID = &v
+		case "created_by":
+			v := value.(int64)
+			m.CreatedBy = &v
+		case "updated_by":
+			v := value.(int64)
+			m.UpdatedBy = &v
+		default:
+			panic("factory: kolom tidak dikenal: " + key)
+		}
 	}
+	return m
 }
 
-func (f *FarmasiGudangFactory) MakeMany(count int) []*models.FarmasiGudang {
-	items := make([]*models.FarmasiGudang, count)
-	for i := 0; i < count; i++ {
-		items[i] = NewFarmasiGudangFactory().Make()
+func (f *FarmasiGudangFactory) MakeMany(n int) []*models.FarmasiGudang {
+	out := make([]*models.FarmasiGudang, n)
+	for i := range out {
+		out[i] = f.Make()
 	}
-	return items
+	return out
 }

@@ -1,5 +1,5 @@
 -- Migration: Create farmasi_gudangs table
--- Timestamp: 20261230152604
+-- Timestamp: 20261231083924
 
 CREATE TABLE IF NOT EXISTS farmasi_gudangs (
     id          BIGSERIAL    PRIMARY KEY,

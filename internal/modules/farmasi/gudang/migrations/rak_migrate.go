@@ -10,7 +10,7 @@ import (
 	"gorm.io/gorm"
 )
 
-//go:embed 20261230152604_create_farmasi_gudang_raks_table.sql
+//go:embed 20261231083924_create_farmasi_gudang_raks_table.sql
 var rakSQL string
 
 // MigrateRak menjalankan GORM auto-migration

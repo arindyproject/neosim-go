@@ -10,7 +10,7 @@ import (
 	"gorm.io/gorm"
 )
 
-//go:embed 20261230152719_create_farmasi_gudang_stok_opname_items_table.sql
+//go:embed 20261231084002_create_farmasi_gudang_stok_opname_items_table.sql
 var stok_opname_itemSQL string
 
 // MigrateStokOpnameItem menjalankan GORM auto-migration

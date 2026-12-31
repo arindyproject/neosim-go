@@ -10,7 +10,7 @@ import (
 	"gorm.io/gorm"
 )
 
-//go:embed 20261230152708_create_farmasi_gudang_mutasis_table.sql
+//go:embed 20261231083952_create_farmasi_gudang_mutasis_table.sql
 var mutasiSQL string
 
 // MigrateMutasi menjalankan GORM auto-migration

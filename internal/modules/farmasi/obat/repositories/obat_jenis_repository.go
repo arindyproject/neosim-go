@@ -5,6 +5,7 @@ import (
 	"errors"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"neosim_go/internal/modules/farmasi/obat/contracts"
 	"neosim_go/internal/modules/farmasi/obat/dto"
@@ -84,8 +85,12 @@ func (r *repository) ListSelectObatJenis(ctx context.Context, search string) ([]
 	q := strings.TrimSpace(search)
 
 	if q != "" {
-		query = query.Where("label ILIKE ? OR code ILIKE ?", "%"+q+"%", "%"+q+"%")
-	} else {
+		like := "%" + q + "%"
+		query = query.Where("label ILIKE ? OR code ILIKE ?", like, like)
+	}
+
+	// limit berlaku untuk search kosong sampai 3 huruf
+	if utf8.RuneCountInString(q) <= 3 {
 		query = query.Limit(20)
 	}
 

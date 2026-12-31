@@ -9,6 +9,7 @@ import (
 	"github.com/labstack/echo/v5"
 	"github.com/redis/go-redis/v9"
 	"gorm.io/gorm"
+	"gorm.io/gorm/logger"
 )
 
 // ─── Interfaces ────────────────────────────────────────────────────────────────
@@ -125,9 +126,12 @@ func MigrateAll(db *gorm.DB) error {
 }
 
 func SeedAll(db *gorm.DB) {
+	// Warn: query biasa disembunyikan, error dan query lambat tetap tampil
+	quiet := db.Session(&gorm.Session{Logger: db.Logger.LogMode(logger.Warn)})
+
 	for _, m := range registeredModules {
-		if err := m.SeedData(db); err != nil {
-			log.Printf("Warning: seed failed for %T: %v", m, err)
+		if err := m.SeedData(quiet); err != nil {
+			log.Printf("⚠️  seed %T gagal: %v", m, err)
 		}
 	}
 }

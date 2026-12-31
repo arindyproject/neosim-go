@@ -116,6 +116,27 @@ definitions:
     required:
     - name
     type: object
+  dto.CreateFarmasiGudangRequest:
+    properties:
+      code:
+        maxLength: 30
+        minLength: 1
+        type: string
+      description:
+        type: string
+      is_aktif:
+        type: boolean
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+      satusehat_location_id:
+        maxLength: 64
+        type: string
+    required:
+    - code
+    - name
+    type: object
   dto.CreateFarmasiObatRequest:
     properties:
       barcode:
@@ -666,6 +687,18 @@ definitions:
     - name
     - provinsi_id
     type: object
+  dto.CreateLogRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
   dto.CreateMasterAgamaRequest:
     properties:
       description:
@@ -810,6 +843,54 @@ definitions:
     required:
     - name
     type: object
+  dto.CreateMasterSumberDanaRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
+  dto.CreateMasterSupplierRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
+  dto.CreateMasterTipePembayaranRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
+  dto.CreateMemberRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
   dto.CreateMenuRequest:
     properties:
       icon:
@@ -837,6 +918,30 @@ definitions:
         items:
           type: string
         type: array
+    required:
+    - name
+    type: object
+  dto.CreateMutasiItemRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
+  dto.CreateMutasiRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
     required:
     - name
     type: object
@@ -912,18 +1017,6 @@ definitions:
     - code
     - label
     type: object
-  dto.CreateObatRakRequest:
-    properties:
-      description:
-        maxLength: 500
-        type: string
-      name:
-        maxLength: 255
-        minLength: 1
-        type: string
-    required:
-    - name
-    type: object
   dto.CreateObatSatuanRequest:
     properties:
       code:
@@ -940,6 +1033,54 @@ definitions:
     required:
     - code
     - label
+    type: object
+  dto.CreatePemusnahanItemRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
+  dto.CreatePemusnahanRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
+  dto.CreatePenerimaanItemRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
+  dto.CreatePenerimaanRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
     type: object
   dto.CreatePermissionRequest:
     properties:
@@ -1041,6 +1182,42 @@ definitions:
     - name
     - negara_id
     type: object
+  dto.CreateRakRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
+  dto.CreateReturItemRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
+  dto.CreateReturRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
   dto.CreateRoleRequest:
     properties:
       description:
@@ -1125,6 +1302,78 @@ definitions:
     - code
     - label
     type: object
+  dto.CreateStokKartuRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
+  dto.CreateStokOpnameItemRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
+  dto.CreateStokOpnameRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
+  dto.CreateStokRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
+  dto.CreateSuratPesananItemRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
+  dto.CreateSuratPesananRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    required:
+    - name
+    type: object
   dto.CreateTagRequest:
     properties:
       description:
@@ -1184,6 +1433,29 @@ definitions:
         type: integer
       name:
         type: string
+    type: object
+  dto.FarmasiGudangResponse:
+    properties:
+      code:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      is_aktif:
+        type: boolean
+      name:
+        type: string
+      satusehat_location_id:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
     type: object
   dto.FarmasiObatResponse:
     properties:
@@ -1268,6 +1540,15 @@ definitions:
         type: string
     required:
     - identifier
+    type: object
+  dto.GudangSelectResponse:
+    properties:
+      code:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
     type: object
   dto.JenisResponse:
     properties:
@@ -1904,6 +2185,23 @@ definitions:
       provinsi_id:
         type: integer
     type: object
+  dto.LogResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
   dto.LoginRequest:
     properties:
       identifier:
@@ -2170,6 +2468,74 @@ definitions:
       updated_by:
         type: integer
     type: object
+  dto.MasterSumberDanaResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
+  dto.MasterSupplierResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
+  dto.MasterTipePembayaranResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
+  dto.MemberResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
   dto.MenuResponse:
     properties:
       created_at:
@@ -2253,6 +2619,40 @@ definitions:
         type: string
       order:
         type: integer
+    type: object
+  dto.MutasiItemResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
+  dto.MutasiResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
     type: object
   dto.NegaraResponse:
     properties:
@@ -2393,23 +2793,6 @@ definitions:
       obat_id:
         type: integer
     type: object
-  dto.ObatRakResponse:
-    properties:
-      created_at:
-        type: string
-      created_by:
-        $ref: '#/definitions/httputil.UserData'
-      description:
-        type: string
-      id:
-        type: integer
-      name:
-        type: string
-      updated_at:
-        type: string
-      updated_by:
-        $ref: '#/definitions/httputil.UserData'
-    type: object
   dto.ObatSatuanResponse:
     properties:
       code:
@@ -2448,6 +2831,74 @@ definitions:
         type: integer
       name:
         type: string
+    type: object
+  dto.PemusnahanItemResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
+  dto.PemusnahanResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
+  dto.PenerimaanItemResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
+  dto.PenerimaanResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
     type: object
   dto.PermissionResponse:
     properties:
@@ -2642,6 +3093,23 @@ definitions:
       negara_id:
         type: integer
     type: object
+  dto.RakResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
   dto.RefItemResponse:
     properties:
       id:
@@ -2703,6 +3171,40 @@ definitions:
     - confirm_password
     - new_password
     - token
+    type: object
+  dto.ReturItemResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
+  dto.ReturResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
     type: object
   dto.RoleResponse:
     properties:
@@ -2876,6 +3378,108 @@ definitions:
       label:
         type: string
     type: object
+  dto.StokKartuResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
+  dto.StokOpnameItemResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
+  dto.StokOpnameResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
+  dto.StokResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
+  dto.SuratPesananItemResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
+  dto.SuratPesananResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        $ref: '#/definitions/httputil.UserData'
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        $ref: '#/definitions/httputil.UserData'
+    type: object
   dto.TagResponse:
     properties:
       created_at:
@@ -2935,6 +3539,24 @@ definitions:
       name:
         maxLength: 255
         minLength: 1
+        type: string
+    type: object
+  dto.UpdateFarmasiGudangRequest:
+    properties:
+      code:
+        maxLength: 30
+        minLength: 1
+        type: string
+      description:
+        type: string
+      is_aktif:
+        type: boolean
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+      satusehat_location_id:
+        maxLength: 64
         type: string
     type: object
   dto.UpdateFarmasiObatRequest:
@@ -3413,6 +4035,16 @@ definitions:
       provinsi_id:
         type: integer
     type: object
+  dto.UpdateLogRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    type: object
   dto.UpdateMasterAgamaRequest:
     properties:
       description:
@@ -3541,6 +4173,46 @@ definitions:
         minLength: 1
         type: string
     type: object
+  dto.UpdateMasterSumberDanaRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    type: object
+  dto.UpdateMasterSupplierRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    type: object
+  dto.UpdateMasterTipePembayaranRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    type: object
+  dto.UpdateMemberRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    type: object
   dto.UpdateMenuRequest:
     properties:
       icon:
@@ -3567,6 +4239,26 @@ definitions:
         items:
           type: string
         type: array
+    type: object
+  dto.UpdateMutasiItemRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    type: object
+  dto.UpdateMutasiRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
     type: object
   dto.UpdateNegaraRequest:
     properties:
@@ -3637,16 +4329,6 @@ definitions:
     - code
     - label
     type: object
-  dto.UpdateObatRakRequest:
-    properties:
-      description:
-        maxLength: 500
-        type: string
-      name:
-        maxLength: 255
-        minLength: 1
-        type: string
-    type: object
   dto.UpdateObatSatuanRequest:
     properties:
       code:
@@ -3663,6 +4345,46 @@ definitions:
     required:
     - code
     - label
+    type: object
+  dto.UpdatePemusnahanItemRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    type: object
+  dto.UpdatePemusnahanRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    type: object
+  dto.UpdatePenerimaanItemRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    type: object
+  dto.UpdatePenerimaanRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
     type: object
   dto.UpdatePermissionRequest:
     properties:
@@ -3736,6 +4458,36 @@ definitions:
       negara_id:
         type: integer
     type: object
+  dto.UpdateRakRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    type: object
+  dto.UpdateReturItemRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    type: object
+  dto.UpdateReturRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    type: object
   dto.UpdateSettingsRequest:
     properties:
       settings:
@@ -3808,6 +4560,66 @@ definitions:
     required:
     - code
     - label
+    type: object
+  dto.UpdateStokKartuRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    type: object
+  dto.UpdateStokOpnameItemRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    type: object
+  dto.UpdateStokOpnameRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    type: object
+  dto.UpdateStokRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    type: object
+  dto.UpdateSuratPesananItemRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
+    type: object
+  dto.UpdateSuratPesananRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 255
+        minLength: 1
+        type: string
     type: object
   dto.UpdateTagRequest:
     properties:
@@ -3978,6 +4790,23 @@ definitions:
       type:
         type: string
       value: {}
+    type: object
+  neosim_go_internal_modules_farmasi_gudang_dto.DuplicateMatch:
+    properties:
+      blocking:
+        type: boolean
+      code:
+        type: string
+      field:
+        type: string
+      id:
+        type: integer
+      is_aktif:
+        type: boolean
+      name:
+        type: string
+      value:
+        type: string
     type: object
   neosim_go_internal_modules_kepegawaian_alamat_dto.CreateTipeRequest:
     properties:
@@ -5135,6 +5964,3549 @@ paths:
       summary: Update Farmasi
       tags:
       - farmasi/farmasi
+  /farmasi/gudang:
+    get:
+      parameters:
+      - description: Kode
+        in: query
+        name: code
+        type: string
+      - description: Nama
+        in: query
+        name: name
+        type: string
+      - description: Deskripsi
+        in: query
+        name: description
+        type: string
+      - description: SATUSEHAT Location ID
+        in: query
+        name: satusehat_location_id
+        type: string
+      - description: Status aktif
+        in: query
+        name: is_aktif
+        type: boolean
+      - description: Kolom
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Arah
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Halaman
+        in: query
+        name: page
+        type: integer
+      - description: Jumlah per halaman
+        in: query
+        name: page_size
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.FarmasiGudangResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Daftar gudang
+      tags:
+      - farmasi/gudang
+    post:
+      parameters:
+      - description: Data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateFarmasiGudangRequest'
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.FarmasiGudangResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Buat gudang
+      tags:
+      - farmasi/gudang
+  /farmasi/gudang/{id}:
+    delete:
+      parameters:
+      - description: ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Hapus gudang
+      tags:
+      - farmasi/gudang
+    get:
+      parameters:
+      - description: ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.FarmasiGudangResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Detail gudang
+      tags:
+      - farmasi/gudang
+    put:
+      parameters:
+      - description: ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateFarmasiGudangRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.FarmasiGudangResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Ubah gudang
+      tags:
+      - farmasi/gudang
+  /farmasi/gudang/{id}/restore:
+    patch:
+      parameters:
+      - description: ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.FarmasiGudangResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Pulihkan gudang
+      tags:
+      - farmasi/gudang
+  /farmasi/gudang/{id}/toggle:
+    patch:
+      parameters:
+      - description: ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.FarmasiGudangResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Aktif/nonaktifkan gudang
+      tags:
+      - farmasi/gudang
+  /farmasi/gudang/code/{code}:
+    get:
+      parameters:
+      - description: Kode
+        in: path
+        name: code
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.FarmasiGudangResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Gudang berdasarkan kode
+      tags:
+      - farmasi/gudang
+  /farmasi/gudang/duplicate:
+    get:
+      parameters:
+      - description: Kode
+        in: query
+        name: code
+        type: string
+      - description: Nama
+        in: query
+        name: name
+        type: string
+      - description: SATUSEHAT Location ID
+        in: query
+        name: satusehat_location_id
+        type: string
+      - description: ID yang diabaikan
+        in: query
+        name: exclude_id
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/neosim_go_internal_modules_farmasi_gudang_dto.DuplicateMatch'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Cek duplikat gudang
+      tags:
+      - farmasi/gudang
+  /farmasi/gudang/logs:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of Log
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.LogResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of Log
+      tags:
+      - farmasi/gudang/logs
+    post:
+      consumes:
+      - application/json
+      description: Create New Log
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateLogRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.LogResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create Log
+      tags:
+      - farmasi/gudang/logs
+  /farmasi/gudang/logs/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Log by :id
+      parameters:
+      - description: Log ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete Log
+      tags:
+      - farmasi/gudang/logs
+    get:
+      consumes:
+      - application/json
+      description: Get Log by :id
+      parameters:
+      - description: Log ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.LogResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get Log
+      tags:
+      - farmasi/gudang/logs
+    put:
+      consumes:
+      - application/json
+      description: Update Log by :id
+      parameters:
+      - description: Log ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateLogRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.LogResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update Log
+      tags:
+      - farmasi/gudang/logs
+  /farmasi/gudang/master_sumber_danas:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of MasterSumberDana
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.MasterSumberDanaResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of MasterSumberDana
+      tags:
+      - farmasi/gudang/master_sumber_Dana
+    post:
+      consumes:
+      - application/json
+      description: Create New MasterSumberDana
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateMasterSumberDanaRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.MasterSumberDanaResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create MasterSumberDana
+      tags:
+      - farmasi/gudang/master_sumber_Dana
+  /farmasi/gudang/master_sumber_danas/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete MasterSumberDana by :id
+      parameters:
+      - description: MasterSumberDana ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete MasterSumberDana
+      tags:
+      - farmasi/gudang/master_sumber_Dana
+    get:
+      consumes:
+      - application/json
+      description: Get MasterSumberDana by :id
+      parameters:
+      - description: MasterSumberDana ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.MasterSumberDanaResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get MasterSumberDana
+      tags:
+      - farmasi/gudang/master_sumber_Dana
+    put:
+      consumes:
+      - application/json
+      description: Update MasterSumberDana by :id
+      parameters:
+      - description: MasterSumberDana ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateMasterSumberDanaRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.MasterSumberDanaResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update MasterSumberDana
+      tags:
+      - farmasi/gudang/master_sumber_Dana
+  /farmasi/gudang/master_suppliers:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of MasterSupplier
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.MasterSupplierResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of MasterSupplier
+      tags:
+      - farmasi/gudang/master_suppliers
+    post:
+      consumes:
+      - application/json
+      description: Create New MasterSupplier
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateMasterSupplierRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.MasterSupplierResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create MasterSupplier
+      tags:
+      - farmasi/gudang/master_suppliers
+  /farmasi/gudang/master_suppliers/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete MasterSupplier by :id
+      parameters:
+      - description: MasterSupplier ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete MasterSupplier
+      tags:
+      - farmasi/gudang/master_suppliers
+    get:
+      consumes:
+      - application/json
+      description: Get MasterSupplier by :id
+      parameters:
+      - description: MasterSupplier ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.MasterSupplierResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get MasterSupplier
+      tags:
+      - farmasi/gudang/master_suppliers
+    put:
+      consumes:
+      - application/json
+      description: Update MasterSupplier by :id
+      parameters:
+      - description: MasterSupplier ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateMasterSupplierRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.MasterSupplierResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update MasterSupplier
+      tags:
+      - farmasi/gudang/master_suppliers
+  /farmasi/gudang/master_tipe_pembayarans:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of MasterTipePembayaran
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.MasterTipePembayaranResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of MasterTipePembayaran
+      tags:
+      - farmasi/gudang/master_tipe_pembayarans
+    post:
+      consumes:
+      - application/json
+      description: Create New MasterTipePembayaran
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateMasterTipePembayaranRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.MasterTipePembayaranResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create MasterTipePembayaran
+      tags:
+      - farmasi/gudang/master_tipe_pembayarans
+  /farmasi/gudang/master_tipe_pembayarans/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete MasterTipePembayaran by :id
+      parameters:
+      - description: MasterTipePembayaran ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete MasterTipePembayaran
+      tags:
+      - farmasi/gudang/master_tipe_pembayarans
+    get:
+      consumes:
+      - application/json
+      description: Get MasterTipePembayaran by :id
+      parameters:
+      - description: MasterTipePembayaran ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.MasterTipePembayaranResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get MasterTipePembayaran
+      tags:
+      - farmasi/gudang/master_tipe_pembayarans
+    put:
+      consumes:
+      - application/json
+      description: Update MasterTipePembayaran by :id
+      parameters:
+      - description: MasterTipePembayaran ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateMasterTipePembayaranRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.MasterTipePembayaranResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update MasterTipePembayaran
+      tags:
+      - farmasi/gudang/master_tipe_pembayarans
+  /farmasi/gudang/members:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of Member
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.MemberResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of Member
+      tags:
+      - farmasi/gudang/members
+    post:
+      consumes:
+      - application/json
+      description: Create New Member
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateMemberRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.MemberResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create Member
+      tags:
+      - farmasi/gudang/members
+  /farmasi/gudang/members/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Member by :id
+      parameters:
+      - description: Member ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete Member
+      tags:
+      - farmasi/gudang/members
+    get:
+      consumes:
+      - application/json
+      description: Get Member by :id
+      parameters:
+      - description: Member ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.MemberResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get Member
+      tags:
+      - farmasi/gudang/members
+    put:
+      consumes:
+      - application/json
+      description: Update Member by :id
+      parameters:
+      - description: Member ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateMemberRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.MemberResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update Member
+      tags:
+      - farmasi/gudang/members
+  /farmasi/gudang/mutasi_items:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of MutasiItem
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.MutasiItemResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of MutasiItem
+      tags:
+      - farmasi/gudang/mutasi_items
+    post:
+      consumes:
+      - application/json
+      description: Create New MutasiItem
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateMutasiItemRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.MutasiItemResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create MutasiItem
+      tags:
+      - farmasi/gudang/mutasi_items
+  /farmasi/gudang/mutasi_items/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete MutasiItem by :id
+      parameters:
+      - description: MutasiItem ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete MutasiItem
+      tags:
+      - farmasi/gudang/mutasi_items
+    get:
+      consumes:
+      - application/json
+      description: Get MutasiItem by :id
+      parameters:
+      - description: MutasiItem ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.MutasiItemResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get MutasiItem
+      tags:
+      - farmasi/gudang/mutasi_items
+    put:
+      consumes:
+      - application/json
+      description: Update MutasiItem by :id
+      parameters:
+      - description: MutasiItem ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateMutasiItemRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.MutasiItemResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update MutasiItem
+      tags:
+      - farmasi/gudang/mutasi_items
+  /farmasi/gudang/mutasis:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of Mutasi
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.MutasiResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of Mutasi
+      tags:
+      - farmasi/gudang/mutasis
+    post:
+      consumes:
+      - application/json
+      description: Create New Mutasi
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateMutasiRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.MutasiResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create Mutasi
+      tags:
+      - farmasi/gudang/mutasis
+  /farmasi/gudang/mutasis/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Mutasi by :id
+      parameters:
+      - description: Mutasi ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete Mutasi
+      tags:
+      - farmasi/gudang/mutasis
+    get:
+      consumes:
+      - application/json
+      description: Get Mutasi by :id
+      parameters:
+      - description: Mutasi ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.MutasiResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get Mutasi
+      tags:
+      - farmasi/gudang/mutasis
+    put:
+      consumes:
+      - application/json
+      description: Update Mutasi by :id
+      parameters:
+      - description: Mutasi ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateMutasiRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.MutasiResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update Mutasi
+      tags:
+      - farmasi/gudang/mutasis
+  /farmasi/gudang/pemusnahan_items:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of PemusnahanItem
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.PemusnahanItemResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of PemusnahanItem
+      tags:
+      - farmasi/gudang/pemusnahan_items
+    post:
+      consumes:
+      - application/json
+      description: Create New PemusnahanItem
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreatePemusnahanItemRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.PemusnahanItemResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create PemusnahanItem
+      tags:
+      - farmasi/gudang/pemusnahan_items
+  /farmasi/gudang/pemusnahan_items/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete PemusnahanItem by :id
+      parameters:
+      - description: PemusnahanItem ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete PemusnahanItem
+      tags:
+      - farmasi/gudang/pemusnahan_items
+    get:
+      consumes:
+      - application/json
+      description: Get PemusnahanItem by :id
+      parameters:
+      - description: PemusnahanItem ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.PemusnahanItemResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get PemusnahanItem
+      tags:
+      - farmasi/gudang/pemusnahan_items
+    put:
+      consumes:
+      - application/json
+      description: Update PemusnahanItem by :id
+      parameters:
+      - description: PemusnahanItem ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdatePemusnahanItemRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.PemusnahanItemResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update PemusnahanItem
+      tags:
+      - farmasi/gudang/pemusnahan_items
+  /farmasi/gudang/pemusnahans:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of Pemusnahan
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.PemusnahanResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of Pemusnahan
+      tags:
+      - farmasi/gudang/pemusnahans
+    post:
+      consumes:
+      - application/json
+      description: Create New Pemusnahan
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreatePemusnahanRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.PemusnahanResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create Pemusnahan
+      tags:
+      - farmasi/gudang/pemusnahans
+  /farmasi/gudang/pemusnahans/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Pemusnahan by :id
+      parameters:
+      - description: Pemusnahan ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete Pemusnahan
+      tags:
+      - farmasi/gudang/pemusnahans
+    get:
+      consumes:
+      - application/json
+      description: Get Pemusnahan by :id
+      parameters:
+      - description: Pemusnahan ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.PemusnahanResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get Pemusnahan
+      tags:
+      - farmasi/gudang/pemusnahans
+    put:
+      consumes:
+      - application/json
+      description: Update Pemusnahan by :id
+      parameters:
+      - description: Pemusnahan ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdatePemusnahanRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.PemusnahanResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update Pemusnahan
+      tags:
+      - farmasi/gudang/pemusnahans
+  /farmasi/gudang/penerimaan_items:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of PenerimaanItem
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.PenerimaanItemResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of PenerimaanItem
+      tags:
+      - farmasi/gudang/penerimaan_items
+    post:
+      consumes:
+      - application/json
+      description: Create New PenerimaanItem
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreatePenerimaanItemRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.PenerimaanItemResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create PenerimaanItem
+      tags:
+      - farmasi/gudang/penerimaan_items
+  /farmasi/gudang/penerimaan_items/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete PenerimaanItem by :id
+      parameters:
+      - description: PenerimaanItem ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete PenerimaanItem
+      tags:
+      - farmasi/gudang/penerimaan_items
+    get:
+      consumes:
+      - application/json
+      description: Get PenerimaanItem by :id
+      parameters:
+      - description: PenerimaanItem ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.PenerimaanItemResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get PenerimaanItem
+      tags:
+      - farmasi/gudang/penerimaan_items
+    put:
+      consumes:
+      - application/json
+      description: Update PenerimaanItem by :id
+      parameters:
+      - description: PenerimaanItem ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdatePenerimaanItemRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.PenerimaanItemResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update PenerimaanItem
+      tags:
+      - farmasi/gudang/penerimaan_items
+  /farmasi/gudang/penerimaans:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of Penerimaan
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.PenerimaanResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of Penerimaan
+      tags:
+      - farmasi/gudang/penerimaans
+    post:
+      consumes:
+      - application/json
+      description: Create New Penerimaan
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreatePenerimaanRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.PenerimaanResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create Penerimaan
+      tags:
+      - farmasi/gudang/penerimaans
+  /farmasi/gudang/penerimaans/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Penerimaan by :id
+      parameters:
+      - description: Penerimaan ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete Penerimaan
+      tags:
+      - farmasi/gudang/penerimaans
+    get:
+      consumes:
+      - application/json
+      description: Get Penerimaan by :id
+      parameters:
+      - description: Penerimaan ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.PenerimaanResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get Penerimaan
+      tags:
+      - farmasi/gudang/penerimaans
+    put:
+      consumes:
+      - application/json
+      description: Update Penerimaan by :id
+      parameters:
+      - description: Penerimaan ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdatePenerimaanRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.PenerimaanResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update Penerimaan
+      tags:
+      - farmasi/gudang/penerimaans
+  /farmasi/gudang/raks:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of Rak
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.RakResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of Rak
+      tags:
+      - farmasi/gudang/raks
+    post:
+      consumes:
+      - application/json
+      description: Create New Rak
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateRakRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.RakResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create Rak
+      tags:
+      - farmasi/gudang/raks
+  /farmasi/gudang/raks/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Rak by :id
+      parameters:
+      - description: Rak ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete Rak
+      tags:
+      - farmasi/gudang/raks
+    get:
+      consumes:
+      - application/json
+      description: Get Rak by :id
+      parameters:
+      - description: Rak ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.RakResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get Rak
+      tags:
+      - farmasi/gudang/raks
+    put:
+      consumes:
+      - application/json
+      description: Update Rak by :id
+      parameters:
+      - description: Rak ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateRakRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.RakResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update Rak
+      tags:
+      - farmasi/gudang/raks
+  /farmasi/gudang/retur_items:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of ReturItem
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.ReturItemResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of ReturItem
+      tags:
+      - farmasi/gudang/retur_items
+    post:
+      consumes:
+      - application/json
+      description: Create New ReturItem
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateReturItemRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ReturItemResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create ReturItem
+      tags:
+      - farmasi/gudang/retur_items
+  /farmasi/gudang/retur_items/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete ReturItem by :id
+      parameters:
+      - description: ReturItem ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete ReturItem
+      tags:
+      - farmasi/gudang/retur_items
+    get:
+      consumes:
+      - application/json
+      description: Get ReturItem by :id
+      parameters:
+      - description: ReturItem ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ReturItemResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get ReturItem
+      tags:
+      - farmasi/gudang/retur_items
+    put:
+      consumes:
+      - application/json
+      description: Update ReturItem by :id
+      parameters:
+      - description: ReturItem ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateReturItemRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ReturItemResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update ReturItem
+      tags:
+      - farmasi/gudang/retur_items
+  /farmasi/gudang/returs:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of Retur
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.ReturResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of Retur
+      tags:
+      - farmasi/gudang/returs
+    post:
+      consumes:
+      - application/json
+      description: Create New Retur
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateReturRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ReturResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create Retur
+      tags:
+      - farmasi/gudang/returs
+  /farmasi/gudang/returs/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Retur by :id
+      parameters:
+      - description: Retur ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete Retur
+      tags:
+      - farmasi/gudang/returs
+    get:
+      consumes:
+      - application/json
+      description: Get Retur by :id
+      parameters:
+      - description: Retur ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ReturResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get Retur
+      tags:
+      - farmasi/gudang/returs
+    put:
+      consumes:
+      - application/json
+      description: Update Retur by :id
+      parameters:
+      - description: Retur ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateReturRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ReturResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update Retur
+      tags:
+      - farmasi/gudang/returs
+  /farmasi/gudang/select:
+    get:
+      parameters:
+      - description: Cari kode atau nama
+        in: query
+        name: search
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.GudangSelectResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Pilihan gudang aktif
+      tags:
+      - farmasi/gudang
+  /farmasi/gudang/stok_kartus:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of StokKartu
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.StokKartuResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of StokKartu
+      tags:
+      - farmasi/gudang/stok_kartus
+    post:
+      consumes:
+      - application/json
+      description: Create New StokKartu
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateStokKartuRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.StokKartuResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create StokKartu
+      tags:
+      - farmasi/gudang/stok_kartus
+  /farmasi/gudang/stok_kartus/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete StokKartu by :id
+      parameters:
+      - description: StokKartu ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete StokKartu
+      tags:
+      - farmasi/gudang/stok_kartus
+    get:
+      consumes:
+      - application/json
+      description: Get StokKartu by :id
+      parameters:
+      - description: StokKartu ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.StokKartuResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get StokKartu
+      tags:
+      - farmasi/gudang/stok_kartus
+    put:
+      consumes:
+      - application/json
+      description: Update StokKartu by :id
+      parameters:
+      - description: StokKartu ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateStokKartuRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.StokKartuResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update StokKartu
+      tags:
+      - farmasi/gudang/stok_kartus
+  /farmasi/gudang/stok_opname_items:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of StokOpnameItem
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.StokOpnameItemResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of StokOpnameItem
+      tags:
+      - farmasi/gudang/stok_opname_items
+    post:
+      consumes:
+      - application/json
+      description: Create New StokOpnameItem
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateStokOpnameItemRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.StokOpnameItemResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create StokOpnameItem
+      tags:
+      - farmasi/gudang/stok_opname_items
+  /farmasi/gudang/stok_opname_items/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete StokOpnameItem by :id
+      parameters:
+      - description: StokOpnameItem ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete StokOpnameItem
+      tags:
+      - farmasi/gudang/stok_opname_items
+    get:
+      consumes:
+      - application/json
+      description: Get StokOpnameItem by :id
+      parameters:
+      - description: StokOpnameItem ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.StokOpnameItemResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get StokOpnameItem
+      tags:
+      - farmasi/gudang/stok_opname_items
+    put:
+      consumes:
+      - application/json
+      description: Update StokOpnameItem by :id
+      parameters:
+      - description: StokOpnameItem ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateStokOpnameItemRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.StokOpnameItemResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update StokOpnameItem
+      tags:
+      - farmasi/gudang/stok_opname_items
+  /farmasi/gudang/stok_opnames:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of StokOpname
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.StokOpnameResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of StokOpname
+      tags:
+      - farmasi/gudang/stok_opnames
+    post:
+      consumes:
+      - application/json
+      description: Create New StokOpname
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateStokOpnameRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.StokOpnameResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create StokOpname
+      tags:
+      - farmasi/gudang/stok_opnames
+  /farmasi/gudang/stok_opnames/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete StokOpname by :id
+      parameters:
+      - description: StokOpname ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete StokOpname
+      tags:
+      - farmasi/gudang/stok_opnames
+    get:
+      consumes:
+      - application/json
+      description: Get StokOpname by :id
+      parameters:
+      - description: StokOpname ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.StokOpnameResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get StokOpname
+      tags:
+      - farmasi/gudang/stok_opnames
+    put:
+      consumes:
+      - application/json
+      description: Update StokOpname by :id
+      parameters:
+      - description: StokOpname ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateStokOpnameRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.StokOpnameResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update StokOpname
+      tags:
+      - farmasi/gudang/stok_opnames
+  /farmasi/gudang/stoks:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of Stok
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.StokResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of Stok
+      tags:
+      - farmasi/gudang/stoks
+    post:
+      consumes:
+      - application/json
+      description: Create New Stok
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateStokRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.StokResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create Stok
+      tags:
+      - farmasi/gudang/stoks
+  /farmasi/gudang/stoks/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Stok by :id
+      parameters:
+      - description: Stok ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete Stok
+      tags:
+      - farmasi/gudang/stoks
+    get:
+      consumes:
+      - application/json
+      description: Get Stok by :id
+      parameters:
+      - description: Stok ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.StokResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get Stok
+      tags:
+      - farmasi/gudang/stoks
+    put:
+      consumes:
+      - application/json
+      description: Update Stok by :id
+      parameters:
+      - description: Stok ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateStokRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.StokResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update Stok
+      tags:
+      - farmasi/gudang/stoks
+  /farmasi/gudang/surat_pesanan_items:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of SuratPesananItem
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.SuratPesananItemResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of SuratPesananItem
+      tags:
+      - farmasi/gudang/surat_pesanan_items
+    post:
+      consumes:
+      - application/json
+      description: Create New SuratPesananItem
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateSuratPesananItemRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.SuratPesananItemResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create SuratPesananItem
+      tags:
+      - farmasi/gudang/surat_pesanan_items
+  /farmasi/gudang/surat_pesanan_items/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete SuratPesananItem by :id
+      parameters:
+      - description: SuratPesananItem ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete SuratPesananItem
+      tags:
+      - farmasi/gudang/surat_pesanan_items
+    get:
+      consumes:
+      - application/json
+      description: Get SuratPesananItem by :id
+      parameters:
+      - description: SuratPesananItem ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.SuratPesananItemResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get SuratPesananItem
+      tags:
+      - farmasi/gudang/surat_pesanan_items
+    put:
+      consumes:
+      - application/json
+      description: Update SuratPesananItem by :id
+      parameters:
+      - description: SuratPesananItem ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateSuratPesananItemRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.SuratPesananItemResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update SuratPesananItem
+      tags:
+      - farmasi/gudang/surat_pesanan_items
+  /farmasi/gudang/surat_pesanans:
+    get:
+      consumes:
+      - application/json
+      description: Get paginated list of SuratPesanan
+      parameters:
+      - description: Filter by name (partial match)
+        in: query
+        name: name
+        type: string
+      - description: Sort column (name, created_at, updated_at)
+        enum:
+        - name
+        - created_at
+        - updated_at
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.SuratPesananResponse'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get list of SuratPesanan
+      tags:
+      - farmasi/gudang/surat_pesanans
+    post:
+      consumes:
+      - application/json
+      description: Create New SuratPesanan
+      parameters:
+      - description: Create Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateSuratPesananRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.SuratPesananResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Create SuratPesanan
+      tags:
+      - farmasi/gudang/surat_pesanans
+  /farmasi/gudang/surat_pesanans/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete SuratPesanan by :id
+      parameters:
+      - description: SuratPesanan ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.MyGoResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete SuratPesanan
+      tags:
+      - farmasi/gudang/surat_pesanans
+    get:
+      consumes:
+      - application/json
+      description: Get SuratPesanan by :id
+      parameters:
+      - description: SuratPesanan ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.SuratPesananResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Get SuratPesanan
+      tags:
+      - farmasi/gudang/surat_pesanans
+    put:
+      consumes:
+      - application/json
+      description: Update SuratPesanan by :id
+      parameters:
+      - description: SuratPesanan ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateSuratPesananRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.MyGoResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.SuratPesananResponse'
+              type: object
+      security:
+      - BearerAuth: []
+      summary: Update SuratPesanan
+      tags:
+      - farmasi/gudang/surat_pesanans
   /farmasi/obat:
     get:
       consumes:
@@ -6150,169 +10522,6 @@ paths:
       summary: Riwayat perubahan satu obat
       tags:
       - farmasi/obat/logs
-  /farmasi/obat/obat_raks:
-    get:
-      consumes:
-      - application/json
-      description: Get paginated list of ObatRak
-      parameters:
-      - description: Filter by name (partial match)
-        in: query
-        name: name
-        type: string
-      - description: Sort column (name, created_at, updated_at)
-        enum:
-        - name
-        - created_at
-        - updated_at
-        in: query
-        name: sort_by
-        type: string
-      - description: Sort direction
-        enum:
-        - asc
-        - desc
-        in: query
-        name: sort_order
-        type: string
-      - description: Page number
-        in: query
-        name: page
-        type: integer
-      - description: Page size
-        in: query
-        name: page_size
-        type: integer
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            allOf:
-            - $ref: '#/definitions/response.MyGoResponse'
-            - properties:
-                data:
-                  items:
-                    $ref: '#/definitions/dto.ObatRakResponse'
-                  type: array
-              type: object
-      security:
-      - BearerAuth: []
-      summary: Get list of ObatRak
-      tags:
-      - farmasi/obat/rak
-    post:
-      consumes:
-      - application/json
-      description: Create New ObatRak
-      parameters:
-      - description: Create Request
-        in: body
-        name: body
-        required: true
-        schema:
-          $ref: '#/definitions/dto.CreateObatRakRequest'
-      produces:
-      - application/json
-      responses:
-        "201":
-          description: Created
-          schema:
-            allOf:
-            - $ref: '#/definitions/response.MyGoResponse'
-            - properties:
-                data:
-                  $ref: '#/definitions/dto.ObatRakResponse'
-              type: object
-      security:
-      - BearerAuth: []
-      summary: Create ObatRak
-      tags:
-      - farmasi/obat/rak
-  /farmasi/obat/obat_raks/{id}:
-    delete:
-      consumes:
-      - application/json
-      description: Delete ObatRak by :id
-      parameters:
-      - description: ObatRak ID
-        in: path
-        name: id
-        required: true
-        type: integer
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/response.MyGoResponse'
-      security:
-      - BearerAuth: []
-      summary: Delete ObatRak
-      tags:
-      - farmasi/obat/rak
-    get:
-      consumes:
-      - application/json
-      description: Get ObatRak by :id
-      parameters:
-      - description: ObatRak ID
-        in: path
-        name: id
-        required: true
-        type: integer
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            allOf:
-            - $ref: '#/definitions/response.MyGoResponse'
-            - properties:
-                data:
-                  $ref: '#/definitions/dto.ObatRakResponse'
-              type: object
-      security:
-      - BearerAuth: []
-      summary: Get ObatRak
-      tags:
-      - farmasi/obat/rak
-    put:
-      consumes:
-      - application/json
-      description: Update ObatRak by :id
-      parameters:
-      - description: ObatRak ID
-        in: path
-        name: id
-        required: true
-        type: integer
-      - description: Update Request
-        in: body
-        name: body
-        required: true
-        schema:
-          $ref: '#/definitions/dto.UpdateObatRakRequest'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            allOf:
-            - $ref: '#/definitions/response.MyGoResponse'
-            - properties:
-                data:
-                  $ref: '#/definitions/dto.ObatRakResponse'
-              type: object
-      security:
-      - BearerAuth: []
-      summary: Update ObatRak
-      tags:
-      - farmasi/obat/rak
   /farmasi/obat/obat_satuans:
     get:
       consumes:

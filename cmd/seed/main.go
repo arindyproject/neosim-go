@@ -2,7 +2,10 @@ package main
 
 import (
 	"flag"
+	"io"
 	"log"
+	"os"
+	"time"
 
 	"neosim_go/config"
 
@@ -33,11 +36,15 @@ import (
 
 	// Farmasi------------------------------------------------------------
 	farmasiSeeder "neosim_go/internal/modules/farmasi/farmasi/tests/seeders"
+	farmasiGudangSeeder "neosim_go/internal/modules/farmasi/gudang/tests/seeders"
 	farmasiObatSeeder "neosim_go/internal/modules/farmasi/obat/tests/seeders"
 
 	// Artikel---------------------------------------------------------------
 	masterArtikel "neosim_go/internal/modules/artikel/artikel/tests/seeders"
 	masterArtikelKategori "neosim_go/internal/modules/artikel/kategori/tests/seeders"
+
+	"gorm.io/gorm"
+	"gorm.io/gorm/logger"
 	// =====================================================================
 )
 
@@ -52,26 +59,33 @@ type Seeder interface {
 // gagal — persis perilaku tiap blok if/else berulang di kode aslinya, cuma
 // ditulis sekali. 'label' dipakai buat pesan log, meniru teks error asli
 // per bagian (mis. "Gagal seed Pegawai:", "Gagal fresh seed Pegawai:").
+var verbose bool
+
 func runSeeder(label string, s Seeder, fresh bool) {
+	start := time.Now()
+	if !verbose {
+		log.SetOutput(io.Discard) // sembunyikan log per data
+	}
+
 	var err error
 	if fresh {
 		err = s.Fresh()
 	} else {
 		err = s.Run()
 	}
+	log.SetOutput(os.Stderr)
+
 	if err != nil {
-		verb := "seed"
-		if fresh {
-			verb = "fresh seed"
-		}
-		log.Fatalf("❌ Gagal %s %s: %v", verb, label, err)
+		log.Fatalf("❌ %-45s %v", label, err)
 	}
+	log.Printf("✅ %-45s %s", label, time.Since(start).Round(time.Millisecond))
 }
 
 func main() {
 	cfg := config.LoadConfig()
 	env := flag.String("env", cfg.EnvCode, "Environment (DEV atau PROD)")
 	fresh := flag.Bool("fresh", false, "Hapus semua data lalu seed ulang")
+	flag.BoolVar(&verbose, "verbose", false, "Tampilkan log detail dan SQL")
 	flag.Parse()
 
 	if *env != "DEV" && *env != "PROD" {
@@ -94,6 +108,18 @@ func main() {
 		log.Fatal("Gagal koneksi database:", err)
 	}
 	defer config.CloseDB(db)
+
+	log.SetFlags(0) // hilangkan tanggal dan jam
+
+	if !verbose {
+		db = db.Session(&gorm.Session{Logger: logger.New(
+			log.New(os.Stdout, "", 0),
+			logger.Config{
+				LogLevel:                  logger.Error,
+				IgnoreRecordNotFoundError: true,
+			},
+		)})
+	}
 
 	// =====================================================================
 	// Urutan di bawah ini SENGAJA dipertahankan sama persis dengan versi
@@ -154,12 +180,54 @@ func main() {
 	// Farmasi==================================================================
 	runSeeder("Farmasi", farmasiSeeder.NewFarmasiSeeder(db), *fresh)
 
+	// Farmasi Obat ------------------------------------------------------------
 	runSeeder("Farmasi Obat Jenis", farmasiObatSeeder.NewObatJenisSeeder(db), *fresh)
 	runSeeder("Farmasi Obat Kategori", farmasiObatSeeder.NewObatKategoriSeeder(db), *fresh)
 	runSeeder("Farmasi Obat Satuan", farmasiObatSeeder.NewObatSatuanSeeder(db), *fresh)
 	runSeeder("Farmasi Obat Golongan", farmasiObatSeeder.NewObatGolonganSeeder(db), *fresh)
 	runSeeder("Farmasi Obat", farmasiObatSeeder.NewFarmasiObatSeeder(db), *fresh)
 	runSeeder("Farmasi Obat Log", farmasiObatSeeder.NewObatLogSeeder(db), *fresh)
+	// Farmasi Obat ------------------------------------------------------------
+
+	// Farmasi Gudang ----------------------------------------------------------
+	runSeeder("Farmasi Gudang", farmasiGudangSeeder.NewFarmasiGudangSeeder(db), *fresh)
+	runSeeder("Farmasi Gudang LOG", farmasiGudangSeeder.NewLogSeeder(db), *fresh)
+	runSeeder("Farmasi Gudang Member", farmasiGudangSeeder.NewMemberSeeder(db), *fresh)
+	runSeeder("Farmasi Gudang Rak", farmasiGudangSeeder.NewRakSeeder(db), *fresh)
+
+	// Master transaksi
+	runSeeder("Farmasi Gudang Supplier", farmasiGudangSeeder.NewMasterSupplierSeeder(db), *fresh)
+	runSeeder("Farmasi Gudang Tipe Pembayaran", farmasiGudangSeeder.NewMasterTipePembayaranSeeder(db), *fresh)
+	runSeeder("Farmasi Gudang Sumber Dana", farmasiGudangSeeder.NewMasterSumberDanaSeeder(db), *fresh)
+
+	// Pemesanan
+	runSeeder("Farmasi Gudang Surat Pesanan", farmasiGudangSeeder.NewSuratPesananSeeder(db), *fresh)
+	runSeeder("Farmasi Gudang Surat Pesanan Item", farmasiGudangSeeder.NewSuratPesananItemSeeder(db), *fresh)
+
+	// Stok
+	runSeeder("Farmasi Stok", farmasiGudangSeeder.NewStokSeeder(db), *fresh)
+	runSeeder("Farmasi Kartu Stok", farmasiGudangSeeder.NewStokKartuSeeder(db), *fresh)
+
+	// Penerimaan
+	runSeeder("Farmasi Penerimaan", farmasiGudangSeeder.NewPenerimaanSeeder(db), *fresh)
+	runSeeder("Farmasi Penerimaan Item", farmasiGudangSeeder.NewPenerimaanItemSeeder(db), *fresh)
+
+	// Distribusi ke depo
+	runSeeder("Farmasi Mutasi", farmasiGudangSeeder.NewMutasiSeeder(db), *fresh)
+	runSeeder("Farmasi Mutasi Item", farmasiGudangSeeder.NewMutasiItemSeeder(db), *fresh)
+
+	// Retur ke supplier
+	runSeeder("Farmasi Retur", farmasiGudangSeeder.NewReturSeeder(db), *fresh)
+	runSeeder("Farmasi Retur Item", farmasiGudangSeeder.NewReturItemSeeder(db), *fresh)
+
+	// Stok opname
+	runSeeder("Farmasi Stok Opname", farmasiGudangSeeder.NewStokOpnameSeeder(db), *fresh)
+	runSeeder("Farmasi Stok Opname Item", farmasiGudangSeeder.NewStokOpnameItemSeeder(db), *fresh)
+
+	// Pemusnahan
+	//runSeeder("Farmasi Pemusnahan", farmasiGudangSeeder.NewPemusnahanSeeder(db), *fresh)
+	//runSeeder("Farmasi Pemusnahan Item", farmasiGudangSeeder.NewPemusnahanItemSeeder(db), *fresh)
+	// Farmasi Gudang ----------------------------------------------------------
 	// Farmasi==================================================================
 
 	// Artikel------------------------------------------------------------------

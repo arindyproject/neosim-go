@@ -7,6 +7,7 @@ import (
 	"slices"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"neosim_go/internal/modules/farmasi/obat/dto"
 	"neosim_go/internal/modules/farmasi/obat/models"
@@ -223,10 +224,15 @@ func (r *repository) ListSelectObat(ctx context.Context, search string) ([]model
 
 	query := r.db.WithContext(ctx).
 		Select("id", "code", "name").
-		Where("is_aktif = ?", true).
-		Limit(selectObatLimit)
+		Where("is_aktif = ?", true)
 
 	q := strings.TrimSpace(search)
+
+	// limit berlaku untuk search kosong sampai 3 huruf
+	if utf8.RuneCountInString(q) <= 3 {
+		query = query.Limit(selectObatLimit)
+	}
+
 	if q == "" {
 		query = query.Order("name ASC, id ASC")
 	} else {

@@ -10,7 +10,7 @@ import (
 	"gorm.io/gorm"
 )
 
-//go:embed 20261230152714_create_farmasi_gudang_retur_items_table.sql
+//go:embed 20261231083957_create_farmasi_gudang_retur_items_table.sql
 var retur_itemSQL string
 
 // MigrateReturItem menjalankan GORM auto-migration

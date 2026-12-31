@@ -6,6 +6,7 @@ import (
 	"neosim_go/internal/modules/farmasi/gudang/handlers"
 	"neosim_go/internal/modules/farmasi/gudang/repositories"
 	"neosim_go/internal/modules/farmasi/gudang/services"
+	"neosim_go/internal/shared/cache"
 	"neosim_go/internal/shared/utils"
 
 	authContracts "neosim_go/internal/modules/auth/contracts"
@@ -31,9 +32,10 @@ func NewModule(
 	authRepo authContracts.AuthRepository,
 	userRepo userContracts.Repository,
 	cfg *config.Config,
+	cacheManager *cache.Manager, // <--- Cache Manager
 ) *Module {
 	repo := repositories.NewFarmasiGudangRepository(db)
-	svc := services.NewFarmasiGudangService(repo, rbacRepo, authRepo,userRepo, cfg)
+	svc := services.NewFarmasiGudangService(repo, rbacRepo, authRepo, userRepo, cfg, cacheManager)
 	handler := handlers.NewFarmasiGudangHandler(svc, cfg)
 
 	return &Module{
